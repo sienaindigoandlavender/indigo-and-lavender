@@ -18,7 +18,7 @@ function Label({ kicker, title }: { kicker?: string; title: string }) {
 
 export default function Home() {
   const lead = (k: (typeof FAMILIES)[number]["key"]) => byFamily(k)[0];
-  const arrivals = [byFamily("baskets")[1], byFamily("poufs")[0], byFamily("blankets")[2], byFamily("towels")[2], byFamily("poufs")[2], byFamily("baskets")[3]].filter(Boolean);
+  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean);
 
   return (
     <div className="shop">
@@ -27,7 +27,7 @@ export default function Home() {
         <HeroCarousel />
 
         {/* the families, edge to edge */}
-        <section className="mt-2 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-2">
+        <section className="mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-2">
           {FAMILIES.map((f, i) => {
             const p = lead(f.key);
             return (
@@ -95,7 +95,7 @@ export default function Home() {
         {/* shop by category */}
         <section className="mt-24 md:mt-32 px-3 md:px-4">
           <h2 className="px-1 mb-5 text-[12px] tracking-[0.18em] uppercase">Shop by category</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
             {FAMILIES.map((f) => {
               const p = byFamily(f.key).slice(-1)[0];
               return (

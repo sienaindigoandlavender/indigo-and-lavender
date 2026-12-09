@@ -30,19 +30,19 @@ export function ShopHeader() {
 }
 
 const col = "text-[12px] tracking-[0.18em] uppercase mb-5";
-/* The house ombre footer, as on every site of the ecosystem: three levels, #1f1f1f, #161616, #0e0e0e, no borders. */
+/* The house ombre footer, as on every site of the ecosystem: three levels, no borders; here in ink blue (#1E2A4A, #18223D, #111830) on her word. */
 export function ShopFooter() {
   return (
     <>
       <Newsletter />
       <footer className="text-white">
-        <div className="bg-[#1f1f1f] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
+        <div className="bg-[#1E2A4A] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
               <Image src="/cat.png" alt="" width={32} height={32} className="h-9 w-9" />
               <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto brightness-0 invert" />
             </Link>
-            <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels and poufs, made by hand in Morocco since 2012.</p>
+            <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels, poufs and rugs, made by hand in Morocco since 2012.</p>
           </div>
           <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:underline underline-offset-4">{f.name}</Link></li>)}</ul></div>
           <div><p className={col}>Help</p><ul className="space-y-3">
@@ -56,12 +56,12 @@ export function ShopFooter() {
             <li><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" className="hover:underline underline-offset-4">WhatsApp</a></li>
           </ul></div>
         </div>
-        <div className="bg-[#161616] px-6 md:px-12 py-6 flex flex-wrap gap-x-8 gap-y-2 text-[12px] tracking-[0.14em] uppercase">
+        <div className="bg-[#18223D] px-6 md:px-12 py-6 flex flex-wrap gap-x-8 gap-y-2 text-[12px] tracking-[0.14em] uppercase">
           <span>Made by hand in Morocco</span>
           <span>Shipped from Marrakech</span>
           <span>Since 2012</span>
         </div>
-        <div className="bg-[#0e0e0e] px-6 md:px-12 py-5 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
+        <div className="bg-[#111830] px-6 md:px-12 py-5 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
           <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Marrakech</p>
           <div className="flex gap-6"><Link href="/terms" className="hover:underline underline-offset-4">Terms</Link><Link href="/privacy" className="hover:underline underline-offset-4">Privacy</Link></div>
         </div>
@@ -75,14 +75,14 @@ export function Card({ p }: { p: Product }) {
   return (
     <Link href={`/shop/${p.slug}`} className="group block">
       <div className="relative aspect-[4/5] bg-[#f6f6f6] overflow-hidden">
-        <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover mix-blend-multiply transition-opacity duration-500 group-hover:opacity-90" />
+        <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className={`${p.madeToOrder ? "object-contain p-4" : "object-cover"} mix-blend-multiply transition-opacity duration-500 group-hover:opacity-90`} />
         {out && <span className="absolute bottom-3 left-3 text-[10px] tracking-[0.16em] uppercase">Sold out</span>}
       </div>
       <div className="mt-3 px-1 flex justify-between gap-4 text-[13px]">
         <span className="group-hover:underline underline-offset-4">{p.name}</span>
         <span>{p.price ? `€${p.price}` : ""}</span>
       </div>
-      <p className="px-1 text-[12px] mt-0.5">{FAMILIES.find((f) => f.key === p.family)?.one}</p>
+      <p className="px-1 text-[12px] mt-0.5">{FAMILIES.find((f) => f.key === p.family)?.one}{p.madeToOrder ? " · Made to order" : ""}</p>
     </Link>
   );
 }

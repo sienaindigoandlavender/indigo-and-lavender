@@ -1,19 +1,24 @@
 // The Indigo & Lavender shop (Jacqueline, 9 Dec 2026): French market baskets, pom pom blankets, fouta towels.
 // Photos from her Drive (Bonnalie Brodeur shoots), in public/shop/. Prices: add `price` (EUR) when confirmed;
 // without one the page reads "Price on request".
-export type Family = "baskets" | "blankets" | "towels" | "poufs";
-export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number };
+export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
+export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean };
+
+/** Made-to-order sizes for the Beni Ourain rugs (cm), plus "your own size" on the product page. */
+export const RUG_SIZES = ["120 × 180", "160 × 230", "200 × 300", "250 × 350", "300 × 400"];
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
   { key: "baskets", name: "Market baskets", short: "Baskets", one: "Market basket", line: "Palm leaf, woven by hand, leather handles." },
   { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
   { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton for the beach, the hammam and the bath." },
   { key: "poufs", name: "Leather poufs", short: "Poufs", one: "Leather pouf", line: "Goat leather, stitched and embroidered by hand." },
+  { key: "rugs", name: "Beni Ourain rugs", short: "Rugs", one: "Beni Ourain rug", line: "White wool from the Middle Atlas, knotted by hand to your size." },
 ];
 
 const b = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `basket-${slug}`, family: "baskets", name, line, detail, image: `/shop/basket-${slug}.webp` });
 const p = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pompom-${slug}`, family: "blankets", name, line, detail, image: `/shop/pompom-${slug}.webp` });
 const o = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pouf-${slug}`, family: "poufs", name, line, detail, image: `/shop/pouf-${slug}.webp` });
+const r = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/shop/rug-${slug}.webp`, gallery: [`/shop/rug-${slug}-2.webp`], madeToOrder: true });
 const f = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp` });
 
 export const PRODUCTS: Product[] = [
@@ -48,13 +53,17 @@ export const PRODUCTS: Product[] = [
   o("mint", "Mint", "Fresh green.", "Moroccan goat leather pouf in mint green with tone-on-tone embroidery. Shipped empty, ready to fill."),
   o("white", "White", "Soft white, natural stitching.", "Moroccan goat leather pouf in white with natural stitching and embroidery. Shipped empty, ready to fill."),
   o("chocolate", "Chocolate", "Dark chocolate brown.", "Moroccan goat leather pouf in chocolate brown with tone-on-tone embroidery. Shipped empty, ready to fill."),
+  r("atlas", "Atlas", "Ivory wool, a black diamond lattice.", "The classic Beni Ourain: thick ivory wool from the Middle Atlas, hand-knotted, with a loose black diamond lattice and a dark band at each end. Made to order in your size."),
+  r("ifrane", "Ifrane", "White on white, diamonds in the pile.", "All white wool, the diamonds drawn in the pile itself, so the pattern appears and disappears with the light. Hand-knotted to order in your size."),
+  r("azrou", "Azrou", "White wool, carved lines.", "A white Beni Ourain with raised lines running its length, knotted by hand in thick, soft wool. Made to order in your size."),
+  r("timahdite", "Timahdite", "Ivory with soft grey diamonds.", "Ivory wool with two rows of fine grey and pale blue diamonds, hand-knotted in the Middle Atlas. Made to order in your size."),
 ];
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
 // To sell, give a slug a number in STOCK or raise DEFAULT_STOCK.
 export const DEFAULT_STOCK = 0;
 export const STOCK: Record<string, number> = {};
-export const stockOf = (slug: string) => STOCK[slug] ?? DEFAULT_STOCK;
+export const stockOf = (slug: string) => (slug.startsWith("rug-") ? 1 : STOCK[slug] ?? DEFAULT_STOCK); // rugs are made to order, never sold out
 
 export const byFamily = (f: Family) => PRODUCTS.filter((x) => x.family === f);
 export const bySlug = (s: string) => PRODUCTS.find((x) => x.slug === s);

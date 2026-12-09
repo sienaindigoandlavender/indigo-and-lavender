@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
-import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf } from "@/lib/products";
+import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES } from "@/lib/products";
+import RugOrder from "@/components/RugOrder";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
 export const dynamicParams = false;
@@ -26,16 +27,25 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <main className="px-4 md:px-8">
         <p className="pt-6 text-[11px] tracking-[0.18em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / <Link href={`/${p.family}`} className="hover:underline underline-offset-4">{fam.short}</Link> / {p.name}</p>
         <div className="pt-6 md:pt-8 grid md:grid-cols-[1.4fr_1fr] gap-10 md:gap-16 lg:gap-24 items-start">
-          <div className="relative aspect-[4/5] bg-[#f6f6f6]">
-            <Image src={p.image} alt={p.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover mix-blend-multiply" priority />
+          <div className="grid gap-2">
+            <div className="relative aspect-[4/5] bg-[#f6f6f6]">
+              <Image src={p.image} alt={p.name} fill sizes="(min-width:768px) 58vw, 100vw" className={`${p.madeToOrder ? "object-contain" : "object-cover"} mix-blend-multiply`} priority />
+            </div>
+            {(p.gallery || []).map((g) => (
+              <div key={g} className="relative aspect-[4/5] bg-[#f6f6f6]">
+                <Image src={g} alt={`${p.name}, detail`} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
+              </div>
+            ))}
           </div>
           <div className="md:sticky md:top-28 md:pt-10">
             <p className="text-[11px] tracking-[0.18em] uppercase">{fam.one}</p>
             <h1 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] lg:text-[clamp(1.15rem,1.95vw,1.6rem)] tracking-[0.08em] uppercase font-light">{p.name}</h1>
             <p className="mt-2 text-[15px]">{p.line}</p>
             
-            <p className="mt-6 text-[15px] tracking-[0.04em]">{out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
-            {out ? (
+            <p className="mt-6 text-[15px] tracking-[0.04em]">{p.madeToOrder ? "Made to order · Price on request" : out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
+            {p.madeToOrder ? (
+              <RugOrder name={p.name} sizes={RUG_SIZES} email={EMAIL} />
+            ) : out ? (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Back in stock: " + p.name)}&body=${ask}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Tell me when it&apos;s back</a>
                 <a href={`/contact?about=${encodeURIComponent(p.name)}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Ask about this piece</a>
@@ -51,9 +61,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <p className="pb-5 text-[14px] leading-relaxed max-w-md">{p.detail}</p>
             </details>
             <ul className="border-t border-ink/15 text-[13px]">
-              <li className="py-4 border-b border-ink/15 flex justify-between"><span>Made by hand in Morocco</span><span>Each piece varies a little</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><span>Made by hand in Morocco</span><span>{p.madeToOrder ? "Knotted to your size" : "Each piece varies a little"}</span></li>
               <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/shipping" className="hover:opacity-60">Shipping</Link><span>Tracked, from Marrakech</span></li>
-              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>Final sale</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>{p.madeToOrder ? "Made for you, final sale" : "Final sale"}</span></li>
             </ul>
             
           </div>
