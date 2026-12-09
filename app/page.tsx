@@ -10,11 +10,11 @@ export default function Home() {
       <main>
         <section className="px-6 md:px-12 pt-24 pb-32 md:pt-36 md:pb-44 max-w-5xl">
           <h1 className="text-[clamp(2.4rem,6vw,5rem)] lg:text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.02] tracking-[-0.03em] font-light">
-            Baskets, blankets<br />and towels, made by hand in Morocco.
+            Baskets, blankets, towels<br />and poufs, made by hand in Morocco.
           </h1>
         </section>
 
-        <section className="px-6 md:px-12 grid md:grid-cols-3 gap-6 md:gap-10">
+        <section className="px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
           {FAMILIES.map((f) => {
             const hero = byFamily(f.key)[0];
             return (

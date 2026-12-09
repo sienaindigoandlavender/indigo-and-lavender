@@ -33,7 +33,7 @@ export function ShopFooter() {
       <div className="px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
         <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender"><Image src="/cat.png" alt="" width={32} height={32} className="h-8 w-8" /><Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto" /></Link>
-          <p className="mt-5 max-w-[16rem]">Baskets, blankets and towels, made by hand in Morocco since 2012.</p>
+          <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels and poufs, made by hand in Morocco since 2012.</p>
         </div>
         <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:opacity-60">{f.name}</Link></li>)}</ul></div>
         <div><p className={col}>Help</p><ul className="space-y-3">

@@ -9,8 +9,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://indigoandlavender.love"),
-  title: { default: "Indigo & Lavender · Baskets, blankets and towels made in Morocco", template: "%s" },
-  description: "French market baskets, pom pom blankets and fouta towels, made by hand in Morocco.",
+  title: { default: "Indigo & Lavender · Baskets, blankets, towels and poufs made in Morocco", template: "%s" },
+  description: "French market baskets, pom pom blankets, fouta towels and leather poufs, made by hand in Morocco.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

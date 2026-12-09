@@ -1,17 +1,19 @@
 // The Indigo & Lavender shop (Jacqueline, 9 Dec 2026): French market baskets, pom pom blankets, fouta towels.
 // Photos from her Drive (Bonnalie Brodeur shoots), in public/shop/. Prices: add `price` (EUR) when confirmed;
 // without one the page reads "Price on request".
-export type Family = "baskets" | "blankets" | "towels";
+export type Family = "baskets" | "blankets" | "towels" | "poufs";
 export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number };
 
 export const FAMILIES: { key: Family; name: string; line: string }[] = [
   { key: "baskets", name: "Market baskets", line: "Palm leaf, woven by hand, leather handles." },
   { key: "blankets", name: "Pom pom blankets", line: "Wool and cotton, with pom poms on every corner." },
   { key: "towels", name: "Fouta towels", line: "Light cotton for the beach, the hammam and the bath." },
+  { key: "poufs", name: "Leather poufs", line: "Goat leather, stitched and embroidered by hand." },
 ];
 
 const b = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `basket-${slug}`, family: "baskets", name, line, detail, image: `/shop/basket-${slug}.webp` });
 const p = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pompom-${slug}`, family: "blankets", name, line, detail, image: `/shop/pompom-${slug}.webp` });
+const o = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pouf-${slug}`, family: "poufs", name, line, detail, image: `/shop/pouf-${slug}.webp` });
 const f = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp` });
 
 export const PRODUCTS: Product[] = [
@@ -20,10 +22,18 @@ export const PRODUCTS: Product[] = [
   b("camargue", "Camargue", "The big one, short handles.", "A deep, wide market basket in woven doum palm with short tan leather handles. For the weekly shop and the picnic."),
   b("barcelona", "Barcelona", "The classic French market basket.", "Woven doum palm with rolled brown leather handles and stitched leaf tabs."),
   b("brittany-ink", "Brittany", "Wide open, ink blue handles.", "A soft, wide-mouthed basket in natural palm with wrapped ink blue leather handles."),
+  b("paris", "Paris", "Pale leather handles, wide and light.", "Woven doum palm with flat natural leather handles, stitched and tied in gold thread. Wide open, light to carry."),
+  b("bordeaux", "Bordeaux", "Rolled brown handles, a deep body.", "A deep doum palm basket with rolled brown leather handles and stitched leaf tabs."),
+  b("avignon", "Avignon", "Braided leather handles.", "A tall, wide doum palm basket with braided natural leather handles and riveted tabs."),
+  b("brittany-orange", "Brittany Orange", "Wide open, coral handles.", "The soft, wide-mouthed palm basket with wrapped coral leather handles."),
   b("kyoto", "Kyoto", "Long and low, a single handle.", "Rectangular woven reed basket with one arched handle wrapped in brown leather. For bread, flowers or the bottles."),
   b("puglia", "Puglia", "The round one.", "A round palm basket with plaited palm handles. Light, small, made to carry in the hand."),
   p("rose", "Rose", "Ivory wool with hot pink stripes.", "Handwoven Moroccan wool blanket, ivory striped in fuchsia, pom poms on the ends. For the bed or the sofa."),
   p("claire", "Claire", "Ivory wool, a black border.", "Handwoven ivory wool with a single black line and ivory pom poms. Quiet and graphic."),
+  p("amelie", "Amélie", "Ivory wool with bright orange stripes.", "Handwoven Moroccan wool blanket, ivory striped in orange, with orange pom poms."),
+  p("marie", "Marie", "Ivory wool, one wide black band.", "Handwoven ivory wool with a single broad charcoal band and black pom poms."),
+  p("chloe", "Chloé", "Black wool with ivory lines.", "Handwoven black wool crossed with ivory lines, finished with black pom poms."),
+  p("alize", "Alizé", "Ivory wool with fine black stripes.", "Handwoven ivory wool with fine black stripes and black pom poms."),
   p("turquoise", "Turquoise", "All turquoise, pom poms to match.", "Woven cotton in one bright turquoise, finished with full pom poms."),
   p("berry-field", "Berry Field", "Stripes of berry, teal and violet.", "Woven cotton striped in raspberry, red, teal and violet, with violet pom poms."),
   p("miss-grey", "Miss Grey", "Soft dove grey cotton.", "Woven cotton in pale grey with grey pom poms. Goes with everything."),
@@ -31,6 +41,13 @@ export const PRODUCTS: Product[] = [
   f("sky-terry", "Sky Terry", "Flat weave on one side, terry on the other.", "Sky blue fouta backed with soft natural terry, so it dries like a towel and folds like a scarf."),
   f("ink-dot", "Ink Dot", "Black and ivory honeycomb.", "Thick cotton honeycomb in black and ivory with a checked, knotted fringe. For the bath."),
   f("earth-dot", "Earth Dot", "Honeycomb in earth stripes.", "Cotton honeycomb striped in clay, plum, sand and ivory with a knotted fringe."),
+  o("poppy", "Poppy", "Poppy red.", "Moroccan goat leather pouf in poppy red, red stitching and an embroidered star on top. Shipped empty, ready to fill."),
+  o("saffron", "Saffron", "Warm saffron.", "Moroccan goat leather pouf in saffron, gold stitching and an embroidered star on top. Shipped empty, ready to fill."),
+  o("fuchsia", "Fuchsia", "Bright fuchsia.", "Moroccan goat leather pouf in fuchsia with violet embroidery. Shipped empty, ready to fill."),
+  o("indigo", "Indigo", "Deep indigo, white stitching.", "Moroccan goat leather pouf in indigo blue with white stitching and a white embroidered star. Shipped empty, ready to fill."),
+  o("mint", "Mint", "Fresh green.", "Moroccan goat leather pouf in mint green with tone-on-tone embroidery. Shipped empty, ready to fill."),
+  o("white", "White", "Soft white, natural stitching.", "Moroccan goat leather pouf in white with natural stitching and embroidery. Shipped empty, ready to fill."),
+  o("chocolate", "Chocolate", "Dark chocolate brown.", "Moroccan goat leather pouf in chocolate brown with tone-on-tone embroidery. Shipped empty, ready to fill."),
 ];
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
