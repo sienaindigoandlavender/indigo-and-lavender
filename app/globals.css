@@ -327,3 +327,8 @@ input::placeholder, textarea::placeholder {
 html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
 .shop h1, .shop h2, .shop h3 { font-family: inherit; }
 .shop .il-dot { border-radius: 9999px !important; } /* true circles stay round (house rule) */
+/* The magazine turn (9 Dec 2026): a roman serif for headlines only, never italic. */
+.shop .il-serif { font-family: "Fraunces Variable", Georgia, serif; font-style: normal; font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; letter-spacing: -0.015em; }
+.shop .il-drop::first-letter { font-family: "Fraunces Variable", Georgia, serif; font-weight: 300; float: left; font-size: 4.2em; line-height: .82; padding: .06em .1em 0 0; }
+.shop p { margin-bottom: 0; }
+.shop h1, .shop h2, .shop h3 { margin-bottom: 0; }

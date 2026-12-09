@@ -1,7 +1,15 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import { FAMILIES, byFamily, type Family } from "@/lib/products";
+import { RowHead } from "@/components/Mag";
+
+/* A lifestyle picture for the families that have one; the others open on their first piece. */
+const LIFE: Record<string, { src: string; alt: string }> = {
+  baskets: { src: "/life/basket-table.webp", alt: "A market basket with flowers and baguettes on a wooden table" },
+  towels: { src: "/life/lavender-fouta.webp", alt: "A lavender fouta with ivory stripes and a knotted fringe" },
+};
 
 export const generateStaticParams = () => FAMILIES.map((f) => ({ family: f.key }));
 export const dynamicParams = false;
@@ -18,18 +26,28 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
     <div className="shop">
       <ShopHeader />
       <main>
-        <section className="px-4 md:px-8 pt-10 pb-8 md:pt-14 md:pb-10 text-center border-b border-ink/10">
-          <p className="text-[11px] tracking-[0.18em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / {f.short}</p>
-          <h1 className="mt-4 text-[clamp(1.6rem,3vw,2.4rem)] lg:text-[clamp(1.2rem,2.25vw,1.8rem)] tracking-[0.08em] uppercase font-light">{f.name}</h1>
-          <p className="mt-2 text-[13px]">{f.line}</p>
+        <section className="px-4 md:px-8 lg:px-12 pt-8 md:pt-10 grid md:grid-cols-12 gap-8 md:gap-12 items-end">
+          <div className="md:col-span-5 pb-2">
+            <p className="text-[11px] tracking-[0.2em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / {f.short}</p>
+            <h1 className="il-serif mt-8 text-[clamp(2.6rem,6vw,5.2rem)] lg:text-[clamp(1.95rem,4.5vw,3.9rem)] leading-[0.98]">{f.name}</h1>
+            <p className="mt-6 max-w-sm text-[16px] leading-[1.7]">{f.line}</p>
+            <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · Made in Morocco</p>
+          </div>
+          <div className="md:col-span-7">
+            <div className="relative aspect-[16/10] bg-[#f6f6f6] overflow-hidden">
+              {LIFE[f.key]
+                ? <Image src={LIFE[f.key].src} alt={LIFE[f.key].alt} fill priority sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
+                : <Image src={byFamily(f.key as Family)[0].image} alt={f.name} fill priority sizes="(min-width:768px) 58vw, 100vw" className="object-contain p-8 mix-blend-multiply" />}
+            </div>
+          </div>
         </section>
-        <div className="px-4 md:px-8 py-4 flex justify-between text-[12px] tracking-[0.12em] uppercase">
-          <span>{byFamily(f.key as Family).length} items</span>
-          <span>Made in Morocco</span>
+        <div className="px-4 md:px-8 lg:px-12 mt-16 md:mt-20">
+          <RowHead title={`All ${f.short.toLowerCase()}`} />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-[10px] gap-y-12">
+            {byFamily(f.key as Family).map((p) => <Card key={p.slug} p={p} />)}
+          </div>
         </div>
-        <div className="px-3 md:px-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2 gap-y-12">
-          {byFamily(f.key as Family).map((p) => <Card key={p.slug} p={p} />)}
-        </div>
+        <div className="h-24 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>

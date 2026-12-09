@@ -2,23 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import HeroCarousel from "@/components/HeroCarousel";
-import { FAMILIES, byFamily } from "@/lib/products";
+import { RowHead, TallCard, Spread, kick } from "@/components/Mag";
+import { FAMILIES, byFamily, PRODUCTS } from "@/lib/products";
 
-/* A retailer's home page, after J.Crew and Banana Republic: edge-to-edge pictures, small capital labels, "Shop now". */
+/* The home page as a magazine (9 Dec 2026): a cover, a masthead line, Kinfolk rows and editorial spreads.
+   White, black ink, roman serif headlines, small spaced capitals. Clean, never busy. */
 
-function Label({ kicker, title }: { kicker?: string; title: string }) {
-  return (
-    <div className="mt-4 px-4 md:px-0">
-      {kicker ? <div className="text-[11px] tracking-[0.18em] uppercase">{kicker}</div> : null}
-      <div className="mt-1 text-[clamp(1.25rem,2vw,1.6rem)] lg:text-[clamp(1rem,1.5vw,1.2rem)] tracking-[0.06em] uppercase">{title}</div>
-      <span className="mt-2 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
-    </div>
-  );
-}
+const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 
 export default function Home() {
-  const lead = (k: (typeof FAMILIES)[number]["key"]) => byFamily(k)[0];
   const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean);
+  const rugs = byFamily("rugs");
 
   return (
     <div className="shop">
@@ -26,90 +20,117 @@ export default function Home() {
       <main>
         <HeroCarousel />
 
-        {/* the families, edge to edge */}
-        <section className="mt-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-2">
-          {FAMILIES.map((f, i) => {
-            const p = lead(f.key);
-            return (
-              <Link key={f.key} href={`/${f.key}`} className="group block">
-                <div className="relative aspect-[4/5] md:aspect-[3/4] bg-[#f6f6f6] overflow-hidden">
-                  <Image src={p.image} alt={f.name} fill priority={i === 0} sizes="(min-width:1024px) 25vw, 50vw" className="object-cover mix-blend-multiply transition-transform duration-[1200ms] group-hover:scale-[1.02]" />
-                </div>
-                <div className="px-3 md:px-5 pt-4 pb-2">
-                  <div className="text-[11px] tracking-[0.18em] uppercase">Made in Morocco</div>
-                  <div className="mt-1 text-[clamp(1.25rem,2vw,1.6rem)] lg:text-[clamp(1rem,1.5vw,1.2rem)] tracking-[0.06em] uppercase">{f.name}</div>
-                  <span className="mt-2 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
-                </div>
-              </Link>
-            );
-          })}
-        </section>
-
-        {/* the line */}
-        <section className="px-6 py-20 md:py-28 lg:py-24 text-center">
-          <p className="text-[11px] tracking-[0.2em] uppercase">Indigo &amp; Lavender · Since 2012</p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-[clamp(1.8rem,3.6vw,3rem)] lg:text-[clamp(1.35rem,2.7vw,2.25rem)] leading-[1.15] tracking-[0.04em] uppercase font-light">
-            Made by hand in Morocco, for summers by the sea
+        {/* masthead line */}
+        <section className="px-6 pt-24 pb-20 md:pt-32 md:pb-24 lg:pt-24 lg:pb-[4.5rem] text-center">
+          <p className={kick}>The summer edit · Since 2012</p>
+          <h1 className="il-serif mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,5rem)] lg:text-[clamp(1.8rem,4.2vw,3.75rem)] leading-[1.02]">
+            Summer by the sea, made by hand in Morocco
           </h1>
-          <Link href="/baskets" className="mt-7 inline-block bg-ink text-white px-10 py-4 text-[12px] tracking-[0.18em] uppercase hover:opacity-85">Shop the collection</Link>
+          <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.75]">
+            Palm baskets for the market, foutas that dry fast on the terrace, wool blankets for the evenings when the wind comes off the water. Everything here is woven, knotted or stitched by hand.
+          </p>
         </section>
 
-        {/* new arrivals */}
-        <section className="px-3 md:px-4">
-          <div className="px-1 mb-5 flex items-baseline justify-between">
-            <h2 className="text-[12px] tracking-[0.18em] uppercase">New arrivals</h2>
-            <Link href="/baskets" className="text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop all</Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-2 gap-y-10">
-            {arrivals.map((p) => <Card key={p.slug} p={p} />)}
-          </div>
-        </section>
-
-        {/* the lavender fouta, full width */}
-        <section className="mt-24 md:mt-32">
-          <Link href="/towels" className="group relative block h-[70vh] min-h-[420px] max-h-[760px] overflow-hidden">
-            <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="100vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-[1.02]" />
-            <span className="absolute left-4 bottom-8 md:left-8 md:bottom-10 bg-white px-6 py-5 md:px-8 md:py-6">
-              <span className="block text-[11px] tracking-[0.18em] uppercase">Fouta towels</span>
-              <span className="mt-1.5 block text-[clamp(1.3rem,2.2vw,1.9rem)] lg:text-[clamp(1rem,1.65vw,1.45rem)] tracking-[0.05em] uppercase">From the beach to the chair</span>
-              <span className="mt-3 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
-            </span>
-          </Link>
-        </section>
-
-        {/* two lifestyle pictures */}
-        <section className="mt-2 grid md:grid-cols-2 gap-2">
-          {[
-            { src: "/life/basket-hat.webp", alt: "A market basket with a striped fouta, a straw hat and bread by the window", kicker: "Market baskets", title: "Packed for the day", href: "/baskets" },
-            { src: "/life/basket-window.webp", alt: "A market basket of flowers and baguettes on a wooden table by the window", kicker: "Market baskets", title: "Home from the market", href: "/baskets" },
-          ].map((x) => (
-            <Link key={x.src} href={x.href} className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Image src={x.src} alt={x.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.02]" />
-              </div>
-              <div className="md:px-2"><Label kicker={x.kicker} title={x.title} /></div>
-            </Link>
-          ))}
-        </section>
-
-        {/* shop by category */}
-        <section className="mt-24 md:mt-32 px-3 md:px-4">
-          <h2 className="px-1 mb-5 text-[12px] tracking-[0.18em] uppercase">Shop by category</h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+        {/* the collection, Kinfolk row */}
+        <section className="px-4 md:px-8 lg:px-12">
+          <RowHead title="The collection" href="/baskets" more="Shop all" />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-[10px] gap-y-10">
             {FAMILIES.map((f) => {
-              const p = byFamily(f.key).slice(-1)[0];
-              return (
-                <Link key={f.key} href={`/${f.key}`} className="group block">
-                  <div className="relative aspect-square bg-[#f6f6f6] overflow-hidden">
-                    <Image src={p.image} alt={f.name} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover mix-blend-multiply" />
-                  </div>
-                  <p className="mt-3 px-1 text-[12px] tracking-[0.16em] uppercase group-hover:underline underline-offset-[6px]">{f.short}</p>
-                </Link>
-              );
+              const p = byFamily(f.key)[0];
+              return <TallCard key={f.key} href={`/${f.key}`} src={p.image} alt={f.name} meta="Made in Morocco" title={f.name} line={f.line} contain={f.key === "rugs"} />;
             })}
           </div>
         </section>
 
+        {/* first spread */}
+        <div className="mt-28 md:mt-36 lg:mt-28">
+          <Spread
+            src="/life/basket-window.webp"
+            alt="A market basket of flowers and baguettes on a wooden table by the window"
+            caption="Barcelona, home from the Saturday market."
+            kicker="Market baskets"
+            title="Home from the market"
+            href="/baskets"
+            cta="Shop the baskets"
+            pieces={[bySlug("basket-barcelona"), bySlug("basket-camargue"), bySlug("basket-paris")]}
+          >
+            <p className="il-drop">Bread under one arm, peonies in the basket, the leather handles warm from the sun. The French market basket is woven by hand from doum palm and finished with leather handles, stitched in Morocco.</p>
+            <p>Big enough for a week of vegetables, light enough to carry home on foot.</p>
+          </Spread>
+        </div>
+
+        {/* full bleed */}
+        <section className="mt-28 md:mt-36 lg:mt-28">
+          <Link href="/towels" className="group relative block h-[80vh] min-h-[460px] max-h-[860px] overflow-hidden">
+            <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="100vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" />
+          </Link>
+          <div className="px-4 md:px-8 lg:px-12 mt-6 grid md:grid-cols-12 gap-6">
+            <div className="md:col-span-5">
+              <p className={kick}>Fouta towels</p>
+              <h2 className="il-serif mt-3 text-[clamp(2rem,3.6vw,3rem)] lg:text-[clamp(1.5rem,2.7vw,2.25rem)] leading-[1.05]">From the beach to the chair</h2>
+            </div>
+            <div className="md:col-span-5 md:col-start-8 text-[16px] leading-[1.75]">
+              <p>Flat-woven cotton, light enough to pack ten, with a fringe knotted by hand. It goes to the beach in the morning, the hammam in the afternoon, and ends the day over the back of a chair.</p>
+              <Link href="/towels" className="mt-5 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">Shop the foutas</Link>
+            </div>
+          </div>
+        </section>
+
+        {/* second spread */}
+        <div className="mt-28 md:mt-36 lg:mt-28">
+          <Spread
+            flip
+            src="/life/basket-hat.webp"
+            alt="A market basket with a striped fouta, a straw hat and bread by the window"
+            caption="Packed for the day: a basket, a fouta, the hat."
+            kicker="For the day out"
+            title="Packed by ten, on the sand by eleven"
+            href="/baskets"
+            cta="Shop the edit"
+            pieces={[bySlug("basket-sainte-marie"), bySlug("fouta-sky"), bySlug("pompom-miss-grey")]}
+          >
+            <p>A basket on the shoulder, a fouta rolled inside, a blanket for when the sun goes down. Nothing heavy, nothing that minds sand.</p>
+          </Spread>
+        </div>
+
+        {/* a line between hairlines */}
+        <section className="mx-4 md:mx-8 lg:mx-12 mt-28 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
+          <p className="il-serif mx-auto max-w-3xl text-[clamp(1.7rem,3.4vw,2.8rem)] lg:text-[clamp(1.3rem,2.55vw,2.1rem)] leading-[1.2]">
+            Every piece is made by hand in Morocco, by people who have done it all their lives, and sent to you from Marrakech.
+          </p>
+          <p className={`mt-6 ${kick}`}>Indigo &amp; Lavender · Marrakech</p>
+        </section>
+
+        {/* rugs */}
+        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
+          <div className="md:col-span-5">
+            <p className={kick}>Beni Ourain rugs · Made to order</p>
+            <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">White wool, knotted to your size</h2>
+            <p className="mt-6 max-w-md text-[16px] leading-[1.75]">Undyed sheep&rsquo;s wool from the Middle Atlas, a deep soft pile, and the old lines drawn in black or in the wool itself. Tell us the size of the room and the rug is knotted for it.</p>
+            <Link href="/rugs" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">See the four designs</Link>
+          </div>
+          <div className="md:col-span-7 grid grid-cols-2 gap-[10px]">
+            {rugs.map((p) => (
+              <Link key={p.slug} href={`/shop/${p.slug}`} className="group block">
+                <div className="relative aspect-[3/4] bg-[#f6f6f6] overflow-hidden">
+                  <Image src={p.image} alt={`${p.name} Beni Ourain rug`} fill sizes="(min-width:768px) 28vw, 50vw" className="object-contain p-5 mix-blend-multiply transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+                </div>
+                <p className="il-serif mt-3 text-[1.25rem] lg:text-[1.1rem] group-hover:underline underline-offset-4 decoration-1">{p.name}</p>
+                <p className="text-[12px]">{p.line}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* new arrivals */}
+        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
+          <RowHead title="New arrivals" href="/baskets" more="Shop all" />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-[10px] gap-y-10">
+            {arrivals.map((p) => <Card key={p.slug} p={p} />)}
+          </div>
+        </section>
+
+        <div className="h-24 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>
