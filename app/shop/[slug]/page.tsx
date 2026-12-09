@@ -23,17 +23,18 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   return (
     <div className="shop">
       <ShopHeader />
-      <main className="px-6 md:px-12">
-        <div className="pt-10 md:pt-16 grid md:grid-cols-[1.3fr_1fr] gap-12 md:gap-24 items-start">
-          <div className="relative aspect-[4/5] bg-[#f7f7f7]">
-            <Image src={p.image} alt={p.name} fill sizes="(min-width:768px) 55vw, 100vw" className="object-cover" priority />
+      <main className="px-4 md:px-8">
+        <p className="pt-6 text-[11px] tracking-[0.18em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / <Link href={`/${p.family}`} className="hover:underline underline-offset-4">{fam.short}</Link> / {p.name}</p>
+        <div className="pt-6 md:pt-8 grid md:grid-cols-[1.4fr_1fr] gap-10 md:gap-16 lg:gap-24 items-start">
+          <div className="relative aspect-[4/5] bg-[#f6f6f6]">
+            <Image src={p.image} alt={p.name} fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover mix-blend-multiply" priority />
           </div>
-          <div className="md:sticky md:top-16 md:pt-24">
-            <Link href={`/${p.family}`} className="text-[13px] tracking-[0.18em] uppercase hover:opacity-60">{fam.name}</Link>
-            <h1 className="mt-4 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.05] tracking-[-0.03em] font-light">{p.name}</h1>
-            <p className="mt-4 text-[17px]">{p.line}</p>
-            <p className="mt-8 text-[15px] leading-relaxed max-w-md">{p.detail}</p>
-            <p className="mt-10 text-[17px]">{out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
+          <div className="md:sticky md:top-28 md:pt-10">
+            <p className="text-[11px] tracking-[0.18em] uppercase">{fam.one}</p>
+            <h1 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] lg:text-[clamp(1.15rem,1.95vw,1.6rem)] tracking-[0.08em] uppercase font-light">{p.name}</h1>
+            <p className="mt-2 text-[15px]">{p.line}</p>
+            
+            <p className="mt-6 text-[15px] tracking-[0.04em]">{out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
             {out ? (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Back in stock: " + p.name)}&body=${ask}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Tell me when it&apos;s back</a>
@@ -45,7 +46,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(p.name)}&body=${msg}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Order by email</a>
               </div>
             )}
-            <ul className="mt-10 border-t border-ink/15 text-[14px]">
+            <details open className="mt-10 border-t border-ink/15 group">
+              <summary className="py-4 flex justify-between cursor-pointer list-none text-[12px] tracking-[0.16em] uppercase [&::-webkit-details-marker]:hidden">Details<span aria-hidden className="group-open:rotate-45 transition-transform">+</span></summary>
+              <p className="pb-5 text-[14px] leading-relaxed max-w-md">{p.detail}</p>
+            </details>
+            <ul className="border-t border-ink/15 text-[13px]">
               <li className="py-4 border-b border-ink/15 flex justify-between"><span>Made by hand in Morocco</span><span>Each piece varies a little</span></li>
               <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/shipping" className="hover:opacity-60">Shipping</Link><span>Tracked, from Marrakech</span></li>
               <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>Final sale</span></li>
@@ -54,9 +59,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
         {more.length > 0 && (
-          <section className="mt-40">
-            <h2 className="mb-10 text-[clamp(1.4rem,2.5vw,2rem)] tracking-[-0.02em] font-light">More {fam.name.toLowerCase()}</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 md:gap-x-10">{more.map((x) => <Card key={x.slug} p={x} />)}</div>
+          <section className="mt-28 -mx-1 md:-mx-4 px-0">
+            <h2 className="mb-5 text-[12px] tracking-[0.18em] uppercase">You may also like</h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-2 gap-y-12">{more.map((x) => <Card key={x.slug} p={x} />)}</div>
           </section>
         )}
       </main>

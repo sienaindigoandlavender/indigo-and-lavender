@@ -4,11 +4,11 @@
 export type Family = "baskets" | "blankets" | "towels" | "poufs";
 export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number };
 
-export const FAMILIES: { key: Family; name: string; line: string }[] = [
-  { key: "baskets", name: "Market baskets", line: "Palm leaf, woven by hand, leather handles." },
-  { key: "blankets", name: "Pom pom blankets", line: "Wool and cotton, with pom poms on every corner." },
-  { key: "towels", name: "Fouta towels", line: "Light cotton for the beach, the hammam and the bath." },
-  { key: "poufs", name: "Leather poufs", line: "Goat leather, stitched and embroidered by hand." },
+export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
+  { key: "baskets", name: "Market baskets", short: "Baskets", one: "Market basket", line: "Palm leaf, woven by hand, leather handles." },
+  { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
+  { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton for the beach, the hammam and the bath." },
+  { key: "poufs", name: "Leather poufs", short: "Poufs", one: "Leather pouf", line: "Goat leather, stitched and embroidered by hand." },
 ];
 
 const b = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `basket-${slug}`, family: "baskets", name, line, detail, image: `/shop/basket-${slug}.webp` });

@@ -7,21 +7,24 @@ export function ShopHeader() {
   return (
     <>
       <div className="bg-ink text-white text-center text-[12px] tracking-[0.14em] uppercase py-2.5 px-4">Made by hand in Morocco · Shipped from Marrakech</div>
-      <header className="px-6 md:px-12 pt-7 pb-6 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
-          <Image src="/cat.png" alt="" width={36} height={36} className="h-12 w-12" priority />
-          <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-9 w-auto md:h-11" priority />
-        </Link>
-        <div className="flex items-center gap-8">
-          <nav className="hidden md:flex gap-8 text-[13px] tracking-[0.14em] uppercase">
-            {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="hover:opacity-60 transition-opacity">{f.name}</Link>)}
+      <header className="sticky top-0 z-30 bg-white border-b border-ink/10">
+        <div className="px-4 md:px-8 h-16 md:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-6">
+          <nav className="hidden md:flex gap-7 text-[12px] tracking-[0.16em] uppercase">
+            {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="hover:underline underline-offset-[6px]">{f.short}</Link>)}
           </nav>
-          <Link href="/basket" aria-label="Basket" className="flex items-center gap-1.5 hover:opacity-60"><BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span></Link>
+          <span className="md:hidden" />
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Indigo & Lavender">
+            <Image src="/cat.png" alt="" width={36} height={36} className="h-9 w-9 md:h-10 md:w-10" priority />
+            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto md:h-9" priority />
+          </Link>
+          <div className="flex justify-end">
+            <Link href="/basket" aria-label="Basket" className="flex items-center gap-1.5 hover:opacity-60"><BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span></Link>
+          </div>
         </div>
+        <nav className="md:hidden px-4 pb-3 flex justify-center gap-6 text-[11px] tracking-[0.16em] uppercase">
+          {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap">{f.short}</Link>)}
+        </nav>
       </header>
-      <nav className="md:hidden px-6 pb-4 flex gap-6 text-[12px] tracking-[0.14em] uppercase overflow-x-auto">
-        {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap">{f.name}</Link>)}
-      </nav>
     </>
   );
 }
@@ -29,7 +32,7 @@ export function ShopHeader() {
 const col = "text-[12px] tracking-[0.18em] uppercase mb-5";
 export function ShopFooter() {
   return (
-    <footer className="mt-40 border-t border-ink/15">
+    <footer className="mt-32 border-t border-ink/15">
       <div className="px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
         <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender"><Image src="/cat.png" alt="" width={32} height={32} className="h-8 w-8" /><Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto" /></Link>
@@ -58,15 +61,15 @@ export function Card({ p }: { p: Product }) {
   const out = stockOf(p.slug) <= 0;
   return (
     <Link href={`/shop/${p.slug}`} className="group block">
-      <div className="relative aspect-[4/5] bg-[#f7f7f7] overflow-hidden">
-        <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-        {out && <span className="absolute top-3 left-3 bg-white text-ink text-[11px] tracking-[0.14em] uppercase px-2.5 py-1">Sold out</span>}
+      <div className="relative aspect-[4/5] bg-[#f6f6f6] overflow-hidden">
+        <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover mix-blend-multiply transition-opacity duration-500 group-hover:opacity-90" />
+        {out && <span className="absolute bottom-3 left-3 text-[10px] tracking-[0.16em] uppercase">Sold out</span>}
       </div>
-      <div className="mt-4 flex justify-between gap-4 text-[15px]">
-        <span>{p.name}</span>
+      <div className="mt-3 px-1 flex justify-between gap-4 text-[13px]">
+        <span className="group-hover:underline underline-offset-4">{p.name}</span>
         <span>{p.price ? `€${p.price}` : ""}</span>
       </div>
-      <p className="text-[13px] mt-1">{p.line}</p>
+      <p className="px-1 text-[12px] mt-0.5">{FAMILIES.find((f) => f.key === p.family)?.one}</p>
     </Link>
   );
 }
