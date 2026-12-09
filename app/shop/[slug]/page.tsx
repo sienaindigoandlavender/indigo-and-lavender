@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
-import { PRODUCTS, FAMILIES, bySlug, byFamily, WHATSAPP, EMAIL, stockOf } from "@/lib/products";
+import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf } from "@/lib/products";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
 export const dynamicParams = false;
@@ -38,12 +38,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             {out ? (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Back in stock: " + p.name)}&body=${ask}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Tell me when it&apos;s back</a>
-                <a href={`https://wa.me/${WHATSAPP}?text=${ask}`} target="_blank" rel="noopener" className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Ask on WhatsApp</a>
+                <a href={`/contact?about=${encodeURIComponent(p.name)}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Ask about this piece</a>
               </div>
             ) : (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a href={`https://wa.me/${WHATSAPP}?text=${msg}`} target="_blank" rel="noopener" className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Order on WhatsApp</a>
-                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(p.name)}&body=${msg}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Order by email</a>
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(p.name)}&body=${msg}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Order by email</a>
+                <a href={`/contact?about=${encodeURIComponent(p.name)}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Ask about this piece</a>
               </div>
             )}
             <details open className="mt-10 border-t border-ink/15 group">

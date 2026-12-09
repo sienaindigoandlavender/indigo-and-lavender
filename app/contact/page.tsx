@@ -1,14 +1,15 @@
 import { Page } from "@/components/Shop";
-import { EMAIL, WHATSAPP } from "@/lib/products";
-export const metadata = { title: "Contact · Indigo & Lavender" };
-export default function Contact() {
+import ContactForm from "@/components/ContactForm";
+import { EMAIL } from "@/lib/products";
+
+export const metadata = { title: "Contact · Indigo & Lavender", alternates: { canonical: "https://indigoandlavender.love/contact" } };
+
+export default function Contact({ searchParams }: { searchParams: { about?: string } }) {
   return (
     <Page title="Contact">
-      <p>For an order, a question about a piece or a trade enquiry, write to us. We answer within a day.</p>
-      <h2>Email</h2>
-      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-      <h2>WhatsApp</h2>
-      <p><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+      <p>For an order, a question about a piece or a trade enquiry, write to us here. We answer within a day.</p>
+      <ContactForm about={searchParams.about ? String(searchParams.about).slice(0, 200) : ""} />
+      <p className="mt-14 text-[14px]">Or by email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </Page>
   );
 }
