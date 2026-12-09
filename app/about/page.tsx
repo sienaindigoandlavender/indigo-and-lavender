@@ -30,13 +30,13 @@ export default function About() {
       <h2>The founder</h2>
       <p>
         Indigo &amp; Lavender was founded in 2012 by Jacqueline Malika Ng. For eight years its baskets, blankets and rugs
-        went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair, until 2020
-        brought the world to a stop.
+        went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair.
       </p>
       <p>
-        Jacqueline lives in Marrakech, where the pieces are still made by hand and wrapped before they leave. She has
-        brought the brand back as it began: a short list of things she would keep in her own house, and nothing that does
-        not earn its place.
+        In Marrakech since 2012, she is the host and architect behind{" "}
+        <a href="https://www.riaddisiena.com" target="_blank" rel="noopener">Riad di Siena</a>, and also the founder of{" "}
+        <a href="https://www.slowmorocco.com" target="_blank" rel="noopener">Slow Morocco</a> and{" "}
+        <a href="https://www.zfriti.com" target="_blank" rel="noopener">Zfriti</a>.
       </p>
     </Page>
   );
