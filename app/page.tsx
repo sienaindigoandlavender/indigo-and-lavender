@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
+import HeroCarousel from "@/components/HeroCarousel";
 import { FAMILIES, byFamily, PRODUCTS } from "@/lib/products";
 
 /* A retailer's home page, after J.Crew and Banana Republic: edge-to-edge pictures, small capital labels, "Shop now". */
@@ -24,8 +25,10 @@ export default function Home() {
     <div className="shop">
       <ShopHeader />
       <main>
-        {/* the opening: three pictures, edge to edge */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-2">
+        <HeroCarousel />
+
+        {/* the families, edge to edge */}
+        <section className="mt-2 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-2">
           {FAMILIES.map((f, i) => {
             const p = lead(f.key);
             return (

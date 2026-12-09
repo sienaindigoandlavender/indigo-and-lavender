@@ -326,3 +326,4 @@ input::placeholder, textarea::placeholder {
 .shop * { border-radius: 0 !important; }
 html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
 .shop h1, .shop h2, .shop h3 { font-family: inherit; }
+.shop .il-dot { border-radius: 9999px !important; } /* true circles stay round (house rule) */
