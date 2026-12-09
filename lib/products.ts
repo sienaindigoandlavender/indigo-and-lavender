@@ -4,8 +4,8 @@
 export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
 export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean };
 
-/** Made-to-order sizes for the Beni Ourain rugs (cm), plus "your own size" on the product page. */
-export const RUG_SIZES = ["120 × 180", "160 × 230", "200 × 300", "250 × 350", "300 × 400"];
+/** Made-to-order sizes for the Beni Ourain rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
+export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
   { key: "baskets", name: "Market baskets", short: "Baskets", one: "Market basket", line: "Palm leaf, woven by hand, leather handles." },

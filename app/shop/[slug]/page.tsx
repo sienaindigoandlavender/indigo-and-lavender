@@ -39,7 +39,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
           <div className="md:sticky md:top-28 md:pt-10">
             <p className="text-[11px] tracking-[0.18em] uppercase">{fam.one}</p>
-            <h1 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] lg:text-[clamp(1.15rem,1.95vw,1.6rem)] tracking-[0.08em] uppercase font-light">{p.name}</h1>
+            <h1 className="il-serif mt-3 text-[clamp(2.2rem,4vw,3.4rem)] lg:text-[clamp(1.65rem,3vw,2.55rem)] leading-[1.02]">{p.name}</h1>
             <p className="mt-2 text-[15px]">{p.line}</p>
             
             <p className="mt-6 text-[15px] tracking-[0.04em]">{p.madeToOrder ? "Made to order · Price on request" : out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
