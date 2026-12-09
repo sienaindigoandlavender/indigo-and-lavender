@@ -9,20 +9,14 @@ export function ShopHeader() {
     <>
       <div className="bg-ink text-white text-center text-[12px] tracking-[0.14em] uppercase py-2.5 px-4">Made by hand in Morocco · Shipped from Marrakech</div>
       <header className="sticky top-0 z-30 bg-white border-b border-ink/10">
-        <div className="px-4 md:px-8 h-16 md:h-20 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="Indigo & Lavender">
-            <Image src="/cat.png" alt="" width={36} height={36} className="h-9 w-9 md:h-10 md:w-10" priority />
-            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto md:h-9" priority />
+        <div className="relative px-4 md:px-8 pt-5 pb-3 md:pt-7 md:pb-4 flex justify-center">
+          <Link href="/" aria-label="Indigo & Lavender">
+            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-11 w-auto md:h-16 lg:h-[4.5rem]" priority />
           </Link>
-          <nav className="hidden md:flex gap-9 text-[12px] tracking-[0.16em] uppercase">
-            {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="hover:underline underline-offset-[6px]">{f.short}</Link>)}
-          </nav>
-          <div className="flex justify-end">
-            <Link href="/basket" aria-label="Basket" className="flex items-center gap-1.5 hover:opacity-60"><BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span></Link>
-          </div>
+          <Link href="/basket" aria-label="Basket" className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 flex items-center gap-1.5 hover:opacity-60"><BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span></Link>
         </div>
-        <nav className="md:hidden px-4 pb-3 flex justify-center gap-6 text-[11px] tracking-[0.16em] uppercase">
-          {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap">{f.short}</Link>)}
+        <nav className="px-4 pb-3 md:pb-4 flex justify-center gap-4 md:gap-10 text-[11px] md:text-[12px] tracking-[0.16em] uppercase">
+          {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap hover:underline underline-offset-[6px]">{f.short}</Link>)}
         </nav>
       </header>
     </>
@@ -39,7 +33,6 @@ export function ShopFooter() {
         <div className="bg-[#1E2A4A] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
-              <Image src="/cat.png" alt="" width={32} height={32} className="h-9 w-9" />
               <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto brightness-0 invert" />
             </Link>
             <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels, poufs and rugs, made by hand in Morocco since 2012.</p>
