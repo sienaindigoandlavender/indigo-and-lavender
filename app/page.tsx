@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import HeroCarousel from "@/components/HeroCarousel";
-import { FAMILIES, byFamily, PRODUCTS } from "@/lib/products";
+import { FAMILIES, byFamily } from "@/lib/products";
 
 /* A retailer's home page, after J.Crew and Banana Republic: edge-to-edge pictures, small capital labels, "Shop now". */
 
@@ -17,7 +17,6 @@ function Label({ kicker, title }: { kicker?: string; title: string }) {
 }
 
 export default function Home() {
-  const [, blankets, , poufs] = FAMILIES;
   const lead = (k: (typeof FAMILIES)[number]["key"]) => byFamily(k)[0];
   const arrivals = [byFamily("baskets")[1], byFamily("poufs")[0], byFamily("blankets")[2], byFamily("towels")[2], byFamily("poufs")[2], byFamily("baskets")[3]].filter(Boolean);
 
@@ -66,19 +65,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* two large pictures */}
-        <section className="mt-24 md:mt-32 grid md:grid-cols-2 gap-2 md:px-4">
-          {[blankets, poufs].filter(Boolean).map((f) => {
-            const p = byFamily(f.key)[1] ?? lead(f.key);
-            return (
-              <Link key={f.key} href={`/${f.key}`} className="group block">
-                <div className="relative aspect-[4/5] bg-[#f6f6f6] overflow-hidden">
-                  <Image src={p.image} alt={f.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover mix-blend-multiply transition-transform duration-[1200ms] group-hover:scale-[1.02]" />
-                </div>
-                <Label kicker={f.short} title={f.line.split(",")[0].replace(/\.$/, "")} />
-              </Link>
-            );
-          })}
+        {/* the lavender fouta, full width */}
+        <section className="mt-24 md:mt-32">
+          <Link href="/towels" className="group relative block h-[70vh] min-h-[420px] max-h-[760px] overflow-hidden">
+            <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="100vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-[1.02]" />
+            <span className="absolute left-4 bottom-8 md:left-8 md:bottom-10 bg-white px-6 py-5 md:px-8 md:py-6">
+              <span className="block text-[11px] tracking-[0.18em] uppercase">Fouta towels</span>
+              <span className="mt-1.5 block text-[clamp(1.3rem,2.2vw,1.9rem)] lg:text-[clamp(1rem,1.65vw,1.45rem)] tracking-[0.05em] uppercase">From the beach to the chair</span>
+              <span className="mt-3 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
+            </span>
+          </Link>
+        </section>
+
+        {/* two lifestyle pictures */}
+        <section className="mt-2 grid md:grid-cols-2 gap-2">
+          {[
+            { src: "/life/basket-hat.webp", alt: "A market basket with a striped fouta, a straw hat and bread by the window", kicker: "Market baskets", title: "Packed for the day", href: "/baskets" },
+            { src: "/life/basket-window.webp", alt: "A market basket of flowers and baguettes on a wooden table by the window", kicker: "Market baskets", title: "Home from the market", href: "/baskets" },
+          ].map((x) => (
+            <Link key={x.src} href={x.href} className="group block">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image src={x.src} alt={x.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.02]" />
+              </div>
+              <div className="md:px-2"><Label kicker={x.kicker} title={x.title} /></div>
+            </Link>
+          ))}
         </section>
 
         {/* shop by category */}
@@ -99,21 +110,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* the promise, as a retailer states it */}
-        <section className="mt-24 md:mt-32 border-y border-ink/10">
-          <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink/10 text-center">
-            {[
-              ["Made by hand", "Woven in Morocco. Every piece varies a little."],
-              ["Shipped from Marrakech", "Tracked delivery, packed by us."],
-              [`${PRODUCTS.length} pieces`, "Baskets, blankets, towels and poufs, chosen one by one."],
-            ].map(([t, s]) => (
-              <div key={t} className="px-6 py-8">
-                <p className="text-[12px] tracking-[0.18em] uppercase">{t}</p>
-                <p className="mt-2 text-[13px]">{s}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </main>
       <ShopFooter />
     </div>

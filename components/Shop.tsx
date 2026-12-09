@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import BasketIcon from "./BasketIcon";
+import Newsletter from "./Newsletter";
 import { FAMILIES, EMAIL, WHATSAPP, stockOf, type Product } from "@/lib/products";
 
 export function ShopHeader() {
@@ -29,30 +30,42 @@ export function ShopHeader() {
 }
 
 const col = "text-[12px] tracking-[0.18em] uppercase mb-5";
+/* The house ombre footer, as on every site of the ecosystem: three levels, #1f1f1f, #161616, #0e0e0e, no borders. */
 export function ShopFooter() {
   return (
-    <footer className="mt-32 border-t border-ink/15">
-      <div className="px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
-        <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender"><Image src="/cat.png" alt="" width={32} height={32} className="h-8 w-8" /><Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto" /></Link>
-          <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels and poufs, made by hand in Morocco since 2012.</p>
+    <>
+      <Newsletter />
+      <footer className="text-white">
+        <div className="bg-[#1f1f1f] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
+              <Image src="/cat.png" alt="" width={32} height={32} className="h-9 w-9" />
+              <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto brightness-0 invert" />
+            </Link>
+            <p className="mt-5 max-w-[16rem]">Baskets, blankets, towels and poufs, made by hand in Morocco since 2012.</p>
+          </div>
+          <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:underline underline-offset-4">{f.name}</Link></li>)}</ul></div>
+          <div><p className={col}>Help</p><ul className="space-y-3">
+            <li><Link href="/shipping" className="hover:underline underline-offset-4">Shipping</Link></li>
+            <li><Link href="/returns" className="hover:underline underline-offset-4">Returns</Link></li>
+            <li><Link href="/contact" className="hover:underline underline-offset-4">Contact</Link></li>
+          </ul></div>
+          <div><p className={col}>Write to us</p><ul className="space-y-3">
+            <li><a href={`mailto:${EMAIL}`} className="hover:underline underline-offset-4 break-all">{EMAIL}</a></li>
+            <li><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" className="hover:underline underline-offset-4">WhatsApp</a></li>
+          </ul></div>
         </div>
-        <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:opacity-60">{f.name}</Link></li>)}</ul></div>
-        <div><p className={col}>Help</p><ul className="space-y-3">
-          <li><Link href="/shipping" className="hover:opacity-60">Shipping</Link></li>
-          <li><Link href="/returns" className="hover:opacity-60">Returns</Link></li>
-          <li><Link href="/contact" className="hover:opacity-60">Contact</Link></li>
-        </ul></div>
-        <div><p className={col}>Write to us</p><ul className="space-y-3">
-          <li><a href={`mailto:${EMAIL}`} className="hover:opacity-60 break-all">{EMAIL}</a></li>
-          <li><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" className="hover:opacity-60">WhatsApp</a></li>
-        </ul></div>
-      </div>
-      <div className="px-6 md:px-12 py-6 border-t border-ink/15 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
-        <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Marrakech</p>
-        <div className="flex gap-6"><Link href="/terms" className="hover:opacity-60">Terms</Link><Link href="/privacy" className="hover:opacity-60">Privacy</Link></div>
-      </div>
-    </footer>
+        <div className="bg-[#161616] px-6 md:px-12 py-6 flex flex-wrap gap-x-8 gap-y-2 text-[12px] tracking-[0.14em] uppercase">
+          <span>Made by hand in Morocco</span>
+          <span>Shipped from Marrakech</span>
+          <span>Since 2012</span>
+        </div>
+        <div className="bg-[#0e0e0e] px-6 md:px-12 py-5 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
+          <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Marrakech</p>
+          <div className="flex gap-6"><Link href="/terms" className="hover:underline underline-offset-4">Terms</Link><Link href="/privacy" className="hover:underline underline-offset-4">Privacy</Link></div>
+        </div>
+      </footer>
+    </>
   );
 }
 
