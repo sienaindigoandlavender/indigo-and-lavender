@@ -17,6 +17,7 @@ export function ShopHeader() {
         </div>
         <nav className="px-4 pb-3 md:pb-4 flex justify-center gap-4 md:gap-10 text-[11px] md:text-[12px] tracking-[0.16em] uppercase">
           {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap hover:underline underline-offset-[6px]">{f.short}</Link>)}
+          <Link href="/journal" className="whitespace-nowrap hover:underline underline-offset-[6px]">Journal</Link>
         </nav>
       </header>
     </>
@@ -40,6 +41,7 @@ export function ShopFooter() {
             <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:underline underline-offset-4">{f.short}</Link></li>)}</ul></div>
             <div><p className={col}>Help</p><ul className="space-y-3">
               <li><Link href="/about" className="hover:underline underline-offset-4">About</Link></li>
+              <li><Link href="/journal" className="hover:underline underline-offset-4">Journal</Link></li>
               <li><Link href="/shipping" className="hover:underline underline-offset-4">Shipping</Link></li>
               <li><Link href="/returns" className="hover:underline underline-offset-4">Returns</Link></li>
               <li><Link href="/contact" className="hover:underline underline-offset-4">Contact</Link></li>

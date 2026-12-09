@@ -4,6 +4,8 @@ import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import HeroCarousel from "@/components/HeroCarousel";
 import { RowHead, TallCard, Spread, kick } from "@/components/Mag";
 import { FAMILIES, byFamily, PRODUCTS } from "@/lib/products";
+import { STORIES } from "@/lib/journal";
+import { storyImage, isPackshot } from "@/lib/journalImage";
 
 /* The home page as a magazine (9 Dec 2026): a cover, a masthead line, Kinfolk rows and editorial spreads.
    White, black ink, roman serif headlines, small spaced capitals. Clean, never busy. */
@@ -118,6 +120,14 @@ export default function Home() {
                 <p className="text-[12px]">{p.line}</p>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* from the journal */}
+        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
+          <RowHead title="From the Journal" href="/journal" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-[10px] gap-y-12">
+            {STORIES.slice(0, 4).map((st) => { const im = storyImage(st); return <TallCard key={st.slug} href={`/journal/${st.slug}`} src={im} alt={st.alt} meta={st.kind} title={st.title} line={st.dek} contain={isPackshot(im)} />; })}
           </div>
         </section>
 
