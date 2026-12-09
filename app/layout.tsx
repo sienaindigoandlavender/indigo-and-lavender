@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import IIFooter from "@/components/IIFooter";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/inter";
-import "@fontsource/instrument-serif/400.css";
+import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "./globals.css";
 

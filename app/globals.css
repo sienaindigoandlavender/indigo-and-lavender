@@ -328,13 +328,13 @@ html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
 .shop h1, .shop h2, .shop h3 { font-family: inherit; }
 .shop .il-dot { border-radius: 9999px !important; } /* true circles stay round (house rule) */
 /* The magazine turn (9 Dec 2026): a roman serif for headlines only, never italic. */
-.shop .il-serif { font-family: "Instrument Serif", Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
+.shop .il-serif { font-family: "Source Serif 4 Variable", Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
 .shop .il-drop::first-letter { font-family: "Fraunces Variable", Georgia, serif; font-weight: 300; float: left; font-size: 4.2em; line-height: .82; padding: .06em .1em 0 0; }
 .shop p { margin-bottom: 0; }
 .shop h1, .shop h2, .shop h3 { margin-bottom: 0; }
 
 /* One serif for all reading text (Jacqueline, 9 Dec 2026: "use a cooler font", then "change all body text").
-   Instrument Serif, roman only; font-size-adjust keeps it the same visual size as Inter. Small capital labels,
+   Source Serif 4, close to the Tiempos Anthropic uses ("not readable" with Instrument Serif). Small capital labels,
    tiny captions, buttons, nav and form fields stay in Inter. */
-.shop p:not(.uppercase):not([class*="text-[11px]"]):not([class*="text-[12px]"]):not([class*="text-[13px]"]) { font-family: "Instrument Serif", Georgia, serif; font-size-adjust: 0.5; letter-spacing: -0.003em; }
+.shop p:not(.uppercase):not([class*="text-[11px]"]):not([class*="text-[12px]"]):not([class*="text-[13px]"]) { font-family: "Source Serif 4 Variable", Georgia, serif; font-weight: 400; letter-spacing: 0; }
 .shop footer p, .shop nav p, .shop form p { font-family: inherit; font-size-adjust: none; }
