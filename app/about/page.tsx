@@ -29,7 +29,7 @@ export default function About() {
 
       <h2>The founder</h2>
       <p>
-        Indigo &amp; Lavender was founded in 2012 by Jacqueline Malika Ng. For eight years its baskets, blankets and rugs
+        Indigo &amp; Lavender was founded in 2012 by Jacqueline Malika Ng. Its baskets, blankets and rugs
         went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair.
       </p>
       <p>
