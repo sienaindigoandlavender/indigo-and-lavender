@@ -326,3 +326,15 @@ input::placeholder, textarea::placeholder {
 .shop * { border-radius: 0 !important; }
 html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
 .shop h1, .shop h2, .shop h3 { font-family: inherit; }
+
+/* The shop, sexier (Jacqueline, 9 Dec 2026: "Mediterranean living… full of light and joy", white ground kept).
+   Indigo is the ink of the brand, lavender the soft wash, and each family has its own sunlit tint. */
+.shop { --indigo: #26357F; --lavender: #B9A8E6; --lav-wash: #F3EFFC; }
+.il-display, .shop .il-display { font-family: "Fraunces Variable", Georgia, serif; font-style: italic; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; }
+.text-indigo { color: var(--indigo); }
+.bg-indigo { background: var(--indigo); }
+.bg-lav { background: var(--lav-wash); }
+@keyframes il-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.il-marquee { display: flex; width: max-content; animation: il-drift 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .il-marquee { animation: none; } }
+.shop .il-dot { border-radius: 9999px !important; } /* true circles stay round (house rule) */
