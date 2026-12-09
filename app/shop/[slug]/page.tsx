@@ -48,7 +48,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             <ul className="mt-10 border-t border-ink/15 text-[14px]">
               <li className="py-4 border-b border-ink/15 flex justify-between"><span>Made by hand in Morocco</span><span>Each piece varies a little</span></li>
               <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/shipping" className="hover:opacity-60">Shipping</Link><span>Tracked, from Marrakech</span></li>
-              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>14 days</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>Final sale</span></li>
             </ul>
             
           </div>
