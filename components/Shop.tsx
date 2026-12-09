@@ -46,6 +46,7 @@ export function ShopFooter() {
           </div>
           <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:underline underline-offset-4">{f.name}</Link></li>)}</ul></div>
           <div><p className={col}>Help</p><ul className="space-y-3">
+            <li><Link href="/about" className="hover:underline underline-offset-4">About</Link></li>
             <li><Link href="/shipping" className="hover:underline underline-offset-4">Shipping</Link></li>
             <li><Link href="/returns" className="hover:underline underline-offset-4">Returns</Link></li>
             <li><Link href="/contact" className="hover:underline underline-offset-4">Contact</Link></li>

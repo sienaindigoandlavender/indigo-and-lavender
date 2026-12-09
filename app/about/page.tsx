@@ -1,0 +1,43 @@
+import Image from "next/image";
+import { Page } from "@/components/Shop";
+
+export const metadata = {
+  title: "About · Indigo & Lavender",
+  description: "Mediterranean living, the slow kind. Indigo & Lavender was founded in 2012 by Jacqueline Malika Ng.",
+  alternates: { canonical: "https://indigoandlavender.love/about" },
+};
+
+export default function About() {
+  return (
+    <Page title="About">
+      <div className="relative aspect-[4/3] mb-12 -mx-0">
+        <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" priority />
+      </div>
+
+      <h2>Mediterranean living</h2>
+      <p>
+        It is the long lunch that runs into the afternoon, the shutters half closed against the heat, the basket on the
+        kitchen chair still holding the morning&apos;s peaches. A towel dries on the terrace rail. Someone has left a
+        blanket on the sofa for the cool of the evening, when the doors stay open and the house smells of the sea and of
+        whatever is on the stove.
+      </p>
+      <p>
+        The Mediterranean has always known how to live well with very little: good bread, clean linen, a few things made
+        by hand that last for years and get better with use. That is the house we make things for, wherever it happens to
+        be, from a flat in Paris to a farmhouse in Puglia or a summer place on the coast.
+      </p>
+
+      <h2>The founder</h2>
+      <p>
+        Indigo &amp; Lavender was founded in 2012 by Jacqueline Malika Ng. For eight years its baskets, blankets and rugs
+        went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair, until 2020
+        brought the world to a stop.
+      </p>
+      <p>
+        Jacqueline lives in Marrakech, where the pieces are still made by hand and wrapped before they leave. She has
+        brought the brand back as it began: a short list of things she would keep in her own house, and nothing that does
+        not earn its place.
+      </p>
+    </Page>
+  );
+}
