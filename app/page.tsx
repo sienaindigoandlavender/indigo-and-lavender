@@ -1,24 +1,47 @@
-"use client";
-import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
+import { FAMILIES, byFamily } from "@/lib/products";
 
-// What a curious visitor sees at indigoandlavender.love: a password, nothing else (Jacqueline, 6 Nov 2026).
-export default function Enter() {
-  const [pw, setPw] = useState("");
-  const [msg, setMsg] = useState("");
-  async function go(e: React.FormEvent) {
-    e.preventDefault();
-    const r = await fetch("/api/enter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
-    setMsg(r.ok ? "Welcome." : "That password doesn't open this door.");
-  }
+export default function Home() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <form onSubmit={go} className="w-full max-w-xs">
-        <label htmlFor="pw" className="block text-[15px] mb-3">Enter your password</label>
-        <input id="pw" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus
-          className="w-full bg-transparent border-0 border-b border-ink rounded-none py-2 text-[18px] outline-none" />
-        <button type="submit" className="mt-6 bg-ink text-limewash px-6 py-3 text-[14px] rounded-none">Enter</button>
-        {msg && <p className="mt-4 text-[15px]">{msg}</p>}
-      </form>
-    </main>
+    <div className="shop">
+      <ShopHeader />
+      <main>
+        <section className="px-6 md:px-12 pt-24 pb-32 md:pt-36 md:pb-44 max-w-5xl">
+          <h1 className="text-[clamp(2.4rem,6vw,5rem)] lg:text-[clamp(2rem,4.5vw,3.8rem)] leading-[1.02] tracking-[-0.03em] font-light">
+            Baskets, blankets<br />and towels, made by hand in Morocco.
+          </h1>
+        </section>
+
+        <section className="px-6 md:px-12 grid md:grid-cols-3 gap-6 md:gap-10">
+          {FAMILIES.map((f) => {
+            const hero = byFamily(f.key)[0];
+            return (
+              <Link key={f.key} href={`/${f.key}`} className="group block">
+                <div className="relative aspect-[4/5] bg-[#f7f7f7] overflow-hidden">
+                  <Image src={hero.image} alt={f.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" priority />
+                </div>
+                <h2 className="mt-5 text-[13px] tracking-[0.18em] uppercase">{f.name}</h2>
+                <p className="mt-1 text-[15px]">{f.line}</p>
+              </Link>
+            );
+          })}
+        </section>
+
+        {FAMILIES.map((f) => (
+          <section key={f.key} className="px-6 md:px-12 mt-40">
+            <div className="flex items-baseline justify-between mb-10">
+              <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] tracking-[-0.02em] font-light">{f.name}</h2>
+              <Link href={`/${f.key}`} className="text-[13px] tracking-[0.14em] uppercase hover:opacity-60">See all</Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 md:gap-x-10">
+              {byFamily(f.key).slice(0, 4).map((p) => <Card key={p.slug} p={p} />)}
+            </div>
+          </section>
+        ))}
+      </main>
+      <ShopFooter />
+    </div>
   );
 }

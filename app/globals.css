@@ -320,3 +320,9 @@ input::placeholder, textarea::placeholder {
 .link-house:hover { text-decoration-thickness: 2px; color: var(--bejmat); }
 .night .link-house:hover { color: var(--candle); }
 
+
+/* The shop (9 Dec 2026): white, Inter, square corners, no scrollbars. */
+.shop { font-family: "Inter Variable", system-ui, sans-serif; color: #111; background: #fff; }
+.shop * { border-radius: 0 !important; }
+html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
+.shop h1, .shop h2, .shop h3 { font-family: inherit; }

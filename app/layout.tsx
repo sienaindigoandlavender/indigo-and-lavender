@@ -3,18 +3,20 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import IIFooter from "@/components/IIFooter";
 import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Indigo & Lavender", template: "%s" },
-  robots: { index: false, follow: false },
+  metadataBase: new URL("https://indigoandlavender.love"),
+  title: { default: "Indigo & Lavender · Baskets, blankets and towels made in Morocco", template: "%s" },
+  description: "French market baskets, pom pom blankets and fouta towels, made by hand in Morocco.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-limewash text-ink">
+      <body className="bg-white text-ink">
         {children}
         {headers().get("x-via") === "ii" ? <IIFooter /> : null}
         {/* Jacqueline's secret door (10 Nov 2026), as on riaddisiena.com: two small dots, bottom right,
