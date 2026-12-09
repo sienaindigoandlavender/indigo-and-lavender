@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import BasketIcon from "./BasketIcon";
 import Newsletter from "./Newsletter";
-import { FAMILIES, EMAIL, WHATSAPP, stockOf, type Product } from "@/lib/products";
+import { FAMILIES, stockOf, type Product } from "@/lib/products";
 
 export function ShopHeader() {
   return (
@@ -30,7 +30,7 @@ export function ShopFooter() {
     <>
       <Newsletter />
       <footer className="text-white">
-        <div className="bg-[#1E2A4A] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
+        <div className="bg-[#1E2A4A] px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-3 gap-12 text-[14px]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
               <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto brightness-0 invert" />
@@ -43,10 +43,6 @@ export function ShopFooter() {
             <li><Link href="/shipping" className="hover:underline underline-offset-4">Shipping</Link></li>
             <li><Link href="/returns" className="hover:underline underline-offset-4">Returns</Link></li>
             <li><Link href="/contact" className="hover:underline underline-offset-4">Contact</Link></li>
-          </ul></div>
-          <div><p className={col}>Write to us</p><ul className="space-y-3">
-            <li><a href={`mailto:${EMAIL}`} className="hover:underline underline-offset-4 break-all">{EMAIL}</a></li>
-            <li><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" className="hover:underline underline-offset-4">WhatsApp</a></li>
           </ul></div>
         </div>
         <div className="bg-[#18223D] px-6 md:px-12 py-6 flex flex-wrap gap-x-8 gap-y-2 text-[12px] tracking-[0.14em] uppercase">
