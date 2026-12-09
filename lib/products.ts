@@ -33,6 +33,12 @@ export const PRODUCTS: Product[] = [
   f("earth-dot", "Earth Dot", "Honeycomb in earth stripes.", "Cotton honeycomb striped in clay, plum, sand and ivory with a knotted fringe."),
 ];
 
+// Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
+// To sell, give a slug a number in STOCK or raise DEFAULT_STOCK.
+export const DEFAULT_STOCK = 0;
+export const STOCK: Record<string, number> = {};
+export const stockOf = (slug: string) => STOCK[slug] ?? DEFAULT_STOCK;
+
 export const byFamily = (f: Family) => PRODUCTS.filter((x) => x.family === f);
 export const bySlug = (s: string) => PRODUCTS.find((x) => x.slug === s);
 export const WHATSAPP = "212618070450";
