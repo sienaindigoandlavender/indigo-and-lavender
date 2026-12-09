@@ -26,7 +26,7 @@ export default function Newsletter() {
       <div className="px-6 py-14 md:px-16 md:py-20 flex flex-col justify-center">
         <p className="text-[11px] tracking-[0.18em] uppercase">The Indigo &amp; Lavender letter</p>
         <h2 className="il-serif mt-4 text-[clamp(2rem,3.4vw,2.9rem)] lg:text-[clamp(1.5rem,2.55vw,2.2rem)] leading-[1.05]">Be the first to know</h2>
-        <p className="mt-3 text-[14px] max-w-sm">New baskets, blankets, towels, poufs and rugs as they arrive, and the restocks of the ones you missed.</p>
+        <p className="mt-3 text-[14px] max-w-sm">New pieces, restocks, and the odd summer secret. Never too often.</p>
         {state === "done" ? (
           <p className="mt-8 text-[14px]">Thank you. You are on the list.</p>
         ) : (

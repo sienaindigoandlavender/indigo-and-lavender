@@ -24,10 +24,10 @@ export default function Home() {
         <section className="px-6 pt-24 pb-20 md:pt-32 md:pb-24 lg:pt-24 lg:pb-[4.5rem] text-center">
           <p className={kick}>The summer edit · Since 2012</p>
           <h1 className="il-serif mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,5rem)] lg:text-[clamp(1.8rem,4.2vw,3.75rem)] leading-[1.02]">
-            Summer by the sea, made by hand in Morocco
+            Long lunches, salty hair and a basket full of peaches
           </h1>
           <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.75]">
-            Palm baskets for the market, foutas that dry fast on the terrace, wool blankets for the evenings when the wind comes off the water. Everything here is woven, knotted or stitched by hand.
+            A basket for the market, a fouta for the beach, a pom pom blanket for when the sun goes down. Everything you need for a summer that never quite ends, made by hand in Morocco.
           </p>
         </section>
 
@@ -54,8 +54,7 @@ export default function Home() {
             cta="Shop the baskets"
             pieces={[bySlug("basket-barcelona"), bySlug("basket-camargue"), bySlug("basket-paris")]}
           >
-            <p className="il-drop">Bread under one arm, peonies in the basket, the leather handles warm from the sun. The French market basket is woven by hand from doum palm and finished with leather handles, stitched in Morocco.</p>
-            <p>Big enough for a week of vegetables, light enough to carry home on foot.</p>
+            <p className="il-drop">Peonies, a baguette, three peaches you will eat before you get home. It all fits, and somehow there is always room for one more thing.</p>
           </Spread>
         </div>
 
@@ -70,7 +69,7 @@ export default function Home() {
               <h2 className="il-serif mt-3 text-[clamp(2rem,3.6vw,3rem)] lg:text-[clamp(1.5rem,2.7vw,2.25rem)] leading-[1.05]">From the beach to the chair</h2>
             </div>
             <div className="md:col-span-5 md:col-start-8 text-[16px] leading-[1.75]">
-              <p>Flat-woven cotton, light enough to pack ten, with a fringe knotted by hand. It goes to the beach in the morning, the hammam in the afternoon, and ends the day over the back of a chair.</p>
+              <p>A beach towel in the morning, a sarong at lunch, a throw over the chair by evening. It also dries before you have finished your rosé.</p>
               <Link href="/towels" className="mt-5 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">Shop the foutas</Link>
             </div>
           </div>
@@ -89,14 +88,14 @@ export default function Home() {
             cta="Shop the edit"
             pieces={[bySlug("basket-sainte-marie"), bySlug("fouta-sky"), bySlug("pompom-miss-grey")]}
           >
-            <p>A basket on the shoulder, a fouta rolled inside, a blanket for when the sun goes down. Nothing heavy, nothing that minds sand.</p>
+            <p>Sun cream, a paperback you will not finish, a fouta, and a blanket for later. Sand very welcome.</p>
           </Spread>
         </div>
 
         {/* a line between hairlines */}
         <section className="mx-4 md:mx-8 lg:mx-12 mt-28 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
           <p className="il-serif mx-auto max-w-3xl text-[clamp(1.7rem,3.4vw,2.8rem)] lg:text-[clamp(1.3rem,2.55vw,2.1rem)] leading-[1.2]">
-            Every piece is made by hand in Morocco, by people who have done it all their lives, and sent to you from Marrakech.
+            Made by hand in Morocco, sent from Marrakech, straight to wherever your summer is.
           </p>
           <p className={`mt-6 ${kick}`}>Indigo &amp; Lavender · Marrakech</p>
         </section>
@@ -105,8 +104,8 @@ export default function Home() {
         <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
           <div className="md:col-span-5">
             <p className={kick}>Beni Ourain rugs · Made to order</p>
-            <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">White wool, knotted to your size</h2>
-            <p className="mt-6 max-w-md text-[16px] leading-[1.75]">Undyed sheep&rsquo;s wool from the Middle Atlas, a deep soft pile, and the old lines drawn in black or in the wool itself. Tell us the size of the room and the rug is knotted for it.</p>
+            <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">The softest thing in the house</h2>
+            <p className="mt-6 max-w-md text-[16px] leading-[1.75]">Thick white wool, made for bare feet and lazy Sundays on the floor. Send us the size of your room and we will have it knotted to fit.</p>
             <Link href="/rugs" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">See the four designs</Link>
           </div>
           <div className="md:col-span-7 grid grid-cols-2 gap-[10px]">
