@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import CatMark from "./CatMark";
 import BasketIcon from "./BasketIcon";
 import { FAMILIES, EMAIL, WHATSAPP, stockOf, type Product } from "@/lib/products";
 
@@ -9,9 +8,9 @@ export function ShopHeader() {
     <>
       <div className="bg-ink text-white text-center text-[12px] tracking-[0.14em] uppercase py-2.5 px-4">Made by hand in Morocco · Shipped from Marrakech</div>
       <header className="px-6 md:px-12 pt-7 pb-6 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 text-ink">
-          <CatMark />
-          <span className="text-[13px] tracking-[0.28em] uppercase">Indigo &amp; Lavender</span>
+        <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender">
+          <Image src="/cat.png" alt="" width={36} height={36} className="h-12 w-12" priority />
+          <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-9 w-auto md:h-11" priority />
         </Link>
         <div className="flex items-center gap-8">
           <nav className="hidden md:flex gap-8 text-[13px] tracking-[0.14em] uppercase">
@@ -33,7 +32,7 @@ export function ShopFooter() {
     <footer className="mt-40 border-t border-ink/15">
       <div className="px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 gap-12 text-[14px]">
         <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="flex items-center gap-3"><CatMark className="w-6 h-6" /><span className="text-[13px] tracking-[0.28em] uppercase">Indigo &amp; Lavender</span></Link>
+          <Link href="/" className="flex items-center gap-3" aria-label="Indigo & Lavender"><Image src="/cat.png" alt="" width={32} height={32} className="h-8 w-8" /><Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-7 w-auto" /></Link>
           <p className="mt-5 max-w-[16rem]">Baskets, blankets and towels, made by hand in Morocco since 2012.</p>
         </div>
         <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:opacity-60">{f.name}</Link></li>)}</ul></div>
