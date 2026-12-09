@@ -10,6 +10,7 @@ export const metadata = {
 export default function About() {
   return (
     <Page title="About">
+      <div className="serif-read">
       <div className="relative aspect-[4/3] mb-12 -mx-0">
         <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" priority />
       </div>
@@ -38,6 +39,7 @@ export default function About() {
         <a href="https://www.slowmorocco.com" target="_blank" rel="noopener">Slow Morocco</a> and{" "}
         <a href="https://www.zfriti.com" target="_blank" rel="noopener">Zfriti</a>.
       </p>
+      </div>
     </Page>
   );
 }

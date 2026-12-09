@@ -332,3 +332,7 @@ html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
 .shop .il-drop::first-letter { font-family: "Fraunces Variable", Georgia, serif; font-weight: 300; float: left; font-size: 4.2em; line-height: .82; padding: .06em .1em 0 0; }
 .shop p { margin-bottom: 0; }
 .shop h1, .shop h2, .shop h3 { margin-bottom: 0; }
+
+/* About page reading type (Jacqueline, 9 Dec 2026: "use a cooler font"): Instrument Serif, roman only. */
+.serif-read p { font-family: "Instrument Serif", Georgia, serif; font-size: 23px; line-height: 1.45; letter-spacing: -0.005em; margin-bottom: 1.1em; }
+@media (min-width: 1024px) { .serif-read p { font-size: 25px; } }
