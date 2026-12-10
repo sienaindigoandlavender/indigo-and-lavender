@@ -7,22 +7,28 @@ studio menagerie: one animal, our pieces, a bright white studio, a lot of empty 
 empty: the white label box sits there. Upload our product photos as references so the pieces stay exactly ours.
 Save as `public/hero/<name>.jpg`.
 
-House look: photorealistic, a real studio shoot, luminous and a little magical, true whites, soft daylight from a big
-window, gentle shadows, minimalist, every element earns its place. Animals happy, relaxed and bright-eyed.
+Round two (Jacqueline, 10 Dec 2026, after the white-studio renders: "They are drab. I am thinking fashion shoots with
+more colors"): a fashion editorial, not a catalogue. Each slide is one bold colour world: a saturated seamless backdrop
+or a Mediterranean set under hard sun, colour-blocked with our pieces, one animal as the model. Think a luxury fashion
+campaign shot in the south: strong colour, crisp shadows, graphic and joyful, still minimal (few objects, lots of space).
+
+House look: photorealistic fashion editorial, shot on a medium-format camera, hard bright sunlight or a single strong
+key light with a crisp shadow, saturated true colour, luminous and a little magical, minimalist, every element earns its
+place. Animals happy, relaxed and bright-eyed, posing like models. Never a plain white studio, never grey or muted.
 Every prompt ends: "No people, no hands, no arms, no text, no logos."
 
 ## cat-poufs
-References: pouf-gold, pouf-mint, pouf-white, pouf-blush
-> A wide, bright white photo studio with a seamless white backdrop and pale wooden floor. On the right, a tidy stack of four round Moroccan leather poufs, from the bottom: gold, white, mint, blush, each with fine embroidered stitching. A grey tabby cat sits on top like a queen on her throne, tail curled, eyes half closed in the sun. Soft daylight from a tall window on the right, a long gentle shadow across the floor, the whole left of the frame empty and white. Photorealistic editorial still life, shot on a full-frame camera, real leather and fur texture, luminous, playful, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
+> Fashion editorial. A grey tabby cat sits like a queen on top of a stack of four round Moroccan leather poufs, from the bottom: gold, saffron yellow, mint, blush pink. Behind them a seamless backdrop in deep Majorelle-style cobalt blue, the floor the same blue. One hard sunlit key light from the right throws a long crisp shadow of the stack and the cat across the blue floor. The stack sits in the right third, the rest pure saturated blue. Photorealistic, medium-format camera, real leather and fur texture, bold, graphic, joyful, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## donkey-baskets
 References: basket-sainte-marie, basket-camargue, pompom-carmen
-> A calm grey Moroccan donkey with soft ears and a white muzzle standing in a wide, bright white photo studio, seamless white backdrop, pale floor. Two woven palm French market baskets with tan leather handles hang gently from a simple leather strap across its back, and an orange, saffron and turquoise pom pom blanket is folded over it like a saddle cloth. The donkey looks straight at the camera, sweet and amused. Placed in the right third, the rest of the frame clean white space. Soft window daylight, true whites, gentle shadow. Photorealistic, full-frame camera, real fur and palm texture, luminous and a little whimsical, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+> Fashion editorial on a sunlit whitewashed Mediterranean wall painted half in bright sky blue, a magenta bougainvillea branch at the top right. A grey donkey with a white muzzle stands in profile, looking at the camera, two woven palm market baskets with tan leather handles on a leather strap across its back and an orange, saffron and turquoise pom pom blanket folded over it as a saddle cloth. Hard midday sun, crisp blue shadow, intense blue sky above the wall. The donkey in the right third, clean wall to the left. Photorealistic, medium-format camera, saturated colour, sunny and witty, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## pug-blankets
-References: pompom-claire, pompom-julia, pompom-lily
-> A wide, bright white photo studio, seamless white backdrop, pale floor. On the right, a neat stack of three folded pom pom blankets: ivory with a black line, ivory and black stripes, black with one ivory stripe, pom poms spilling over the edges. A fawn pug lies on top, chin on its paws, wrinkly face looking at the camera with total self-satisfaction. Lots of clean white space to the left. Soft daylight from a big window, gentle shadow, true whites. Photorealistic editorial still life, full-frame camera, real wool and fur texture, luminous, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+References: pompom-rose, pompom-carmen, pompom-claire
+> Fashion editorial. A fawn pug lies on a neat stack of three folded pom pom blankets, ivory with hot pink stripes on top, then orange, saffron and turquoise, then ivory with a black line, pom poms spilling over the edges. Behind, a seamless backdrop in sun-drenched coral pink, the floor the same coral. Hard light from the left, a crisp graphic shadow. The pug looks at the camera with total self-satisfaction. The stack in the right third, the rest pure coral. Photorealistic, medium-format camera, real wool and fur texture, bold, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## goat-fouta
-References: fouta-sky, fouta-lavender, basket-paris
-> A wide, bright white photo studio, seamless white backdrop, pale floor. On the right, a simple wooden stool with a sky-blue and a lavender fouta folded on it, fringes hanging down, and a woven palm basket with flat natural leather handles beside it. A small white goat with tiny horns nibbles the knotted fringe of the sky-blue fouta, very pleased with itself. Clean white space across the left of the frame. Soft window daylight, true colours, gentle shadow. Photorealistic, full-frame camera, real cotton and fur texture, luminous, cheeky, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+References: fouta-sky, fouta-coral, fouta-lavender, basket-paris
+> Fashion editorial on a sun-baked terracotta rooftop against an intense cloudless blue sky. A small white goat with tiny horns stands on a whitewashed parapet, a sky-blue fouta, a coral fouta and a lavender fouta drying on a line behind it, lifting in the wind, fringes flying. A woven palm basket with flat natural leather handles on the terracotta below. Hard Mediterranean sun, crisp shadows, saturated colour. The goat and line in the right half, big blue sky to the left. Photorealistic, medium-format camera, joyful and cheeky, minimal, 16:9. No people, no hands, no arms, no text, no logos.
