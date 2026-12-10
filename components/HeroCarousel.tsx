@@ -11,8 +11,8 @@ type Slide = { src: string; alt: string; kicker: string; title: string; href: st
 
 const SLIDES: Slide[] = [
   { src: "/hero/goat-foutas.jpg", alt: "A white goat on a sunny rooftop under sky blue, coral and lavender foutas drying on a line", kicker: "Fouta towels", title: "Hello, summer", href: "/towels", ink: "white", pos: "78% center" },
-  { src: "/hero/cat-poufs.jpg", alt: "A Maine Coon cat lounging on a stack of pink, mint, saffron and gold leather poufs on a white terrace above the sea", kicker: "Leather poufs", title: "Take a seat", href: "/poufs", ink: "white", pos: "80% center" },
-  { src: "/hero/donkey-cheeky.jpg", alt: "A cheeky donkey grinning into the camera with a market basket and a pom pom blanket on its back", kicker: "Baskets and blankets", title: "Off to market", href: "/baskets", ink: "white", pos: "75% center" },
+  { src: "/hero/cat-poufs.jpg", alt: "A Maine Coon cat lounging on a stack of pink, mint, saffron and gold leather poufs on a white terrace above the sea", kicker: "Leather poufs", title: "Take a seat", href: "/poufs", ink: "white", pos: "80% top" },
+  { src: "/hero/donkey-cheeky.jpg", alt: "A cheeky donkey grinning into the camera with a market basket and a pom pom blanket on its back", kicker: "Baskets and blankets", title: "Off to market", href: "/baskets", ink: "white", pos: "75% top" },
   { src: "/hero/golden-pool.jpg", alt: "A golden retriever lounging on a pink striped pom pom blanket on a sun lounger by a turquoise pool", kicker: "Pom pom blankets", title: "Pool day", href: "/blankets", ink: "white", pos: "68% center" },
   { src: "/hero/lamb-rug.jpg", alt: "A lamb leaping onto a white Beni Ourain rug airing on a sunny stone terrace in Puglia", kicker: "Berber rugs", title: "Jump right in", href: "/rugs", ink: "black", pos: "75% center" },
 ];
