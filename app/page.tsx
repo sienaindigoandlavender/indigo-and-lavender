@@ -105,7 +105,7 @@ export default function Home() {
         {/* rugs */}
         <section className="mt-20 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
           <div className="md:col-span-5">
-            <p className={kick}>Beni Ourain rugs · Made to order</p>
+            <p className={kick}>Berber rugs · Made to order</p>
             <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">The softest thing in the house</h2>
             <p className="mt-6 max-w-md text-[16px] leading-[1.75]">Thick white wool, made for bare feet and lazy Sundays on the floor. Send us the size of your room and we will have it knotted to fit.</p>
             <Link href="/rugs" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">See the four designs</Link>
@@ -114,7 +114,7 @@ export default function Home() {
             {rugs.map((p) => (
               <Link key={p.slug} href={`/shop/${p.slug}`} className="group block">
                 <div className="relative aspect-[3/4] bg-[#f6f6f6] overflow-hidden">
-                  <Image src={p.image} alt={`${p.name} Beni Ourain rug`} fill sizes="(min-width:768px) 28vw, 50vw" className="object-contain p-5 mix-blend-multiply transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+                  <Image src={p.image} alt={`${p.name} Berber rug`} fill sizes="(min-width:768px) 28vw, 50vw" className="object-contain p-5 mix-blend-multiply transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
                 </div>
                 <p className="il-serif mt-3 text-[1.25rem] lg:text-[1.1rem] group-hover:underline underline-offset-4 decoration-1">{p.name}</p>
                 <p className="text-[12px]">{p.line}</p>

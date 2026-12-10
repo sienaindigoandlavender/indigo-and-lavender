@@ -4,7 +4,7 @@
 export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
 export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; lead?: string; active?: boolean; sizes?: string[] };
 
-/** Made-to-order sizes for the Beni Ourain rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
+/** Made-to-order sizes for the Berber rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
 // Pom pom blankets come in the three usual sizes, nothing smaller (Jacqueline, 10 Dec 2026: "Smaller than that does not bring me any profits").
 export const BLANKET_SIZES = ["200 × 250 cm · 78 × 98 in", "200 × 300 cm · 78 × 118 in", "240 × 300 cm · 94 × 118 in"];
 export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
@@ -14,13 +14,15 @@ export const FAMILIES: { key: Family; name: string; short: string; one: string; 
   { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
   { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton, terry on the reverse. Handmade in Türkiye." },
   { key: "poufs", name: "Ottoman leather poufs", short: "Poufs", one: "Ottoman leather pouf", line: "Goat leather, stitched and embroidered by hand." },
-  { key: "rugs", name: "Beni Ourain rugs", short: "Rugs", one: "Beni Ourain rug", line: "White wool from the Middle Atlas, knotted by hand to your size." },
+  { key: "rugs", name: "Berber rugs", short: "Rugs", one: "Berber rug", line: "White Beni Ourain and flat-woven Zanafi, made to your size." },
 ];
 
 const b = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `basket-${slug}`, family: "baskets", name, line, detail, image: `/shop/basket-${slug}.webp` });
 const p = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pompom-${slug}`, family: "blankets", name, line, detail, image: `/shop/pompom-${slug}.webp` });
 const o = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pouf-${slug}`, family: "poufs", name, line, detail, image: `/shop/pouf-${slug}.webp` });
 const r = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/shop/rug-${slug}.webp`, gallery: [`/shop/rug-${slug}-2.webp`], madeToOrder: true });
+// Rugs whose pictures come through /rug-img (app/rug-img/[key]/route.ts).
+const rr = (slug: string, name: string, line: string, detail: string, two = false): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/rug-img/${slug}`, ...(two ? { gallery: [`/rug-img/${slug}-2`] } : {}), madeToOrder: true });
 const f = (slug: string, name: string, line: string, detail: string, reverse = false): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp`, ...(reverse ? { gallery: [`/shop/fouta-${slug}-reverse.webp`] } : {}) });
 
 // Lead times (Jacqueline, 10 Dec 2026): classic pouf colours go out quickly; rarer pouf colours and every blanket are made to order, about 10 days.
@@ -91,10 +93,16 @@ export const ALL_PRODUCTS: Product[] = [
   { ...o("tan", "Tan", "Saddle brown, ivory stitching.", "Natural tan with ivory stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
   { ...o("chocolate", "Chocolate", "Dark chocolate brown.", "Chocolate brown, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
   { ...o("midnight", "Midnight", "Black, with a white star.", "Midnight black with white stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
-  r("atlas", "Atlas", "Ivory wool, a black diamond lattice.", "The classic Beni Ourain: thick ivory wool from the Middle Atlas, hand-knotted, with a loose black diamond lattice and a dark band at each end. Made to order in your size."),
+  // Only white and simple, Mediterranean (Jacqueline, 10 Dec 2026): Atlas (black lattice) and Timahdite (grey diamonds) switched off.
+  { ...r("atlas", "Atlas", "Ivory wool, a black diamond lattice.", "The classic Beni Ourain: thick ivory wool from the Middle Atlas, hand-knotted, with a loose black diamond lattice and a dark band at each end. Made to order in your size."), active: false },
   r("ifrane", "Ifrane", "White on white, diamonds in the pile.", "All white wool, the diamonds drawn in the pile itself, so the pattern appears and disappears with the light. Hand-knotted to order in your size."),
   r("azrou", "Azrou", "White wool, carved lines.", "A white Beni Ourain with raised lines running its length, knotted by hand in thick, soft wool. Made to order in your size."),
-  r("timahdite", "Timahdite", "Ivory with soft grey diamonds.", "Ivory wool with two rows of fine grey and pale blue diamonds, hand-knotted in the Middle Atlas. Made to order in your size."),
+  { ...r("timahdite", "Timahdite", "Ivory with soft grey diamonds.", "Ivory wool with two rows of fine grey and pale blue diamonds, hand-knotted in the Middle Atlas. Made to order in your size."), active: false },
+  rr("imouzzer", "Imouzzer", "White wool, one long ink cross.", "A white Beni Ourain with a single ink cross and soft grey bands at each end, hand-knotted in thick, soft wool. Shown at 276 × 210 cm. Made to order in your size.", true),
+  rr("asilah", "Asilah", "White, one ink stripe.", "A Zanafi flat weave in white wool with one fine ink stripe. Light, flat and easy under a table or a bed. Shown at 303 × 205 cm. Made to order in your size."),
+  rr("essaouira", "Essaouira", "The white runner, fine lines.", "A long Zanafi runner in white wool, crossed by fine dark lines. For the hall, the stairs or beside the bed. Shown at 437 × 133 cm. Made to order in your size."),
+  rr("oualidia", "Oualidia", "Pale grey, white diamonds.", "A Zanafi flat weave in pale grey wool with fine white diamond lines. Shown at 246 × 145 cm. Made to order in your size."),
+  rr("mirleft", "Mirleft", "Grey and white stripes.", "A Zanafi flat weave in soft grey and white bands, like a deckchair on a quiet afternoon. Shown at 246 × 155 cm. Made to order in your size."),
 ];
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.

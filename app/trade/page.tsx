@@ -5,7 +5,7 @@ import TradeForm from "@/components/TradeForm";
 // footer"). The trade price list goes out on request, by email, never on the page; enquiries come through the contact form.
 export const metadata = {
   title: "Trade · Indigo & Lavender",
-  description: "For interior designers, boutiques, hotels and stylists: pom pom blankets, French market baskets, foutas, poufs and Beni Ourain rugs made to order, at trade prices.",
+  description: "For interior designers, boutiques, hotels and stylists: pom pom blankets, French market baskets, foutas, poufs and Berber rugs made to order, at trade prices.",
 };
 
 export default function Trade() {
@@ -14,7 +14,7 @@ export default function Trade() {
       <p>For interior designers, boutiques, hotels, restaurants and stylists. If you are dressing a room, a shop window or a whole house by the sea, we would love to hear from you.</p>
       <h2>What we offer</h2>
       <p>Our trade price list on request, for the whole collection: pom pom blankets in three sizes, French market baskets, foutas, leather poufs.</p>
-      <p>White Beni Ourain rugs, knotted to the size of your room.</p>
+      <p>White Berber rugs, Beni Ourain and Zanafi, made to the size of your room.</p>
       <p>Quantities for a project, a season or a shop, packed in Marrakech and sent anywhere in the world.</p>
       <h2>Who it is for</h2>
       <p>Trade prices are for registered businesses only. We ask for your company name, your trade, VAT or company registration number, and your website or Instagram, so we can welcome you properly.</p>

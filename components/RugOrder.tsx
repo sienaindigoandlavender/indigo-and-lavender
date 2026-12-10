@@ -11,7 +11,7 @@ export default function RugOrder({ name, sizes, email }: { name: string; sizes: 
   const [unit, setUnit] = useState<"ft" | "cm">("ft");
   const cm = (s: string) => s.split(" × ").map((n) => Math.round(+n * 30.48)).join(" × ");
   const chosen = custom ? (w && l ? `custom size ${w} × ${l} ${unit}` : "custom size") : `${size} ft`;
-  const text = encodeURIComponent(`Hello, I would like a quote for the ${name} Beni Ourain rug, made to order${chosen ? ` in ${chosen}` : ""}, from indigoandlavender.love.`);
+  const text = encodeURIComponent(`Hello, I would like a quote for the ${name} rug, made to order${chosen ? ` in ${chosen}` : ""}, from indigoandlavender.love.`);
   const btn = "px-4 py-3 text-[12px] tracking-[0.12em] border text-center";
 
   return (
@@ -43,7 +43,7 @@ export default function RugOrder({ name, sizes, email }: { name: string; sizes: 
         </div>
       )}
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href={`/contact?about=${encodeURIComponent(`${name} Beni Ourain rug, made to order${chosen ? `, ${chosen}` : ""}`)}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Ask for a quote</a>
+        <a href={`/contact?about=${encodeURIComponent(`${name} rug, made to order${chosen ? `, ${chosen}` : ""}`)}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Ask for a quote</a>
         <a href={`mailto:${email}?subject=${encodeURIComponent(`Quote: ${name} rug${chosen ? `, ${chosen}` : ""}`)}&body=${text}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">By email</a>
       </div>
       <p className="mt-4 text-[13px]">Knotted by hand in the Middle Atlas once you order. Each rug is one of a kind, so the pattern will vary a little from the photo.</p>
