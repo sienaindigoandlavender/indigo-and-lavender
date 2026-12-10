@@ -99,6 +99,7 @@ export const ALL_PRODUCTS: Product[] = [
   r("azrou", "Azrou", "White wool, carved lines.", "A white Beni Ourain with raised lines running its length, knotted by hand in thick, soft wool. Made to order in your size."),
   { ...r("timahdite", "Timahdite", "Ivory with soft grey diamonds.", "Ivory wool with two rows of fine grey and pale blue diamonds, hand-knotted in the Middle Atlas. Made to order in your size."), active: false },
   rr("imouzzer", "Imouzzer", "White wool, one long ink cross.", "A white Beni Ourain with a single ink cross and soft grey bands at each end, hand-knotted in thick, soft wool. Shown at 276 × 210 cm. Made to order in your size.", true),
+  rr("sefrou", "Sefrou", "White, sky blue diamonds.", "A white Beni Ourain flat weave with a lattice of sky blue diamonds, light and easy to move from room to room. Shown at 246 × 150 cm. Made to order in your size.", true),
   rr("asilah", "Asilah", "White, one ink stripe.", "A Zanafi flat weave in white wool with one fine ink stripe. Light, flat and easy under a table or a bed. Shown at 303 × 205 cm. Made to order in your size."),
   rr("essaouira", "Essaouira", "The white runner, fine lines.", "A long Zanafi runner in white wool, crossed by fine dark lines. For the hall, the stairs or beside the bed. Shown at 437 × 133 cm. Made to order in your size."),
   rr("oualidia", "Oualidia", "Pale grey, white diamonds.", "A Zanafi flat weave in pale grey wool with fine white diamond lines. Shown at 246 × 145 cm. Made to order in your size."),

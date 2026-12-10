@@ -6,6 +6,8 @@ const SS = (n: string, sig: string) => `https://www.tilwen.com/api/stockstore/im
 const SRC: Record<string, string> = {
   imouzzer: SS("001", "9fe00e5b1c93dea6eabb789de442dd5c"),
   "imouzzer-2": SS("002", "ef199dd3c4d54c94dbb42b284401150a"),
+  sefrou: "https://www.tilwen.com/api/stockstore/image?src=93487%2Fr%2F2020-s-moroccan-modern-kilim-beni-ourain-rug_001&sig=eff7523f85ba57e1a265512b8cbfa10c",
+  "sefrou-2": "https://www.tilwen.com/api/stockstore/image?src=93487%2Fr%2F2020-s-moroccan-modern-kilim-beni-ourain-rug_002&sig=2146eb92474c1ea9b6c814b828fb216c",
   asilah: `${SB}/new-kilim-zanafi-303-x-205-cm-glb-102216/2-1600.webp`,
   essaouira: `${SB}/new-kilim-zanafi-437-x-133-cm-glb-102226/2-1600.webp`,
   oualidia: `${SB}/new-kilim-zanafi-246-x-145-cm-glb-100764/2-1600.webp`,
