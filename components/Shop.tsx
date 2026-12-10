@@ -26,6 +26,17 @@ export function ShopFooter() {
             <Link href="/returns" className="hover:opacity-60">Returns</Link>
             <Link href="/contact" className="hover:opacity-60">Contact</Link>
           </nav>
+          <div className="mt-12 md:mt-14">
+            <p className="text-[11px] tracking-[0.2em] uppercase">Our other houses</p>
+            <ul className="mt-4 space-y-1.5">
+              {[
+                ["Tilwen", "https://www.tilwen.com"],
+                ["Zfriti", "https://www.zfriti.com"],
+                ["Slow Morocco", "https://www.slowmorocco.com"],
+                ["Riad di Siena", "https://www.riaddisiena.com"],
+              ].map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener" className="il-serif text-[1.35rem] lg:text-[1.2rem] hover:opacity-60">{n}</a></li>)}
+            </ul>
+          </div>
         </div>
         <div className="bg-[#18223D] px-6 md:px-12 lg:px-16 py-12 md:py-16 flex justify-center">
           <Link href="/" aria-label="Indigo & Lavender" className="block w-full max-w-[1100px]">
