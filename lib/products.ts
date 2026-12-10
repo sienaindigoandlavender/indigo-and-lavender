@@ -102,7 +102,7 @@ export const ALL_PRODUCTS: Product[] = [
   rr("asilah", "Asilah", "White, one ink stripe.", "A Zanafi flat weave in white wool with one fine ink stripe. Light, flat and easy under a table or a bed. Shown at 303 × 205 cm. Made to order in your size."),
   rr("essaouira", "Essaouira", "The white runner, fine lines.", "A long Zanafi runner in white wool, crossed by fine dark lines. For the hall, the stairs or beside the bed. Shown at 437 × 133 cm. Made to order in your size."),
   rr("oualidia", "Oualidia", "Pale grey, white diamonds.", "A Zanafi flat weave in pale grey wool with fine white diamond lines. Shown at 246 × 145 cm. Made to order in your size."),
-  rr("mirleft", "Mirleft", "Grey and white stripes.", "A Zanafi flat weave in soft grey and white bands, like a deckchair on a quiet afternoon. Shown at 246 × 155 cm. Made to order in your size."),
+  rr("mirleft", "Mirleft", "Smoky brown and white bands.", "A Zanafi flat weave in smoky brown and white bands, like a deckchair on a quiet afternoon. Shown at 246 × 155 cm. Made to order in your size."),
 ];
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
