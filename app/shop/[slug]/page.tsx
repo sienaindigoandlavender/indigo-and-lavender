@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import { RowHead } from "@/components/Mag";
+import AddToBasket from "@/components/AddToBasket";
 import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES, MTO } from "@/lib/products";
 import RugOrder from "@/components/RugOrder";
 
@@ -61,7 +62,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </div>
             ) : (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(p.name)}&body=${msg}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Order by email</a>
+                {p.price ? <AddToBasket slug={p.slug} /> : <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(p.name)}&body=${msg}`} className="bg-ink text-white px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:opacity-85">Order by email</a>}
                 <a href={`/contact?about=${encodeURIComponent(p.name)}`} className="border border-ink px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-center hover:bg-ink hover:text-white">Ask about this piece</a>
               </div>
             )}

@@ -5,11 +5,20 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import BasketIcon from "./BasketIcon";
 import { FAMILIES } from "@/lib/products";
+import { basketCount, BASKET_EVENT } from "@/lib/basket";
 
 /* The house burger, as on riaddisiena.com and slowmorocco.com: two uneven lines that cross into an X,
    and a full-screen menu that unrolls from the top. Here the menu is ink blue, like the footer. */
 export default function ShopNav() {
   const [open, setOpen] = useState(false);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const f = () => setCount(basketCount());
+    f();
+    window.addEventListener(BASKET_EVENT, f);
+    window.addEventListener("storage", f);
+    return () => { window.removeEventListener(BASKET_EVENT, f); window.removeEventListener("storage", f); };
+  }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -44,7 +53,7 @@ export default function ShopNav() {
             <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className={`h-9 w-auto md:h-16 lg:h-[4.5rem] transition-[filter] duration-300 ${open ? "brightness-0 invert" : ""}`} priority />
           </Link>
           <Link href="/basket" onClick={close} aria-label="Basket" className={`absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 hover:opacity-60 ${open ? "text-white" : ""}`}>
-            <BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span>
+            <BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">{count}</span>
           </Link>
         </div>
       </header>
