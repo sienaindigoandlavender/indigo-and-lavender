@@ -13,7 +13,9 @@ import { storyImage, isPackshot } from "@/lib/journalImage";
 const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 
 export default function Home() {
-  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean);
+  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
+    // Blankets show their folded shot here, the bed shot on hover (Jacqueline, 10 Dec 2026: "use the blanket folded, not the one on the bed").
+    .map((p) => (p.family === "blankets" && p.gallery?.[0] ? { ...p, image: p.gallery[0], gallery: [p.image] } : p));
   const rugs = byFamily("rugs");
 
   return (
