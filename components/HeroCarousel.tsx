@@ -12,7 +12,7 @@ type Slide = { src: string; alt: string; kicker: string; title: string; href: st
 const SLIDES: Slide[] = [
   { src: "/hero/goat-foutas.jpg", alt: "A white goat on a sunny rooftop under sky blue, coral and lavender foutas drying on a line", kicker: "Fouta towels", title: "Hello, summer", href: "/towels", ink: "white", pos: "78% center" },
   { src: "/hero/cat-poufs.jpg", alt: "A Maine Coon cat lounging on a stack of pink, mint, saffron and gold leather poufs on a white terrace above the sea", kicker: "Leather poufs", title: "Take a seat", href: "/poufs", ink: "white", pos: "72% center" },
-  { src: "/hero/donkey-baskets.jpg", alt: "A donkey carrying two French market baskets and a pom pom blanket by a blue and white wall", kicker: "Baskets and blankets", title: "Off to market", href: "/baskets", ink: "black", pos: "70% center" },
+  { src: "/hero/donkey-cheeky.jpg", alt: "A cheeky donkey grinning into the camera with a market basket and a pom pom blanket on its back", kicker: "Baskets and blankets", title: "Off to market", href: "/baskets", ink: "white", pos: "75% center" },
   { src: "/hero/golden-pool.jpg", alt: "A golden retriever lounging on a pink striped pom pom blanket on a sun lounger by a turquoise pool", kicker: "Pom pom blankets", title: "Pool day", href: "/blankets", ink: "white", pos: "68% center" },
 ];
 
