@@ -146,6 +146,25 @@ export const STOCK: Record<string, number> = {};
 export const stockOf = (slug: string) => (/^(rug|pouf|pompom)-/.test(slug) ? 1 : STOCK[slug] ?? DEFAULT_STOCK); // rugs, poufs and blankets are made to order, never sold out (Jacqueline, 10 Dec 2026)
 
 export const byFamily = (f: Family) => PRODUCTS.filter((x) => x.family === f);
+
+/** Baskets shown by type, not as one pile (Jacqueline, 10 Dec 2026: "collected by type of basket"). A basket missing here falls into the last group. */
+export const BASKET_GROUPS: { title: string; line: string; slugs: string[] }[] = [
+  { title: "Short leather handles", line: "The classic, carried in the hand.", slugs: ["camargue", "barcelona", "bordeaux", "paris", "cassis", "uzes", "saint-tropez", "collioure", "monaco"] },
+  { title: "Long handles", line: "On the shoulder, hands free for the peaches.", slugs: ["sainte-marie", "saint-gilles", "avignon", "menton", "sete", "saint-remy"] },
+  { title: "Soft and wide", line: "Wide open, wrapped handles, room for everything.", slugs: ["brittany-ink", "brittany-orange", "brittany-brown", "arles"] },
+  { title: "Open weave", line: "Light and airy, made for the beach.", slugs: ["antibes", "nice", "lourmarin"] },
+  { title: "Round", line: "The round ones.", slugs: ["capri", "capri-rose", "capri-navy", "capri-tan", "puglia"] },
+  { title: "Totes and backpacks", line: "Square, tall or on your back.", slugs: ["bandol", "gordes", "positano"] },
+  { title: "One of a kind", line: "The odd ones out, in the best way.", slugs: ["kyoto", "amalfi"] },
+];
+export function basketGroups() {
+  const all = byFamily("baskets");
+  const used = new Set<string>();
+  const groups = BASKET_GROUPS.map((g) => ({ ...g, items: g.slugs.map((s) => all.find((p) => p.slug === `basket-${s}`)).filter((p): p is Product => { if (p) used.add(p.slug); return !!p; }) }));
+  const rest = all.filter((p) => !used.has(p.slug));
+  if (rest.length) groups[groups.length - 1].items.push(...rest);
+  return groups.filter((g) => g.items.length);
+}
 export const bySlug = (s: string) => PRODUCTS.find((x) => x.slug === s);
 export const WHATSAPP = "212618070450";
 export const EMAIL = "happy@indigoandlavender.love";
