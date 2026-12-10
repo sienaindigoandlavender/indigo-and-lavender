@@ -4,15 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-/* The opening carousel: our lifestyle pictures (the Journal renders, 10 Dec 2026), one slide at a time, slow fade.
-   A slide is one landscape picture, or two portrait pictures side by side on wide screens. */
-type Slide = { pics: { src: string; alt: string }[]; kicker: string; title: string; href: string };
+/* The opening carousel (Jacqueline, 10 Dec 2026: "a bleed horizontal image, minimalist not busy", "fashion shoots with
+   more colors", "a minimalist image so that the text can show up big and clear"): one wide picture per slide, full bleed,
+   the words large on the empty side of the picture, no box. `ink` is the colour that reads on that side. */
+type Slide = { src: string; alt: string; kicker: string; title: string; href: string; ink: "white" | "black"; pos: string };
 
 const SLIDES: Slide[] = [
-  { pics: [{ src: "/journal/notes-first-swim.jpg", alt: "A sky blue fouta drying on a warm rock by clear turquoise water" }, { src: "/journal/ten-things-a-fouta-can-be.jpg", alt: "Foutas on a table, a chair and a hook in a sunny whitewashed room" }], kicker: "Fouta towels", title: "Hello, summer", href: "/towels" },
-  { pics: [{ src: "/journal/packed-by-a-saturday-in-paris.jpg", alt: "A French market basket with peonies and a baguette on a Paris café table" }, { src: "/journal/one-basket-weekend.jpg", alt: "A French market basket and a pom pom blanket on a white bed by the sea" }], kicker: "French market baskets", title: "Home from the market", href: "/baskets" },
-  { pics: [{ src: "/journal/whats-in-my-beach-basket.jpg", alt: "A palm basket with a fouta, a pom pom blanket and peaches on the sand" }, { src: "/journal/picnic-at-five.jpg", alt: "A basket, cherries and a fouta on a pink striped pom pom blanket in the dunes" }], kicker: "Baskets and foutas", title: "Packed for the beach", href: "/baskets" },
-  { pics: [{ src: "/journal/the-hallway.jpg", alt: "A sunny white hallway with a basket on a hook, an indigo pouf and a striped rug" }, { src: "/journal/the-white-bedroom.jpg", alt: "A white bedroom with a Beni Ourain rug, a white pouf and an ivory pom pom blanket" }], kicker: "For the house", title: "Come on in", href: "/rugs" },
+  { src: "/hero/goat-foutas.jpg", alt: "A white goat on a sunny rooftop under sky blue, coral and lavender foutas drying on a line", kicker: "Fouta towels", title: "Hello, summer", href: "/towels", ink: "white", pos: "78% center" },
+  { src: "/hero/donkey-baskets.jpg", alt: "A donkey carrying two French market baskets and a pom pom blanket by a blue and white wall", kicker: "Baskets and blankets", title: "Off to market", href: "/baskets", ink: "black", pos: "70% center" },
 ];
 
 export default function HeroCarousel() {
@@ -41,17 +40,11 @@ export default function HeroCarousel() {
           className={`absolute inset-0 transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0 pointer-events-none"}`}
           aria-hidden={k !== i}
         >
-          <div className={`grid h-full ${s.pics.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {s.pics.map((p, j) => (
-              <div key={p.src} className={`relative h-full ${j > 0 ? "hidden md:block" : ""}`}>
-                <Image src={p.src} alt={p.alt} fill priority={k === 0} sizes={s.pics.length > 1 ? "(min-width:768px) 50vw, 100vw" : "100vw"} className="object-cover" />
-              </div>
-            ))}
-          </div>
-          <Link href={s.href} className="absolute left-4 right-4 sm:right-auto bottom-12 md:left-8 md:bottom-16 bg-white px-5 py-4 md:px-8 md:py-6 group" tabIndex={k === i ? 0 : -1}>
-            <span className="block text-[11px] tracking-[0.18em] uppercase">{s.kicker}</span>
-            <span className="il-serif mt-1.5 md:mt-2 block text-[1.45rem] md:text-[clamp(1.6rem,2.8vw,2.4rem)] lg:text-[clamp(1.2rem,2.1vw,1.8rem)] leading-[1.05]">{s.title}</span>
-            <span className="mt-3 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
+          <Image src={s.src} alt={s.alt} fill priority={k === 0} sizes="100vw" className="object-cover" style={{ objectPosition: s.pos }} />
+          <Link href={s.href} className={`absolute left-6 right-6 md:right-auto top-[14%] md:top-[18%] md:left-12 lg:left-16 max-w-[640px] group ${s.ink === "white" ? "text-white" : "text-[#111]"}`} tabIndex={k === i ? 0 : -1}>
+            <span className="block text-[12px] md:text-[13px] tracking-[0.22em] uppercase">{s.kicker}</span>
+            <span className="il-serif mt-3 block text-[clamp(2.8rem,9vw,4rem)] md:text-[clamp(3.6rem,7vw,6.5rem)] lg:text-[calc(clamp(3.6rem,7vw,6.5rem)*0.8)] leading-[0.95]">{s.title}</span>
+            <span className={`mt-6 inline-block text-[12px] md:text-[13px] tracking-[0.2em] uppercase border-b pb-1 ${s.ink === "white" ? "border-white" : "border-[#111]"} group-hover:opacity-70`}>Shop now</span>
           </Link>
         </div>
       ))}

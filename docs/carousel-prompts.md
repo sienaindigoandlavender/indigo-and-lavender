@@ -32,3 +32,17 @@ References: pompom-rose, pompom-carmen, pompom-claire
 ## goat-fouta
 References: fouta-sky, fouta-coral, fouta-lavender, basket-paris
 > Fashion editorial on a sun-baked terracotta rooftop against an intense cloudless blue sky. A small white goat with tiny horns stands on a whitewashed parapet, a sky-blue fouta, a coral fouta and a lavender fouta drying on a line behind it, lifting in the wind, fringes flying. A woven palm basket with flat natural leather handles on the terracotta below. Hard Mediterranean sun, crisp shadows, saturated colour. The goat and line in the right half, big blue sky to the left. Photorealistic, medium-format camera, joyful and cheeky, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+
+## Round three: kept and next (Jacqueline, 10 Dec 2026)
+Kept, live: goat-fouta (`public/hero/goat-foutas.jpg`) and donkey-baskets (`public/hero/donkey-baskets.jpg`): "I prefer the
+goat and the donkey. The 2 others are still drab." The studio cat and pug are out. And: "we need a minimalist image so
+that the text can show up big and clear": the whole left half of every slide is one calm surface (sky, wall, sea, sand),
+the animal and pieces on the right. The two new slides follow the goat and the donkey: outdoors, hard Mediterranean sun.
+
+## cat-poufs-terrace
+References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
+> Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a grey tabby cat stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+
+## pug-beach
+References: pompom-rose, fouta-sky, basket-puglia
+> Fashion editorial on an empty pale sand beach with a turquoise sea. On the right, an ivory pom pom blanket with hot pink stripes spread on the sand, a round palm basket and a folded sky-blue fouta on it, and a fawn pug sitting proudly in the middle, ears up, looking at the camera. The whole left half of the frame is calm sand, sea and clear blue sky with nothing in it. Hard bright sun, crisp shadows, saturated true colour. Photorealistic, medium-format camera, sunny, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
