@@ -39,7 +39,7 @@ export default function Home() {
           <div className="-mx-4 px-4 scroll-px-4 flex gap-[10px] overflow-x-auto snap-x snap-mandatory scrollbar-hide md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-y-10 md:overflow-visible">
             {FAMILIES.map((f) => {
               const p = byFamily(f.key)[0];
-              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"} title={f.name} line={f.line} contain={f.key === "rugs"} /></div>;
+              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={f.key === "blankets" ? p.gallery?.[0] ?? p.image : p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"} title={f.name} line={f.line} contain={f.key === "rugs" || f.key === "blankets"} /></div>;
             })}
           </div>
         </section>
