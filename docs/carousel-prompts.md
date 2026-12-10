@@ -40,8 +40,9 @@ that the text can show up big and clear": the whole left half of every slide is 
 the animal and pieces on the right. The two new slides follow the goat and the donkey: outdoors, hard Mediterranean sun.
 
 ## cat-poufs-terrace
+(Jacqueline, 10 Dec 2026: "don't use a grey tabby, use a Maine Coon")
 References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
-> Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a grey tabby cat stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+> Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a big fluffy Maine Coon cat, brown tabby with a white chest, lynx-tufted ears and a plumed tail, stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## pug-beach
 References: pompom-rose, fouta-sky, basket-puglia
