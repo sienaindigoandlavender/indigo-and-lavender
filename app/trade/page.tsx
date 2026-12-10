@@ -1,5 +1,5 @@
 import { Page } from "@/components/Shop";
-import ContactForm from "@/components/ContactForm";
+import TradeForm from "@/components/TradeForm";
 
 // Trade, wholesale and designers (Jacqueline, 10 Dec 2026: "Add a wholesale/trade/designer section somewhere in the
 // footer"). The trade price list goes out on request, by email, never on the page; enquiries come through the contact form.
@@ -16,9 +16,11 @@ export default function Trade() {
       <p>Our trade price list on request, for the whole collection: pom pom blankets in three sizes, French market baskets, foutas, leather poufs.</p>
       <p>White Beni Ourain rugs, knotted to the size of your room.</p>
       <p>Quantities for a project, a season or a shop, packed in Marrakech and sent anywhere in the world.</p>
-      <h2>How it works</h2>
-      <p>Tell us who you are, what you are working on and what you have your eye on. We send the trade price list and answer within a day.</p>
-      <ContactForm about="Trade enquiry" />
+      <h2>Who it is for</h2>
+      <p>Trade prices are for registered businesses only. We ask for your company name, your trade, VAT or company registration number, and your website or Instagram, so we can welcome you properly.</p>
+      <h2>Apply</h2>
+      <p>Once we have looked at your application, we send the trade price list and answer within a day.</p>
+      <TradeForm />
     </Page>
   );
 }
