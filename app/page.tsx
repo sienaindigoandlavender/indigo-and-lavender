@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import HeroCarousel from "@/components/HeroCarousel";
 import { RowHead, TallCard, Spread, kick } from "@/components/Mag";
-import { FAMILIES, byFamily, PRODUCTS } from "@/lib/products";
+import { FAMILIES, byFamily, PRODUCTS, type Product } from "@/lib/products";
 import { STORIES } from "@/lib/journal";
 import { storyImage, isPackshot } from "@/lib/journalImage";
 
@@ -17,8 +17,8 @@ export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   // A real photo of the pouf here, never a colour rendering (Jacqueline, 10 Dec 2026): the natural leather shot shown on Red Earth, its nearest shade.
   const re = byFamily("poufs").find((x) => x.slug === "pouf-terracotta-4");
-  const realPouf = re ? { ...re, image: "/shop/pouf-tan.webp", gallery: [] } : undefined;
-  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], realPouf, byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
+  const realPouf: Product | undefined = re ? { ...re, image: "/shop/pouf-tan.webp", gallery: [] } : undefined;
+  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], realPouf, byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter((x): x is Product => Boolean(x))
     // Blankets show their folded shot here, the bed shot on hover (Jacqueline, 10 Dec 2026: "use the blanket folded, not the one on the bed").
     .map((p) => (p.family === "blankets" && p.gallery?.[0] ? { ...p, image: p.gallery[0], gallery: [p.image] } : p));
   const rugs = byFamily("rugs");
