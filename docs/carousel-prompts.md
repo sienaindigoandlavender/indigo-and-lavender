@@ -36,10 +36,10 @@ the animal and pieces on the right. The two new slides follow the goat and the d
 References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
 > Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a big fluffy Maine Coon cat, brown tabby with a white chest, lynx-tufted ears and a plumed tail, stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
-## golden-beach
-(Jacqueline, 10 Dec 2026: a golden retriever instead of the pug)
+## golden-pool
+(Jacqueline, 10 Dec 2026, on the beach render: "less fashionable". A holiday snapshot is not a campaign: styled set, graphic composition, glamour.)
 References: pompom-rose, fouta-sky, basket-puglia
-> Fashion editorial, pure joy. A golden retriever with a glossy, sun-lit coat sits proudly on an ivory pom pom blanket with hot pink stripes spread on pale sand, head up, mouth open in a big happy grin, tongue out, ears blowing in the sea breeze. A round palm basket and a folded sky-blue fouta beside it on the blanket. Turquoise sea and a deep blue sky behind. Dog and blanket on the right; the whole left half is calm sand, sea and sky with nothing in it. Hard bright sun, crisp shadows, saturated true colour, a happy, high-energy dog. Photorealistic, medium-format camera, sunny and alive, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+> Fashion editorial, 1960s Riviera poolside glamour. A golden retriever with a glossy, sunlit coat reclines like a film star on a white sun lounger draped with an ivory pom pom blanket with hot pink stripes, head raised, eyes bright, a confident, amused look. A folded sky-blue fouta and a round palm basket on the white stone beside it, a pink and white striped parasol overhead casting a crisp shadow. Lounger and dog on the right; the whole left half of the frame is the flat, intense turquoise water of the pool meeting white stone, nothing in it. Hard midday sun, sharp graphic shadows, saturated colour, very styled, very chic. Photorealistic, medium-format camera, luxurious, witty, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## donkey-happy
 (Jacqueline, 10 Dec 2026: the braying render read as pain: "no he is in pain". Joy comes from bright open eyes and play, never a wide-open mouth or squeezed-shut eyes.)
