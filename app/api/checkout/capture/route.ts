@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { captureOrder } from "@/lib/paypal";
 import { sendMail } from "@/lib/mail";
+import { saveRow } from "@/lib/db";
 import { PRODUCTS } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,7 @@ export async function POST(req: Request) {
     const lead = (sku: string) => PRODUCTS.find((p) => p.slug === sku)?.lead;
     const list = paid.items.map((i) => `${i.qty} × ${i.name} · €${(i.price * i.qty).toFixed(2)}${lead(i.sku) ? ` (${lead(i.sku)})` : ""}`).join("\n");
     const total = `€${paid.amount?.toFixed(2)} ${paid.currency || ""}`.trim();
+    await saveRow("il_orders", { order_id: paid.orderId, paypal_order: orderID, capture_id: paid.captureId, status: paid.status, total: paid.amount, currency: paid.currency, email: paid.email, name: paid.name, address: paid.address, items: paid.items, note: note || null });
     const owner = process.env.ORDERS_TO || process.env.CONTACT_TO || "happy@indigoandlavender.love";
 
     await sendMail({

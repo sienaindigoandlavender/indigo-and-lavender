@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { saveRow } from "@/lib/db";
 
 // The contact form (Jacqueline, 9 Dec 2026). Emailed to CONTACT_TO (default happy@indigoandlavender.love) through Resend
 // when RESEND_API_KEY is set; MAIL_FROM must be a verified sender. Without the key the message goes to the runtime log.
@@ -12,6 +13,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Please add your name, a valid email and a message." }, { status: 400 });
 
   const text = `${name} <${email}>${about ? `\nAbout: ${about}` : ""}\n\n${message}`;
+  await saveRow("il_messages", { kind: "contact", name, email, subject: about || null, body: message });
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.log(`[contact] ${text}`); return NextResponse.json({ ok: true }); }
   const r = await fetch("https://api.resend.com/emails", {
