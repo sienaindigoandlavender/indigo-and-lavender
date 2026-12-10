@@ -39,8 +39,8 @@ References: rug-ifrane, pompom-claire, pouf-white
 > A calm white bedroom: a thick ivory Beni Ourain rug with a soft diamond pattern in the pile on pale wooden floorboards, the corner of a bed in white linen with an ivory pom pom blanket with a single black line across the foot, a white leather pouf beside it with a glass of water and a book. Morning sun through white shutters in soft stripes. Serene, bright, airy. Editorial interiors photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## the-hallway
-References: basket-barcelona, pouf-indigo, rug-atlas
-> A bright white hallway by an open front door: a row of wooden hooks with a straw hat and a woven palm basket with rolled brown leather handles, an indigo leather pouf below, and an ivory Beni Ourain runner-sized rug with a black diamond lattice on terracotta tiles. A pair of sandals kicked off by the pouf, a few grains of sand. Sunlight from outside. Cheerful, clean. Editorial interiors photograph, 4:5. No people, no hands, no arms, no text, no logos.
+References: basket-barcelona, pouf-indigo, rug-asilah
+> A bright white hallway by an open front door: a row of wooden hooks with a straw hat and a woven palm basket with rolled brown leather handles, an indigo leather pouf below, and a flat-woven white wool rug with one ink stripe down its length, long white fringes, on terracotta tiles. A pair of sandals kicked off by the pouf, a few grains of sand. Sunlight from outside. Cheerful, clean. Editorial interiors photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## packed-by-a-saturday-in-paris
 References: basket-paris, basket-barcelona, fouta-sky

@@ -153,10 +153,10 @@ export const STORIES: Story[] = [
     date: "2026-12-02",
     fallback: "/life/hat-hook.webp",
     alt: "A shelf with a straw hat and a French market basket on hooks",
-    pieces: ["basket-barcelona", "pouf-indigo", "rug-atlas"],
+    pieces: ["basket-barcelona", "pouf-indigo", "rug-asilah"],
     body: [
       { p: "The hallway is the first thing you see coming home and the last thing on the way out, so it should make you smile both times." },
-      { p: "A row of hooks for the hats and the basket that never really gets unpacked. A pouf to sit on while you fight with your sandals. A Beni Ourain with a black diamond lattice, which hides the beach better than you would believe." },
+      { p: "A row of hooks for the hats and the basket that never really gets unpacked. A pouf to sit on while you fight with your sandals. A white Zanafi with one ink stripe running down its length, flat enough for the door to swing over and happy to be shaken out on the step." },
       { p: "That is it. No console table covered in mail. Nobody needs that energy at the front door." },
     ],
   },
