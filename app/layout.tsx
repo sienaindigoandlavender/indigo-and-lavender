@@ -5,6 +5,7 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "./globals.css";
 import PhotoGuard from "@/components/PhotoGuard";
+import Analytics from "@/components/Analytics";
 import { org, website, ld } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={ld([org, website])} />
         {children}
         <PhotoGuard />
+        <Analytics />
       </body>
     </html>
   );
