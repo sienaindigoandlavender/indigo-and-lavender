@@ -21,7 +21,7 @@ export default function Newsletter() {
   return (
     <section className="mt-32 grid md:grid-cols-2 bg-[#f6f6f6]">
       <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[440px]">
-        <Image src="/life/hat-hook.webp" alt="A straw hat and a French market basket on a wooden peg rail" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+        <Image src="/journal/the-hallway.jpg" alt="A sunny white hallway with a straw hat and a basket on a peg rail" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="px-6 py-14 md:px-16 md:py-20 flex flex-col justify-center">
         <p className="text-[11px] tracking-[0.18em] uppercase">The Indigo &amp; Lavender letter</p>

@@ -12,7 +12,7 @@ export default function About() {
     <Page title="About">
       <div className="serif-read">
       <div className="relative aspect-[4/3] mb-12 -mx-0">
-        <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" priority />
+        <Image src="/journal/a-long-lunch.jpg" alt="A long lunch under a fig tree: tomatoes, rosé and figs on a striped fouta" fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" priority />
       </div>
 
       <h2>Mediterranean living</h2>

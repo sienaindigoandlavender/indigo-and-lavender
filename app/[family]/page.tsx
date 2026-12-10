@@ -7,8 +7,8 @@ import { RowHead } from "@/components/Mag";
 
 /* A lifestyle picture for the families that have one; the others open on their first piece. */
 const LIFE: Record<string, { src: string; alt: string }> = {
-  baskets: { src: "/life/basket-table.webp", alt: "A French market basket with flowers and baguettes on a wooden table" },
-  towels: { src: "/life/lavender-fouta.webp", alt: "A lavender fouta with ivory stripes and a knotted fringe" },
+  baskets: { src: "/journal/packed-by-a-saturday-in-paris.jpg", alt: "A French market basket with peonies and a baguette on a Paris café table" },
+  towels: { src: "/journal/notes-first-swim.jpg", alt: "A sky blue fouta drying on a warm rock by clear turquoise water" },
 };
 
 export const generateStaticParams = () => FAMILIES.map((f) => ({ family: f.key }));

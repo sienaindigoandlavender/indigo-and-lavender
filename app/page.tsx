@@ -47,9 +47,9 @@ export default function Home() {
         {/* first spread */}
         <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
-            src="/life/basket-window.webp"
-            alt="A French market basket of flowers and baguettes on a wooden table by the window"
-            caption="Barcelona, home from the Saturday market."
+            src="/journal/packed-by-a-saturday-in-paris.jpg"
+            alt="A French market basket with peonies and a baguette on a Paris café table"
+            caption="Paris, home from the Saturday market."
             kicker="French market baskets"
             title="Home from the market"
             href="/baskets"
@@ -62,8 +62,9 @@ export default function Home() {
 
         {/* full bleed */}
         <section className="mt-20 md:mt-36 lg:mt-28">
-          <Link href="/towels" className="group relative block h-[80vh] min-h-[460px] max-h-[860px] overflow-hidden">
-            <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="100vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" />
+          <Link href="/towels" className="group grid grid-cols-2 gap-2 h-[80vh] min-h-[460px] max-h-[860px] overflow-hidden">
+            <span className="relative block overflow-hidden"><Image src="/journal/ten-things-a-fouta-can-be.jpg" alt="Foutas on a table, a chair and a hook in a sunny whitewashed room" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
+            <span className="relative block overflow-hidden"><Image src="/journal/essaouira-weekend.jpg" alt="A honeycomb fouta over a blue railing above the sea" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
           </Link>
           <div className="px-4 md:px-8 lg:px-12 mt-6 grid md:grid-cols-12 gap-6">
             <div className="md:col-span-5">
@@ -81,9 +82,9 @@ export default function Home() {
         <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
             flip
-            src="/life/basket-hat.webp"
-            alt="A French market basket with a striped fouta, a straw hat and bread by the window"
-            caption="Packed for the day: a basket, a fouta, the hat."
+            src="/journal/whats-in-my-beach-basket.jpg"
+            alt="A palm basket with a fouta, a pom pom blanket and peaches on the sand"
+            caption="Packed for the day: a basket, a fouta, the peaches."
             kicker="For the day out"
             title="Packed by ten, on the sand by eleven"
             href="/baskets"

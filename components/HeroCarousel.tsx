@@ -4,15 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-/* The opening carousel: Indigo & Lavender's own lifestyle shoot (2015), one slide at a time, slow fade.
+/* The opening carousel: our lifestyle pictures (the Journal renders, 10 Dec 2026), one slide at a time, slow fade.
    A slide is one landscape picture, or two portrait pictures side by side on wide screens. */
 type Slide = { pics: { src: string; alt: string }[]; kicker: string; title: string; href: string };
 
 const SLIDES: Slide[] = [
-  { pics: [{ src: "/life/lavender-fouta.webp", alt: "A lavender fouta with ivory stripes and a knotted fringe" }], kicker: "Fouta towels", title: "Hello, summer", href: "/towels" },
-  { pics: [{ src: "/life/basket-table.webp", alt: "A French market basket with flowers and baguettes on a wooden table" }, { src: "/life/basket-blue-fouta.webp", alt: "A French market basket beside a blue fouta on a white sofa" }], kicker: "French market baskets", title: "Home from the market", href: "/baskets" },
-  { pics: [{ src: "/life/basket-floor.webp", alt: "A palm basket full of foutas beside a white vase" }], kicker: "Baskets and foutas", title: "Packed for the beach", href: "/baskets" },
-  { pics: [{ src: "/life/entry.webp", alt: "An entrance with a French market basket, a straw hat and a fouta on a hook" }, { src: "/life/sofa-fouta.webp", alt: "A blue and ivory fouta over the arm of a white sofa" }], kicker: "For the house", title: "Come on in", href: "/towels" },
+  { pics: [{ src: "/journal/notes-first-swim.jpg", alt: "A sky blue fouta drying on a warm rock by clear turquoise water" }, { src: "/journal/ten-things-a-fouta-can-be.jpg", alt: "Foutas on a table, a chair and a hook in a sunny whitewashed room" }], kicker: "Fouta towels", title: "Hello, summer", href: "/towels" },
+  { pics: [{ src: "/journal/packed-by-a-saturday-in-paris.jpg", alt: "A French market basket with peonies and a baguette on a Paris café table" }, { src: "/journal/one-basket-weekend.jpg", alt: "A French market basket and a pom pom blanket on a white bed by the sea" }], kicker: "French market baskets", title: "Home from the market", href: "/baskets" },
+  { pics: [{ src: "/journal/whats-in-my-beach-basket.jpg", alt: "A palm basket with a fouta, a pom pom blanket and peaches on the sand" }, { src: "/journal/picnic-at-five.jpg", alt: "A basket, cherries and a fouta on a pink striped pom pom blanket in the dunes" }], kicker: "Baskets and foutas", title: "Packed for the beach", href: "/baskets" },
+  { pics: [{ src: "/journal/the-hallway.jpg", alt: "A sunny white hallway with a basket on a hook, an indigo pouf and a striped rug" }, { src: "/journal/the-white-bedroom.jpg", alt: "A white bedroom with a Beni Ourain rug, a white pouf and an ivory pom pom blanket" }], kicker: "For the house", title: "Come on in", href: "/rugs" },
 ];
 
 export default function HeroCarousel() {
