@@ -8,29 +8,24 @@ export function ShopHeader() {
   return <ShopNav />;
 }
 
-const col = "text-[12px] tracking-[0.18em] uppercase mb-5";
 /* The house ombre footer, as on every site of the ecosystem: three levels, no borders; here in ink blue (#1E2A4A, #18223D, #111830) on her word. */
 export function ShopFooter() {
   return (
     <>
       <Newsletter />
       <footer className="text-white">
-        <div className="bg-[#1E2A4A] px-6 md:px-12 lg:px-16 pt-20 pb-16 md:pt-28 md:pb-20 lg:pt-24 grid md:grid-cols-12 gap-14">
-          <div className="md:col-span-5">
-            <p className="text-[11px] tracking-[0.2em] uppercase">Indigo &amp; Lavender · Since 2012</p>
-            <p className="il-serif mt-6 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.04]">Long lunches, salty hair. See you by the sea.</p>
-            <Link href="/contact" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-white pb-1 hover:opacity-70">Say hello</Link>
-          </div>
-          <div className="md:col-span-6 md:col-start-7 grid grid-cols-2 gap-10 text-[14px]">
-            <div><p className={col}>Shop</p><ul className="space-y-3">{FAMILIES.map((f) => <li key={f.key}><Link href={`/${f.key}`} className="hover:underline underline-offset-4">{f.short}</Link></li>)}</ul></div>
-            <div><p className={col}>Help</p><ul className="space-y-3">
-              <li><Link href="/about" className="hover:underline underline-offset-4">About</Link></li>
-              <li><Link href="/journal" className="hover:underline underline-offset-4">Journal</Link></li>
-              <li><Link href="/shipping" className="hover:underline underline-offset-4">Shipping</Link></li>
-              <li><Link href="/returns" className="hover:underline underline-offset-4">Returns</Link></li>
-              <li><Link href="/contact" className="hover:underline underline-offset-4">Contact</Link></li>
-            </ul></div>
-          </div>
+        <div className="bg-[#1E2A4A] px-6 md:px-12 lg:px-16 pt-20 pb-12 md:pt-28 lg:pt-24 text-center">
+          <p className="text-[11px] tracking-[0.2em] uppercase">Indigo &amp; Lavender · Since 2012</p>
+          <p className="il-serif mx-auto mt-6 max-w-3xl text-[clamp(2.2rem,4.8vw,4.2rem)] lg:text-[clamp(1.65rem,3.6vw,3.15rem)] leading-[1.04]">Long lunches, salty hair. See you by the sea.</p>
+          <Link href="/contact" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-white pb-1 hover:opacity-70">Say hello</Link>
+          <nav className="mx-auto mt-16 md:mt-20 max-w-5xl border-t border-white/25 pt-8 flex flex-wrap justify-center gap-x-8 gap-y-4 text-[11px] tracking-[0.2em] uppercase">
+            {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="hover:opacity-60">{f.short}</Link>)}
+            <Link href="/journal" className="hover:opacity-60">Journal</Link>
+            <Link href="/about" className="hover:opacity-60">About</Link>
+            <Link href="/shipping" className="hover:opacity-60">Shipping</Link>
+            <Link href="/returns" className="hover:opacity-60">Returns</Link>
+            <Link href="/contact" className="hover:opacity-60">Contact</Link>
+          </nav>
         </div>
         <div className="bg-[#18223D] px-6 md:px-12 lg:px-16 py-12 md:py-16 flex justify-center">
           <Link href="/" aria-label="Indigo & Lavender" className="block w-full max-w-[1100px]">
