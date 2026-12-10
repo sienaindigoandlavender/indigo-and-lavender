@@ -2,7 +2,7 @@
 // Photos from her Drive (Bonnalie Brodeur shoots), in public/shop/. Prices: add `price` (EUR) when confirmed;
 // without one the page reads "Price on request".
 export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
-export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; lead?: string; active?: boolean; sizes?: string[] };
+export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; lead?: string; active?: boolean; sizes?: string[]; tone?: { family: string; code: string; hex: string; step: number } };
 
 /** Made-to-order sizes for the Berber rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
 // Pom pom blankets come in the three usual sizes, nothing smaller (Jacqueline, 10 Dec 2026: "Smaller than that does not bring me any profits").
@@ -138,8 +138,26 @@ export const ALL_PRODUCTS: Product[] = [
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
 // To sell, give a slug a number in STOCK or raise DEFAULT_STOCK.
+/** The pouf palette (Jacqueline, 10 Dec 2026: "they are commodities… we define earth colors… for each color 4 ombre colors, like a Pantone palette";
+ * "Mediterranean colors, color names that remind us of the earth"). Five earths, four steps each, light to deep. The pictures are colour renderings
+ * of one pouf (public/shop/pouf-<earth>-<n>.webp); each pouf is dyed to order. The old 25 colours stay in ALL_PRODUCTS, switched off. */
+export const EARTHS: { key: string; name: string; code: string; line: string; shades: [string, string][] }[] = [
+  { key: "saffron", name: "Saffron", code: "SAF", line: "Sand, honey and spice, the colours of a long afternoon.", shades: [["Sand", "#EDD29C"], ["Acacia Honey", "#E4AF55"], ["Saffron", "#D08A27"], ["Ochre", "#A0611B"]] },
+  { key: "terracotta", name: "Terracotta", code: "TER", line: "Roof tiles, garden pots and sun on old walls.", shades: [["Pink Clay", "#E7C3AC"], ["Sienna", "#D69772"], ["Terracotta", "#BD6442"], ["Red Earth", "#8A3F28"]] },
+  { key: "indigo", name: "Indigo", code: "IND", line: "From the haze on the horizon to the deep water.", shades: [["Aegean Haze", "#C3CDDF"], ["Cornflower", "#8B9FC4"], ["Indigo", "#3E5288"], ["Deep Sea", "#1E2A4C"]] },
+  { key: "olive", name: "Olive", code: "OLV", line: "The grove at noon, sage underfoot.", shades: [["Sage", "#C8CCA6"], ["Lichen", "#A3A673"], ["Olive Grove", "#777A44"], ["Caper", "#4A4D2A"]] },
+  { key: "slate", name: "Slate", code: "SLT", line: "Limestone, pebbles and the rocks the sea has polished.", shades: [["Limestone", "#D5D4CF"], ["Pebble", "#A6A8A8"], ["Slate", "#6E7477"], ["Basalt", "#3D4346"]] },
+];
+const PALETTE_POUFS: Product[] = EARTHS.flatMap((e) => e.shades.map(([name, hex], i) => ({
+  slug: `pouf-${e.key}-${i + 1}`, family: "poufs" as Family, name, image: `/shop/pouf-${e.key}-${i + 1}.webp`, price: 150, lead: MTO,
+  line: `${e.name} ${String(i + 1).padStart(2, "0")}, ${["the lightest", "the soft middle", "the true colour", "the deepest"][i]} of the four.`,
+  detail: `${name}, ${e.code} ${String(i + 1).padStart(2, "0")} in our ${e.name} palette. Goat leather, stitched and embroidered by hand in ivory thread. Shipped empty, ready to fill. Dyed to order: the picture is a colour rendering of the shade.`,
+  tone: { family: e.key, code: `${e.code} ${String(i + 1).padStart(2, "0")}`, hex, step: i + 1 },
+})));
+export const earthOf = (key: string) => EARTHS.find((e) => e.key === key);
+
 /** What the shop shows: switched-off pieces stay in ALL_PRODUCTS, out of sight. Blankets carry their two sizes. */
-export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((x) => x.active !== false).map((x) => (x.family === "blankets" ? { ...x, sizes: BLANKET_SIZES, lead: MTO } : x));
+export const PRODUCTS: Product[] = [...ALL_PRODUCTS.filter((x) => x.family !== "poufs"), ...PALETTE_POUFS, ...ALL_PRODUCTS.filter((x) => x.family === "poufs")].filter((x) => x.active !== false && (x.family !== "poufs" || !!x.tone)).map((x) => (x.family === "blankets" ? { ...x, sizes: BLANKET_SIZES, lead: MTO } : x));
 
 export const DEFAULT_STOCK = 0;
 export const STOCK: Record<string, number> = {};

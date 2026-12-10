@@ -6,6 +6,7 @@ import { RowHead } from "@/components/Mag";
 import AddToBasket from "@/components/AddToBasket";
 import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES, MTO } from "@/lib/products";
 import RugOrder from "@/components/RugOrder";
+import { SwatchStrip } from "@/components/Swatches";
 import { productLd, crumbs, ld, kindOf } from "@/lib/seo";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -49,6 +50,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             <p className="text-[11px] tracking-[0.18em] uppercase">{fam.one}</p>
             <h1 className="il-serif mt-3 text-[clamp(2.2rem,4vw,3.4rem)] lg:text-[clamp(1.65rem,3vw,2.55rem)] leading-[1.02]">{p.name}</h1>
             <p className="mt-2 text-[15px]">{p.line}</p>
+            {p.tone && (
+              <div className="mt-6 max-w-sm">
+                <p className="text-[11px] tracking-[0.18em] uppercase mb-2">The {p.tone.family} palette · {p.tone.code}</p>
+                <SwatchStrip earth={p.tone.family} current={p.tone.step} />
+              </div>
+            )}
             
             {p.sizes && (
               <div className="mt-6">
