@@ -15,7 +15,7 @@ const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
+  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("baskets")[4], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
     // Blankets show their folded shot here, the bed shot on hover (Jacqueline, 10 Dec 2026: "use the blanket folded, not the one on the bed").
     .map((p) => (p.family === "blankets" && p.gallery?.[0] ? { ...p, image: p.gallery[0], gallery: [p.image] } : p));
   const rugs = byFamily("rugs");
@@ -43,7 +43,7 @@ export default function Home() {
           <div className="-mx-4 px-4 scroll-px-4 flex gap-[10px] overflow-x-auto snap-x snap-mandatory scrollbar-hide md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-y-10 md:overflow-visible">
             {FAMILIES.map((f) => {
               const p = byFamily(f.key)[0];
-              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={f.key === "blankets" ? p.gallery?.[0] ?? p.image : p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made by hand"} title={f.name} line={f.line} contain={f.key === "rugs" || f.key === "blankets"} /></div>;
+              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={f.key === "poufs" ? "/shop/pouf-tan.webp" : f.key === "blankets" ? p.gallery?.[0] ?? p.image : p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made by hand"} title={f.name} line={f.line} contain={f.key === "rugs" || f.key === "blankets"} /></div>;
             })}
           </div>
         </section>
