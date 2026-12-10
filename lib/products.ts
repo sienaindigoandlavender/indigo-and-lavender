@@ -10,11 +10,11 @@ export const BLANKET_SIZES = ["200 × 250 cm · 78 × 98 in", "200 × 300 cm · 
 export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
-  { key: "baskets", name: "French market baskets", short: "Baskets", one: "French market basket", line: "Palm leaf, woven by hand, leather handles." },
-  { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
-  { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton, terry on the reverse. Handmade in Türkiye." },
-  { key: "poufs", name: "Ottoman leather poufs", short: "Poufs", one: "Ottoman leather pouf", line: "Goat leather, stitched and embroidered by hand." },
-  { key: "rugs", name: "Berber rugs", short: "Rugs", one: "Berber rug", line: "White Beni Ourain and flat-woven Zanafi, made to your size." },
+  { key: "baskets", name: "French market baskets", short: "Baskets", one: "French market basket", line: "Market in the morning, beach by noon." },
+  { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Pom poms on every corner, for cool evenings and long naps." },
+  { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Dries before your rosé gets warm. Handmade in Türkiye." },
+  { key: "poufs", name: "Ottoman leather poufs", short: "Poufs", one: "Ottoman leather pouf", line: "Somewhere soft to land after the beach." },
+  { key: "rugs", name: "Berber rugs", short: "Rugs", one: "Berber rug", line: "Soft white wool for bare feet, made to the size of your room." },
 ];
 
 const b = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `basket-${slug}`, family: "baskets", name, line, detail, image: `/shop/basket-${slug}.webp` });
@@ -155,11 +155,11 @@ export const ALL_PRODUCTS: Product[] = [
  * "Mediterranean colors, color names that remind us of the earth"). Five earths, four steps each, light to deep. The pictures are colour renderings
  * of one pouf (public/shop/pouf-<earth>-<n>.webp); each pouf is dyed to order. The old 25 colours stay in ALL_PRODUCTS, switched off. */
 export const EARTHS: { key: string; name: string; code: string; line: string; shades: [string, string][] }[] = [
-  { key: "saffron", name: "Saffron", code: "SAF", line: "Sand, honey and spice, the colours of a long afternoon.", shades: [["Sand", "#EDD29C"], ["Acacia Honey", "#E4AF55"], ["Saffron", "#D08A27"], ["Ochre", "#A0611B"]] },
-  { key: "terracotta", name: "Terracotta", code: "TER", line: "Roof tiles, garden pots and sun on old walls.", shades: [["Pink Clay", "#E7C3AC"], ["Sienna", "#D69772"], ["Terracotta", "#BD6442"], ["Red Earth", "#8A3F28"]] },
+  { key: "saffron", name: "Saffron", code: "SAF", line: "A long golden afternoon, from sand to spice.", shades: [["Sand", "#EDD29C"], ["Acacia Honey", "#E4AF55"], ["Saffron", "#D08A27"], ["Ochre", "#A0611B"]] },
+  { key: "terracotta", name: "Terracotta", code: "TER", line: "Warm as roof tiles in the late sun.", shades: [["Pink Clay", "#E7C3AC"], ["Sienna", "#D69772"], ["Terracotta", "#BD6442"], ["Red Earth", "#8A3F28"]] },
   { key: "indigo", name: "Indigo", code: "IND", line: "From the haze on the horizon to the deep water.", shades: [["Aegean Haze", "#C3CDDF"], ["Cornflower", "#8B9FC4"], ["Indigo", "#3E5288"], ["Deep Sea", "#1E2A4C"]] },
   { key: "olive", name: "Olive", code: "OLV", line: "The grove at noon, sage underfoot.", shades: [["Sage", "#C8CCA6"], ["Lichen", "#A3A673"], ["Olive Grove", "#777A44"], ["Caper", "#4A4D2A"]] },
-  { key: "slate", name: "Slate", code: "SLT", line: "Limestone, pebbles and the rocks the sea has polished.", shades: [["Limestone", "#D5D4CF"], ["Pebble", "#A6A8A8"], ["Slate", "#6E7477"], ["Basalt", "#3D4346"]] },
+  { key: "slate", name: "Slate", code: "SLT", line: "The rocks the sea has polished smooth.", shades: [["Limestone", "#D5D4CF"], ["Pebble", "#A6A8A8"], ["Slate", "#6E7477"], ["Basalt", "#3D4346"]] },
 ];
 const PALETTE_POUFS: Product[] = EARTHS.flatMap((e) => e.shades.map(([name, hex], i) => ({
   slug: `pouf-${e.key}-${i + 1}`, family: "poufs" as Family, name, image: `/shop/pouf-${e.key}-${i + 1}.webp`, price: 150, lead: MTO,
@@ -182,9 +182,9 @@ export const byFamily = (f: Family) => PRODUCTS.filter((x) => x.family === f);
 export const BASKET_GROUPS: { title: string; line: string; slugs: string[] }[] = [
   { title: "Short leather handles", line: "The classic, carried in the hand.", slugs: ["camargue", "barcelona", "bordeaux", "paris", "cassis", "uzes", "saint-tropez", "collioure", "monaco"] },
   { title: "Long handles", line: "On the shoulder, hands free for the peaches.", slugs: ["sainte-marie", "saint-gilles", "avignon", "menton", "sete", "saint-remy"] },
-  { title: "Soft and wide", line: "Wide open, wrapped handles, room for everything.", slugs: ["brittany-ink", "brittany-orange", "brittany-brown", "arles"] },
+  { title: "Soft and wide", line: "Wide open, with room for everything.", slugs: ["brittany-ink", "brittany-orange", "brittany-brown", "arles"] },
   { title: "Open weave", line: "Light and airy, made for the beach.", slugs: ["antibes", "nice", "lourmarin"] },
-  { title: "Round", line: "The round ones.", slugs: ["capri", "capri-rose", "capri-navy", "capri-tan", "puglia"] },
+  { title: "Round", line: "Pretty from every side.", slugs: ["capri", "capri-rose", "capri-navy", "capri-tan", "puglia"] },
   { title: "Totes and backpacks", line: "Square, tall or on your back.", slugs: ["bandol", "gordes", "positano"] },
   { title: "One of a kind", line: "The odd ones out, in the best way.", slugs: ["kyoto", "amalfi"] },
 ];

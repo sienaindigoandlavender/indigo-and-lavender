@@ -55,7 +55,7 @@ export default function Home() {
         <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
             src="/journal/packed-by-a-saturday-in-avignon.jpg"
-            alt="A French market basket with peonies and a baguette on a Paris café table"
+            alt="A French market basket with peonies and a baguette on a Avignon café table"
             caption="Avignon, home from the Saturday market."
             kicker="French market baskets"
             title="Home from the market"
@@ -79,7 +79,7 @@ export default function Home() {
               <h2 className="il-serif mt-3 text-[clamp(2rem,3.6vw,3rem)] lg:text-[clamp(1.5rem,2.7vw,2.25rem)] leading-[1.05]">From the beach to the chair</h2>
             </div>
             <div className="md:col-span-5 md:col-start-8 text-[16px] leading-[1.75]">
-              <p>A beach towel in the morning, a sarong at lunch, a throw over the chair by evening. It also dries before you have finished your rosé.</p>
+              <p>A beach towel in the morning, a sarong by lunch. And it dries before you have finished your rosé.</p>
               <Link href="/towels" className="mt-5 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">Shop the foutas</Link>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function Home() {
         {/* a line between hairlines */}
         <section className="mx-4 md:mx-8 lg:mx-12 mt-20 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
           <p className="il-serif mx-auto max-w-3xl text-[clamp(1.7rem,3.4vw,2.8rem)] lg:text-[clamp(1.3rem,2.55vw,2.1rem)] leading-[1.2]">
-            Made by hand, sent with love, straight to wherever your summer is.
+            Sent with love, to wherever your summer is.
           </p>
           <p className={`mt-6 ${kick}`}>Indigo &amp; Lavender · Marrakech</p>
         </section>
@@ -116,7 +116,7 @@ export default function Home() {
             <p className={kick}>Berber rugs · Made to order</p>
             <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">The softest thing in the house</h2>
             <p className="mt-6 max-w-md text-[16px] leading-[1.75]">Thick white wool, made for bare feet and lazy Sundays on the floor. Send us the size of your room and we will have it knotted to fit.</p>
-            <Link href="/rugs" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">See the four designs</Link>
+            <Link href="/rugs" className="mt-8 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">See the rugs</Link>
           </div>
           <div className="md:col-span-7 grid grid-cols-2 gap-[10px]">
             {rugs.map((p) => (

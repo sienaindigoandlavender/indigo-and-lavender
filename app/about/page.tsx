@@ -23,9 +23,8 @@ export default function About() {
         whatever is on the stove.
       </p>
       <p>
-        The Mediterranean has always known how to live well with very little: good bread, clean linen, a few things made
-        by hand that last for years and get better with use. That is the house we make things for, wherever it happens to
-        be, from a flat in Marseille to a farmhouse in Puglia or a summer place on the coast.
+        We make things for that house, whether it is a flat in Marseille, a farmhouse in Puglia or a summer place on the
+        Turkish coast. Good bread, clean linen and a basket by the door will take you most of the way there.
       </p>
 
       <h2>The founder</h2>
@@ -34,7 +33,7 @@ export default function About() {
         went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair.
       </p>
       <p>
-        In Marrakech since 2012, she is the host and architect behind{" "}
+        She lives in Marrakech, where she is the host and architect behind{" "}
         <a href="https://www.riaddisiena.com" target="_blank" rel="noopener">Riad di Siena</a>, and also the founder of{" "}
         <a href="https://www.slowmorocco.com" target="_blank" rel="noopener">Slow Morocco</a> and{" "}
         <a href="https://www.zfriti.com" target="_blank" rel="noopener">Zfriti</a>.
