@@ -1,4 +1,4 @@
-/** The market basket (same drawing as Zfriti's): woven palm leaf, two leather handles. Takes the text colour. */
+/** The French market basket (same drawing as Zfriti's): woven palm leaf, two leather handles. Takes the text colour. */
 export default function BasketIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden fill="currentColor">

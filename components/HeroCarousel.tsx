@@ -10,9 +10,9 @@ type Slide = { pics: { src: string; alt: string }[]; kicker: string; title: stri
 
 const SLIDES: Slide[] = [
   { pics: [{ src: "/life/lavender-fouta.webp", alt: "A lavender fouta with ivory stripes and a knotted fringe" }], kicker: "Fouta towels", title: "Hello, summer", href: "/towels" },
-  { pics: [{ src: "/life/basket-table.webp", alt: "A market basket with flowers and baguettes on a wooden table" }, { src: "/life/basket-blue-fouta.webp", alt: "A market basket beside a blue fouta on a white sofa" }], kicker: "Market baskets", title: "Home from the market", href: "/baskets" },
+  { pics: [{ src: "/life/basket-table.webp", alt: "A French market basket with flowers and baguettes on a wooden table" }, { src: "/life/basket-blue-fouta.webp", alt: "A French market basket beside a blue fouta on a white sofa" }], kicker: "French market baskets", title: "Home from the market", href: "/baskets" },
   { pics: [{ src: "/life/basket-floor.webp", alt: "A palm basket full of foutas beside a white vase" }], kicker: "Baskets and foutas", title: "Packed for the beach", href: "/baskets" },
-  { pics: [{ src: "/life/entry.webp", alt: "An entrance with a market basket, a straw hat and a fouta on a hook" }, { src: "/life/sofa-fouta.webp", alt: "A blue and ivory fouta over the arm of a white sofa" }], kicker: "For the house", title: "Come on in", href: "/towels" },
+  { pics: [{ src: "/life/entry.webp", alt: "An entrance with a French market basket, a straw hat and a fouta on a hook" }, { src: "/life/sofa-fouta.webp", alt: "A blue and ivory fouta over the arm of a white sofa" }], kicker: "For the house", title: "Come on in", href: "/towels" },
 ];
 
 export default function HeroCarousel() {

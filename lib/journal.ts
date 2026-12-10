@@ -75,7 +75,7 @@ export const STORIES: Story[] = [
     dek: "Two nights away, no suitcase, no regrets.",
     date: "2026-12-07",
     fallback: "/life/entry.webp",
-    alt: "An entrance with a market basket, a straw hat and a fouta on a hook",
+    alt: "An entrance with a French market basket, a straw hat and a fouta on a hook",
     pieces: ["basket-camargue", "fouta-sky-terry", "pompom-claire"],
     body: [
       { p: "A weekend by the sea needs less than you think. Two dresses, one swimsuit, the sandals you are wearing, and a basket big enough to swallow the lot." },
@@ -90,7 +90,7 @@ export const STORIES: Story[] = [
     dek: "The table is outside, the fouta is the tablecloth, and nobody is looking at their watch.",
     date: "2026-12-06",
     fallback: "/life/basket-table.webp",
-    alt: "A market basket with flowers and baguettes on a wooden table",
+    alt: "A French market basket with flowers and baguettes on a wooden table",
     pieces: ["fouta-earth-dot", "basket-kyoto", "pouf-saffron"],
     body: [
       { p: "It starts at one with a plate of tomatoes and a little salt. By four there are figs on the table and someone has opened another bottle. By seven it is somehow dinner." },
@@ -106,7 +106,7 @@ export const STORIES: Story[] = [
     dek: "The best hour of a summer day, packed in a round basket.",
     date: "2026-12-05",
     fallback: "/life/basket-window.webp",
-    alt: "A market basket of flowers and baguettes by a sunny window",
+    alt: "A French market basket of flowers and baguettes by a sunny window",
     pieces: ["basket-puglia", "pompom-rose", "fouta-sky"],
     body: [
       { p: "Lunch picnics are for people who like squinting. Five o'clock is when the heat lets go, the light turns gold on everyone's face and the sand is warm instead of furious." },
@@ -152,7 +152,7 @@ export const STORIES: Story[] = [
     dek: "Keys, hats, baskets and a rug that forgives sandy feet.",
     date: "2026-12-02",
     fallback: "/life/hat-hook.webp",
-    alt: "A shelf with a straw hat and a market basket on hooks",
+    alt: "A shelf with a straw hat and a French market basket on hooks",
     pieces: ["basket-barcelona", "pouf-indigo", "rug-atlas"],
     body: [
       { p: "The hallway is the first thing you see coming home and the last thing on the way out, so it should make you smile both times." },
@@ -164,10 +164,10 @@ export const STORIES: Story[] = [
     slug: "packed-by-a-saturday-in-paris",
     kind: "Packed by",
     title: "Packed by: a Saturday in Paris",
-    dek: "A market basket goes to the market, which is exactly what it was hoping for.",
+    dek: "A French market basket goes to the market, which is exactly what it was hoping for.",
     date: "2026-12-01",
     fallback: "/life/basket-table.webp",
-    alt: "A market basket with flowers and baguettes on a wooden table",
+    alt: "A French market basket with flowers and baguettes on a wooden table",
     pieces: ["basket-paris", "basket-barcelona", "fouta-sky"],
     body: [
       { p: "Saturday starts at the market on the corner. Radishes with their leaves still on, a chicken for later, a cheese the man insists on, peonies because it is May and it would be rude not to." },

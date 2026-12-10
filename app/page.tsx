@@ -48,9 +48,9 @@ export default function Home() {
         <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
             src="/life/basket-window.webp"
-            alt="A market basket of flowers and baguettes on a wooden table by the window"
+            alt="A French market basket of flowers and baguettes on a wooden table by the window"
             caption="Barcelona, home from the Saturday market."
-            kicker="Market baskets"
+            kicker="French market baskets"
             title="Home from the market"
             href="/baskets"
             cta="Shop the baskets"
@@ -82,7 +82,7 @@ export default function Home() {
           <Spread
             flip
             src="/life/basket-hat.webp"
-            alt="A market basket with a striped fouta, a straw hat and bread by the window"
+            alt="A French market basket with a striped fouta, a straw hat and bread by the window"
             caption="Packed for the day: a basket, a fouta, the hat."
             kicker="For the day out"
             title="Packed by ten, on the sand by eleven"

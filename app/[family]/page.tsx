@@ -7,7 +7,7 @@ import { RowHead } from "@/components/Mag";
 
 /* A lifestyle picture for the families that have one; the others open on their first piece. */
 const LIFE: Record<string, { src: string; alt: string }> = {
-  baskets: { src: "/life/basket-table.webp", alt: "A market basket with flowers and baguettes on a wooden table" },
+  baskets: { src: "/life/basket-table.webp", alt: "A French market basket with flowers and baguettes on a wooden table" },
   towels: { src: "/life/lavender-fouta.webp", alt: "A lavender fouta with ivory stripes and a knotted fringe" },
 };
 

@@ -8,7 +8,7 @@ export type Product = { slug: string; family: Family; name: string; line: string
 export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
-  { key: "baskets", name: "Market baskets", short: "Baskets", one: "Market basket", line: "Palm leaf, woven by hand, leather handles." },
+  { key: "baskets", name: "French market baskets", short: "Baskets", one: "French market basket", line: "Palm leaf, woven by hand, leather handles." },
   { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
   { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton for the beach, the hammam and the bath." },
   { key: "poufs", name: "Leather poufs", short: "Poufs", one: "Leather pouf", line: "Goat leather, stitched and embroidered by hand." },
@@ -24,7 +24,7 @@ const f = (slug: string, name: string, line: string, detail: string): Product =>
 export const PRODUCTS: Product[] = [
   b("sainte-marie", "Sainte-Marie", "Long leather straps, worn on the shoulder.", "Woven doum palm with long and short tan leather handles and stitched leather tabs. Big enough for the market, the beach and everything in between."),
   b("saint-gilles", "Saint-Gilles", "The shoulder basket with stitched straps.", "Woven doum palm, wide body, long tan leather straps with zigzag stitching and riveted tabs."),
-  b("camargue", "Camargue", "The big one, short handles.", "A deep, wide market basket in woven doum palm with short tan leather handles. For the weekly shop and the picnic."),
+  b("camargue", "Camargue", "The big one, short handles.", "A deep, wide French market basket in woven doum palm with short tan leather handles. For the weekly shop and the picnic."),
   b("barcelona", "Barcelona", "The classic French market basket.", "Woven doum palm with rolled brown leather handles and stitched leaf tabs."),
   b("brittany-ink", "Brittany", "Wide open, ink blue handles.", "A soft, wide-mouthed basket in natural palm with wrapped ink blue leather handles."),
   b("paris", "Paris", "Pale leather handles, wide and light.", "Woven doum palm with flat natural leather handles, stitched and tied in gold thread. Wide open, light to carry."),
