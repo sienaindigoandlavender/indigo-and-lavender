@@ -36,9 +36,10 @@ the animal and pieces on the right. The two new slides follow the goat and the d
 References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
 > Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a big fluffy Maine Coon cat, brown tabby with a white chest, lynx-tufted ears and a plumed tail, stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
-## pug-beach
+## golden-beach
+(Jacqueline, 10 Dec 2026: a golden retriever instead of the pug)
 References: pompom-rose, fouta-sky, basket-puglia
-> Fashion editorial on an empty pale sand beach with a turquoise sea. On the right, an ivory pom pom blanket with hot pink stripes spread on the sand, a round palm basket and a folded sky-blue fouta on it, and a fawn pug sitting proudly in the middle, ears up, looking at the camera. The whole left half of the frame is calm sand, sea and clear blue sky with nothing in it. Hard bright sun, crisp shadows, saturated true colour. Photorealistic, medium-format camera, sunny, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+> Fashion editorial, pure joy. A golden retriever with a glossy, sun-lit coat sits proudly on an ivory pom pom blanket with hot pink stripes spread on pale sand, head up, mouth open in a big happy grin, tongue out, ears blowing in the sea breeze. A round palm basket and a folded sky-blue fouta beside it on the blanket. Turquoise sea and a deep blue sky behind. Dog and blanket on the right; the whole left half is calm sand, sea and sky with nothing in it. Hard bright sun, crisp shadows, saturated true colour, a happy, high-energy dog. Photorealistic, medium-format camera, sunny and alive, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## donkey-laughing
 (Jacqueline, 10 Dec 2026: "Next is the donkey. He is laughing, braying. Bring in the joy, the personality. No drab and depression here!")
