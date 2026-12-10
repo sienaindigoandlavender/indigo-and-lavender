@@ -43,6 +43,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             <h1 className="il-serif mt-3 text-[clamp(2.2rem,4vw,3.4rem)] lg:text-[clamp(1.65rem,3vw,2.55rem)] leading-[1.02]">{p.name}</h1>
             <p className="mt-2 text-[15px]">{p.line}</p>
             
+            {p.sizes && (
+              <div className="mt-6">
+                <p className="text-[11px] tracking-[0.18em] uppercase">Two sizes</p>
+                <ul className="mt-2 text-[14px] leading-relaxed">{p.sizes.map((s) => <li key={s}>{s}</li>)}</ul>
+              </div>
+            )}
             <p className="mt-6 text-[15px] tracking-[0.04em]">{p.madeToOrder ? "Made to order · Price on request" : out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
             {p.madeToOrder ? (
               <RugOrder name={p.name} sizes={RUG_SIZES} email={EMAIL} />

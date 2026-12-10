@@ -11,8 +11,8 @@ the story asks. Every prompt ends: "No people, no hands, no arms, no text, no lo
 ---
 
 ## whats-in-my-beach-basket
-References: basket-sainte-marie, fouta-sky, pompom-miss-grey
-> A woven palm market basket with long tan leather straps standing on warm pale sand, seen from slightly above. Spilling from it: a rolled sky-blue fouta with ivory stripes and a knotted fringe, a folded pale grey pom pom blanket, a paperback, three ripe peaches, sunglasses and a frosted water bottle. Turquoise sea softly out of focus behind. Bright late-morning sun, crisp shadows, true colours. Editorial lifestyle photograph, 35mm, 4:5. No people, no hands, no arms, no text, no logos.
+References: basket-sainte-marie, fouta-sky, pompom-blanche
+> A woven palm market basket with long tan leather straps standing on warm pale sand, seen from slightly above. Spilling from it: a rolled sky-blue fouta with ivory stripes and a knotted fringe, a folded all-ivory pom pom blanket with ivory pom poms, a paperback, three ripe peaches, sunglasses and a frosted water bottle. Turquoise sea softly out of focus behind. Bright late-morning sun, crisp shadows, true colours. Editorial lifestyle photograph, 35mm, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## ten-things-a-fouta-can-be
 References: fouta-sky, fouta-earth-dot, fouta-ink-dot
@@ -31,8 +31,8 @@ References: basket-puglia, pompom-rose, fouta-sky
 > A round palm basket with plaited handles on an ivory pom pom blanket with hot pink stripes, spread on soft dune grass above a beach. Cherries in a bowl, a wedge of cheese, a baguette broken in three, a sky-blue striped fouta folded beside. Late-afternoon light that is still bright and clear, soft blue sky, the sea behind. Happy and relaxed. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## essaouira-weekend
-References: basket-paris, fouta-ink-dot, pompom-chloe
-> A woven palm basket with flat natural leather handles on a whitewashed roof terrace with bright blue painted railings and a sea view, gulls in the blue sky. A black and ivory honeycomb fouta with a checked fringe over the railing, lifted by the wind; a black wool pom pom blanket with ivory lines folded on a low white bench. Bright, breezy, fresh. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
+References: basket-paris, fouta-ink-dot, pompom-margaux
+> A woven palm basket with flat natural leather handles on a whitewashed roof terrace with bright blue painted railings and a sea view, gulls in the blue sky. A black and ivory honeycomb fouta with a checked fringe over the railing, lifted by the wind; a pom pom blanket in even ivory and black stripes, black and ivory pom poms, folded on a low white bench. Bright, breezy, fresh. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## the-white-bedroom
 References: rug-ifrane, pompom-claire, pouf-white

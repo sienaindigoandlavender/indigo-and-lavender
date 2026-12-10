@@ -2,9 +2,11 @@
 // Photos from her Drive (Bonnalie Brodeur shoots), in public/shop/. Prices: add `price` (EUR) when confirmed;
 // without one the page reads "Price on request".
 export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
-export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean };
+export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; active?: boolean; sizes?: string[] };
 
 /** Made-to-order sizes for the Beni Ourain rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
+// Pom pom blankets come in two sizes (Jacqueline, 10 Dec 2026).
+export const BLANKET_SIZES = ["200 × 300 cm · 78 × 118 in", "240 × 300 cm · 94 × 118 in"];
 export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
@@ -21,7 +23,7 @@ const o = (slug: string, name: string, line: string, detail: string): Product =>
 const r = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/shop/rug-${slug}.webp`, gallery: [`/shop/rug-${slug}-2.webp`], madeToOrder: true });
 const f = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp` });
 
-export const PRODUCTS: Product[] = [
+export const ALL_PRODUCTS: Product[] = [
   b("sainte-marie", "Sainte-Marie", "Long leather straps, worn on the shoulder.", "Woven doum palm with long and short tan leather handles and stitched leather tabs. Big enough for the market, the beach and everything in between."),
   b("saint-gilles", "Saint-Gilles", "The shoulder basket with stitched straps.", "Woven doum palm, wide body, long tan leather straps with zigzag stitching and riveted tabs."),
   b("camargue", "Camargue", "The big one, short handles.", "A deep, wide French market basket in woven doum palm with short tan leather handles. For the weekly shop and the picnic."),
@@ -33,15 +35,21 @@ export const PRODUCTS: Product[] = [
   b("brittany-orange", "Brittany Orange", "Wide open, coral handles.", "The soft, wide-mouthed palm basket with wrapped coral leather handles."),
   b("kyoto", "Kyoto", "Long and low, a single handle.", "Rectangular woven reed basket with one arched handle wrapped in brown leather. For bread, flowers or the bottles."),
   b("puglia", "Puglia", "The round one.", "A round palm basket with plaited palm handles. Light, small, made to carry in the hand."),
+  // One shoot only (Jacqueline, 10 Dec 2026: "we only use these 10-12 blankets, so that the visual images are harmonized"):
+  // every live blanket is photographed on the same floor, from Drive "Original Files / 2015-08 - Pompom web 01". The
+  // others are switched off (active: false), never deleted.
   p("rose", "Rose", "Ivory wool with hot pink stripes.", "Handwoven Moroccan wool blanket, ivory striped in fuchsia, pom poms on the ends. For the bed or the sofa."),
   p("claire", "Claire", "Ivory wool, a black border.", "Handwoven ivory wool with a single black line and ivory pom poms. Quiet and graphic."),
   p("amelie", "Amélie", "Ivory wool with bright orange stripes.", "Handwoven Moroccan wool blanket, ivory striped in orange, with orange pom poms."),
   p("marie", "Marie", "Ivory wool, one wide black band.", "Handwoven ivory wool with a single broad charcoal band and black pom poms."),
-  p("chloe", "Chloé", "Black wool with ivory lines.", "Handwoven black wool crossed with ivory lines, finished with black pom poms."),
   p("alize", "Alizé", "Ivory wool with fine black stripes.", "Handwoven ivory wool with fine black stripes and black pom poms."),
-  p("turquoise", "Turquoise", "All turquoise, pom poms to match.", "Woven cotton in one bright turquoise, finished with full pom poms."),
-  p("berry-field", "Berry Field", "Stripes of berry, teal and violet.", "Woven cotton striped in raspberry, red, teal and violet, with violet pom poms."),
-  p("miss-grey", "Miss Grey", "Soft dove grey cotton.", "Woven cotton in pale grey with grey pom poms. Goes with everything."),
+  { ...p("blanche", "Blanche", "All ivory, pom poms to match.", "Handwoven ivory wool, flecked here and there, with full ivory pom poms. The one that goes with everything."), gallery: ["/shop/pompom-blanche-2.webp"] },
+  p("capucine", "Capucine", "Stripes of orange, saffron and turquoise.", "Handwoven ivory wool striped in orange, saffron and turquoise, with pom poms in pink, green and ivory."),
+  p("margaux", "Margaux", "Ivory and black, stripe for stripe.", "Handwoven wool in even ivory and black stripes, finished with black and ivory pom poms."),
+  { ...p("chloe", "Chloé", "Black wool with ivory lines.", "Handwoven black wool crossed with ivory lines, finished with black pom poms."), active: false },
+  { ...p("turquoise", "Turquoise", "All turquoise, pom poms to match.", "Woven cotton in one bright turquoise, finished with full pom poms."), active: false },
+  { ...p("berry-field", "Berry Field", "Stripes of berry, teal and violet.", "Woven cotton striped in raspberry, red, teal and violet, with violet pom poms."), active: false },
+  { ...p("miss-grey", "Miss Grey", "Soft dove grey cotton.", "Woven cotton in pale grey with grey pom poms. Goes with everything."), active: false },
   f("sky", "Sky", "Pale blue with ivory stripes.", "Flat-woven cotton fouta in sky blue with ivory stripes and a twisted fringe. Dries fast, packs small."),
   f("sky-terry", "Sky Terry", "Flat weave on one side, terry on the other.", "Sky blue fouta backed with soft natural terry, so it dries like a towel and folds like a scarf."),
   f("ink-dot", "Ink Dot", "Black and ivory honeycomb.", "Thick cotton honeycomb in black and ivory with a checked, knotted fringe. For the bath."),
@@ -61,6 +69,9 @@ export const PRODUCTS: Product[] = [
 
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
 // To sell, give a slug a number in STOCK or raise DEFAULT_STOCK.
+/** What the shop shows: switched-off pieces stay in ALL_PRODUCTS, out of sight. Blankets carry their two sizes. */
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((x) => x.active !== false).map((x) => (x.family === "blankets" ? { ...x, sizes: BLANKET_SIZES } : x));
+
 export const DEFAULT_STOCK = 0;
 export const STOCK: Record<string, number> = {};
 export const stockOf = (slug: string) => (slug.startsWith("rug-") ? 1 : STOCK[slug] ?? DEFAULT_STOCK); // rugs are made to order, never sold out
