@@ -17,17 +17,9 @@ key light with a crisp shadow, saturated true colour, luminous and a little magi
 place. Animals happy, relaxed and bright-eyed, posing like models. Never a plain white studio, never grey or muted.
 Every prompt ends: "No people, no hands, no arms, no text, no logos."
 
-## cat-poufs
-References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
-> Fashion editorial. A grey tabby cat sits like a queen on top of a stack of four round Moroccan leather poufs, from the bottom: gold, saffron yellow, mint, blush pink. Behind them a seamless backdrop in deep Majorelle-style cobalt blue, the floor the same blue. One hard sunlit key light from the right throws a long crisp shadow of the stack and the cat across the blue floor. The stack sits in the right third, the rest pure saturated blue. Photorealistic, medium-format camera, real leather and fur texture, bold, graphic, joyful, minimal, 16:9. No people, no hands, no arms, no text, no logos.
-
 ## donkey-baskets
 References: basket-sainte-marie, basket-camargue, pompom-carmen
 > Fashion editorial on a sunlit whitewashed Mediterranean wall painted half in bright sky blue, a magenta bougainvillea branch at the top right. A grey donkey with a white muzzle stands in profile, looking at the camera, two woven palm market baskets with tan leather handles on a leather strap across its back and an orange, saffron and turquoise pom pom blanket folded over it as a saddle cloth. Hard midday sun, crisp blue shadow, intense blue sky above the wall. The donkey in the right third, clean wall to the left. Photorealistic, medium-format camera, saturated colour, sunny and witty, minimal, 16:9. No people, no hands, no arms, no text, no logos.
-
-## pug-blankets
-References: pompom-rose, pompom-carmen, pompom-claire
-> Fashion editorial. A fawn pug lies on a neat stack of three folded pom pom blankets, ivory with hot pink stripes on top, then orange, saffron and turquoise, then ivory with a black line, pom poms spilling over the edges. Behind, a seamless backdrop in sun-drenched coral pink, the floor the same coral. Hard light from the left, a crisp graphic shadow. The pug looks at the camera with total self-satisfaction. The stack in the right third, the rest pure coral. Photorealistic, medium-format camera, real wool and fur texture, bold, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
 
 ## goat-fouta
 References: fouta-sky, fouta-coral, fouta-lavender, basket-paris
