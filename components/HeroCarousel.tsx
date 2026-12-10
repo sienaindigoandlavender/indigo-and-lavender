@@ -30,7 +30,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="relative h-[78vh] min-h-[460px] max-h-[860px] overflow-hidden bg-[#f6f6f6]"
+      className="relative h-[92vh] min-h-[520px] max-h-[1200px] overflow-hidden bg-[#f6f6f6]"
       aria-roledescription="carousel"
       aria-label="Indigo & Lavender"
       onMouseEnter={() => setPaused(true)}
