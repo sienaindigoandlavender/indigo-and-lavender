@@ -23,7 +23,7 @@ export default function Home() {
         <HeroCarousel />
 
         {/* masthead line */}
-        <section className="px-6 pt-24 pb-20 md:pt-32 md:pb-24 lg:pt-24 lg:pb-[4.5rem] text-center">
+        <section className="px-6 pt-16 pb-14 md:pt-32 md:pb-24 lg:pt-24 lg:pb-[4.5rem] text-center">
           <p className={kick}>The summer edit · Since 2012</p>
           <h1 className="il-serif mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,5rem)] lg:text-[clamp(1.8rem,4.2vw,3.75rem)] leading-[1.02]">
             Long lunches, salty hair and a basket full of peaches
@@ -36,16 +36,16 @@ export default function Home() {
         {/* the collection, Kinfolk row */}
         <section className="px-4 md:px-8 lg:px-12">
           <RowHead title="The collection" href="/baskets" more="Shop all" />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-[10px] gap-y-10">
+          <div className="-mx-4 px-4 scroll-px-4 flex gap-[10px] overflow-x-auto snap-x snap-mandatory scrollbar-hide md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-y-10 md:overflow-visible">
             {FAMILIES.map((f) => {
               const p = byFamily(f.key)[0];
-              return <TallCard key={f.key} href={`/${f.key}`} src={p.image} alt={f.name} meta="Made in Morocco" title={f.name} line={f.line} contain={f.key === "rugs"} />;
+              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={p.image} alt={f.name} meta="Made in Morocco" title={f.name} line={f.line} contain={f.key === "rugs"} /></div>;
             })}
           </div>
         </section>
 
         {/* first spread */}
-        <div className="mt-28 md:mt-36 lg:mt-28">
+        <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
             src="/life/basket-window.webp"
             alt="A market basket of flowers and baguettes on a wooden table by the window"
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
 
         {/* full bleed */}
-        <section className="mt-28 md:mt-36 lg:mt-28">
+        <section className="mt-20 md:mt-36 lg:mt-28">
           <Link href="/towels" className="group relative block h-[80vh] min-h-[460px] max-h-[860px] overflow-hidden">
             <Image src="/life/lavender-chair.webp" alt="A lavender fouta over a clear chair by a sunny window" fill sizes="100vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" />
           </Link>
@@ -78,7 +78,7 @@ export default function Home() {
         </section>
 
         {/* second spread */}
-        <div className="mt-28 md:mt-36 lg:mt-28">
+        <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
             flip
             src="/life/basket-hat.webp"
@@ -95,7 +95,7 @@ export default function Home() {
         </div>
 
         {/* a line between hairlines */}
-        <section className="mx-4 md:mx-8 lg:mx-12 mt-28 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
+        <section className="mx-4 md:mx-8 lg:mx-12 mt-20 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
           <p className="il-serif mx-auto max-w-3xl text-[clamp(1.7rem,3.4vw,2.8rem)] lg:text-[clamp(1.3rem,2.55vw,2.1rem)] leading-[1.2]">
             Made by hand in Morocco, sent from Marrakech, straight to wherever your summer is.
           </p>
@@ -103,7 +103,7 @@ export default function Home() {
         </section>
 
         {/* rugs */}
-        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
+        <section className="mt-20 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
           <div className="md:col-span-5">
             <p className={kick}>Beni Ourain rugs · Made to order</p>
             <h2 className="il-serif mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] lg:text-[clamp(1.65rem,3.3vw,2.85rem)] leading-[1.02]">The softest thing in the house</h2>
@@ -124,7 +124,7 @@ export default function Home() {
         </section>
 
         {/* from the journal */}
-        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
+        <section className="mt-20 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
           <RowHead title="From the Journal" href="/journal" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-[10px] gap-y-12">
             {STORIES.slice(0, 4).map((st) => { const im = storyImage(st); return <TallCard key={st.slug} href={`/journal/${st.slug}`} src={im} alt={st.alt} meta={st.kind} title={st.title} line={st.dek} contain={isPackshot(im)} />; })}
@@ -132,14 +132,14 @@ export default function Home() {
         </section>
 
         {/* new arrivals */}
-        <section className="mt-28 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
+        <section className="mt-20 md:mt-36 lg:mt-28 px-4 md:px-8 lg:px-12">
           <RowHead title="New arrivals" href="/baskets" more="Shop all" />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-[10px] gap-y-10">
             {arrivals.map((p) => <Card key={p.slug} p={p} />)}
           </div>
         </section>
 
-        <div className="h-24 md:h-32 lg:h-24" />
+        <div className="h-16 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>

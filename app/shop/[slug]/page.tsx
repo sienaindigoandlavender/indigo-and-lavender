@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
+import { RowHead } from "@/components/Mag";
 import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES } from "@/lib/products";
 import RugOrder from "@/components/RugOrder";
 
@@ -70,8 +71,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         </div>
         {more.length > 0 && (
           <section className="mt-28 -mx-1 md:-mx-4 px-0">
-            <h2 className="mb-5 text-[12px] tracking-[0.18em] uppercase">You may also like</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-2 gap-y-12">{more.map((x) => <Card key={x.slug} p={x} />)}</div>
+            <RowHead title="You may also like" />
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-[10px] gap-y-12">{more.map((x, i) => <div key={x.slug} className={i === 2 && more.length === 3 ? "hidden lg:block" : ""}><Card p={x} /></div>)}</div>
           </section>
         )}
       </main>

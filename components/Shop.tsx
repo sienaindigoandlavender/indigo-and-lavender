@@ -1,27 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import BasketIcon from "./BasketIcon";
 import Newsletter from "./Newsletter";
+import ShopNav from "./ShopNav";
 import { FAMILIES, stockOf, type Product } from "@/lib/products";
 
 export function ShopHeader() {
-  return (
-    <>
-      <div className="bg-ink text-white text-center text-[12px] tracking-[0.14em] uppercase py-2.5 px-4">Made by hand in Morocco · Shipped from Marrakech</div>
-      <header className="sticky top-0 z-30 bg-white border-b border-ink/10">
-        <div className="relative px-4 md:px-8 pt-5 pb-3 md:pt-7 md:pb-4 flex justify-center">
-          <Link href="/" aria-label="Indigo & Lavender">
-            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className="h-11 w-auto md:h-16 lg:h-[4.5rem]" priority />
-          </Link>
-          <Link href="/basket" aria-label="Basket" className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 flex items-center gap-1.5 hover:opacity-60"><BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span></Link>
-        </div>
-        <nav className="px-4 pb-3 md:pb-4 flex justify-center gap-4 md:gap-10 text-[11px] md:text-[12px] tracking-[0.16em] uppercase">
-          {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap hover:underline underline-offset-[6px]">{f.short}</Link>)}
-          <Link href="/journal" className="whitespace-nowrap hover:underline underline-offset-[6px]">Journal</Link>
-        </nav>
-      </header>
-    </>
-  );
+  return <ShopNav />;
 }
 
 const col = "text-[12px] tracking-[0.18em] uppercase mb-5";

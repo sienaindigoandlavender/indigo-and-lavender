@@ -42,7 +42,7 @@ export default function Journal() {
             {rest.map((st) => { const img = storyImage(st); return <TallCard key={st.slug} href={`/journal/${st.slug}`} src={img} alt={st.alt} meta={st.kind} title={st.title} line={st.dek} contain={isPackshot(img)} />; })}
           </div>
         </section>
-        <div className="h-24 md:h-32 lg:h-24" />
+        <div className="h-16 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>

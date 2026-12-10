@@ -76,7 +76,7 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
             {more.map((m) => { const i = storyImage(m); return <TallCard key={m.slug} href={`/journal/${m.slug}`} src={i} alt={m.alt} meta={m.kind} title={m.title} line={m.dek} contain={isPackshot(i)} />; })}
           </div>
         </section>
-        <div className="h-24 md:h-32 lg:h-24" />
+        <div className="h-16 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>

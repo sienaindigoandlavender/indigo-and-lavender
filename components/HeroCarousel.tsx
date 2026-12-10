@@ -48,9 +48,9 @@ export default function HeroCarousel() {
               </div>
             ))}
           </div>
-          <Link href={s.href} className="absolute left-4 bottom-14 md:left-8 md:bottom-16 bg-white px-6 py-5 md:px-8 md:py-6 group" tabIndex={k === i ? 0 : -1}>
+          <Link href={s.href} className="absolute left-4 right-4 sm:right-auto bottom-12 md:left-8 md:bottom-16 bg-white px-5 py-4 md:px-8 md:py-6 group" tabIndex={k === i ? 0 : -1}>
             <span className="block text-[11px] tracking-[0.18em] uppercase">{s.kicker}</span>
-            <span className="il-serif mt-2 block text-[clamp(1.6rem,2.8vw,2.4rem)] lg:text-[clamp(1.2rem,2.1vw,1.8rem)] leading-[1.05]">{s.title}</span>
+            <span className="il-serif mt-1.5 md:mt-2 block text-[1.45rem] md:text-[clamp(1.6rem,2.8vw,2.4rem)] lg:text-[clamp(1.2rem,2.1vw,1.8rem)] leading-[1.05]">{s.title}</span>
             <span className="mt-3 inline-block text-[12px] tracking-[0.16em] uppercase underline underline-offset-[6px]">Shop now</span>
           </Link>
         </div>

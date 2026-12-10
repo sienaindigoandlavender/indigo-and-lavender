@@ -47,7 +47,7 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
             {byFamily(f.key as Family).map((p) => <Card key={p.slug} p={p} />)}
           </div>
         </div>
-        <div className="h-24 md:h-32 lg:h-24" />
+        <div className="h-16 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
     </div>
