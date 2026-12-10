@@ -29,7 +29,7 @@ export default function ShopNav() {
         <span className="hidden md:inline">Made by hand in Morocco · Shipped from Marrakech</span>
       </div>
       <header className="sticky top-0 z-50 bg-white border-b border-ink/10">
-        <div className="relative px-4 md:px-8 h-16 md:h-auto md:pt-7 md:pb-4 flex items-center justify-center">
+        <div className="relative px-4 md:px-8 h-16 md:h-24 lg:h-[6.5rem] flex items-center justify-center">
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -47,10 +47,6 @@ export default function ShopNav() {
             <BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span>
           </Link>
         </div>
-        <nav className="hidden md:flex px-4 pb-4 justify-center gap-10 text-[12px] tracking-[0.16em] uppercase">
-          {FAMILIES.map((f) => <Link key={f.key} href={`/${f.key}`} className="whitespace-nowrap hover:underline underline-offset-[6px]">{f.short}</Link>)}
-          <Link href="/journal" className="whitespace-nowrap hover:underline underline-offset-[6px]">Journal</Link>
-        </nav>
       </header>
 
       {/* full-screen menu, unrolling from the top */}
