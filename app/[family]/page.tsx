@@ -37,7 +37,7 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
             <div className="relative aspect-[16/10] bg-[#f6f6f6] overflow-hidden">
               {LIFE[f.key]
                 ? <Image src={LIFE[f.key].src} alt={LIFE[f.key].alt} fill priority sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
-                : <Image src={byFamily(f.key as Family)[0].image} alt={f.name} fill priority sizes="(min-width:768px) 58vw, 100vw" className="object-contain p-8 mix-blend-multiply" />}
+                : <Image src={byFamily(f.key as Family)[0].image} alt={f.name} fill priority sizes="(min-width:768px) 58vw, 100vw" className={f.key === "blankets" ? "object-cover object-[50%_65%]" : "object-contain p-8 mix-blend-multiply"} />}
             </div>
           </div>
         </section>

@@ -31,6 +31,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <div className="grid gap-2">
             <div className="relative aspect-[4/5] bg-[#f6f6f6]">
               <Image src={p.image} alt={p.name} fill sizes="(min-width:768px) 58vw, 100vw" className={`${p.madeToOrder ? "object-contain" : "object-cover"} mix-blend-multiply`} priority />
+              {out && <span className="absolute top-4 right-4 z-10 bg-[#C8102E] text-white px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase">Sold out</span>}
             </div>
             {(p.gallery || []).map((g) => (
               <div key={g} className="relative aspect-[4/5] bg-[#f6f6f6]">
