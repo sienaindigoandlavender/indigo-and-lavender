@@ -19,8 +19,9 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="mt-32 grid md:grid-cols-2 bg-[#f6f6f6]">
-      <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[440px]">
+    <section className="mt-32 grid md:grid-cols-[2fr_3fr] lg:grid-cols-[1fr_2fr] bg-[#f6f6f6]">
+      {/* The picture keeps its own 4:5 shape: never cropped (Jacqueline, 10 Dec 2026). */}
+      <div className="relative aspect-[4/5]">
         <Image src="/journal/the-hallway.jpg" alt="A sunny white hallway with a straw hat and a basket on a peg rail" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="px-6 py-14 md:px-16 md:py-20 flex flex-col justify-center">
