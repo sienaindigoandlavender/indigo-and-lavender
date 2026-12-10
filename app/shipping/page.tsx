@@ -1,5 +1,5 @@
 import { Page } from "@/components/Shop";
-export const metadata = { title: "Shipping · Indigo & Lavender" };
+export const metadata = { title: "Shipping · Indigo & Lavender", alternates: { canonical: "/shipping" } };
 export default function Shipping() {
   return (
     <Page title="Shipping">

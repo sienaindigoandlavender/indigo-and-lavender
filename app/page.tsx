@@ -12,6 +12,8 @@ import { storyImage, isPackshot } from "@/lib/journalImage";
 
 const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("poufs")[0], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
     // Blankets show their folded shot here, the bed shot on hover (Jacqueline, 10 Dec 2026: "use the blanket folded, not the one on the bed").
@@ -31,7 +33,7 @@ export default function Home() {
             Long lunches, salty hair and a basket full of peaches
           </h1>
           <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.75]">
-            A basket for the market, a fouta for the beach, a pom pom blanket for when the sun goes down. Everything you need for a summer that never quite ends, made by hand in Morocco.
+            A basket for the market, a fouta for the beach, a pom pom blanket for when the sun goes down. Everything you need for a summer that never quite ends, all made by hand.
           </p>
         </section>
 
@@ -41,7 +43,7 @@ export default function Home() {
           <div className="-mx-4 px-4 scroll-px-4 flex gap-[10px] overflow-x-auto snap-x snap-mandatory scrollbar-hide md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-y-10 md:overflow-visible">
             {FAMILIES.map((f) => {
               const p = byFamily(f.key)[0];
-              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={f.key === "blankets" ? p.gallery?.[0] ?? p.image : p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"} title={f.name} line={f.line} contain={f.key === "rugs" || f.key === "blankets"} /></div>;
+              return <div key={f.key} className="snap-start shrink-0 w-[62vw] md:w-auto"><TallCard key={f.key} href={`/${f.key}`} src={f.key === "blankets" ? p.gallery?.[0] ?? p.image : p.image} alt={f.name} meta={f.key === "towels" ? "Handmade in Türkiye" : "Made by hand"} title={f.name} line={f.line} contain={f.key === "rugs" || f.key === "blankets"} /></div>;
             })}
           </div>
         </section>
@@ -100,7 +102,7 @@ export default function Home() {
         {/* a line between hairlines */}
         <section className="mx-4 md:mx-8 lg:mx-12 mt-20 md:mt-36 lg:mt-28 border-y border-ink py-16 md:py-20 text-center">
           <p className="il-serif mx-auto max-w-3xl text-[clamp(1.7rem,3.4vw,2.8rem)] lg:text-[clamp(1.3rem,2.55vw,2.1rem)] leading-[1.2]">
-            Made by hand in Morocco, sent from Marrakech, straight to wherever your summer is.
+            Made by hand, sent with love, straight to wherever your summer is.
           </p>
           <p className={`mt-6 ${kick}`}>Indigo &amp; Lavender · Marrakech</p>
         </section>

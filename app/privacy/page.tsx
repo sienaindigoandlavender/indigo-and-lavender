@@ -1,6 +1,6 @@
 import { Page } from "@/components/Shop";
 import { EMAIL } from "@/lib/products";
-export const metadata = { title: "Privacy · Indigo & Lavender" };
+export const metadata = { title: "Privacy · Indigo & Lavender", alternates: { canonical: "/privacy" } };
 export default function Privacy() {
   return (
     <Page title="Privacy">

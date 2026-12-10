@@ -6,13 +6,17 @@ import { RowHead } from "@/components/Mag";
 import AddToBasket from "@/components/AddToBasket";
 import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES, MTO } from "@/lib/products";
 import RugOrder from "@/components/RugOrder";
+import { productLd, crumbs, ld, kindOf } from "@/lib/seo";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
 export const dynamicParams = false;
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const p = bySlug(params.slug);
-  return p ? { title: `${p.name} · Indigo & Lavender`, description: p.detail, openGraph: { images: [p.image] } } : {};
+  if (!p) return {};
+  const fam = FAMILIES.find((f) => f.key === p.family)!;
+  const title = `${p.name} ${kindOf(fam.one)} · Indigo & Lavender`;
+  return { title, description: `${p.line} ${p.detail}`.slice(0, 300), alternates: { canonical: `/shop/${p.slug}` }, openGraph: { type: "website", title, url: `/shop/${p.slug}`, images: [p.image] } };
 }
 
 export default function ProductPage({ params }: { params: { slug: string } }) {
@@ -27,6 +31,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     <div className="shop">
       <ShopHeader />
       <main className="px-4 md:px-8">
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld([productLd(p), crumbs([["Home", "/"], [fam.name, `/${p.family}`], [p.name, `/shop/${p.slug}`]])])} />
         <p className="pt-6 text-[11px] tracking-[0.18em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / <Link href={`/${p.family}`} className="hover:underline underline-offset-4">{fam.short}</Link> / {p.name}</p>
         <div className="pt-6 md:pt-8 grid md:grid-cols-[1.4fr_1fr] gap-10 md:gap-16 lg:gap-24 items-start">
           <div className="grid gap-2">

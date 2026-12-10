@@ -6,6 +6,7 @@ import TradeForm from "@/components/TradeForm";
 export const metadata = {
   title: "Trade · Indigo & Lavender",
   description: "For interior designers, boutiques, hotels and stylists: pom pom blankets, French market baskets, foutas, poufs and Berber rugs made to order, at trade prices.",
+  alternates: { canonical: "/trade" },
 };
 
 export default function Trade() {

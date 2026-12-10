@@ -1,6 +1,6 @@
 import { Page } from "@/components/Shop";
 import { EMAIL } from "@/lib/products";
-export const metadata = { title: "Returns · Indigo & Lavender" };
+export const metadata = { title: "Returns · Indigo & Lavender", alternates: { canonical: "/returns" } };
 export default function Returns() {
   return (
     <Page title="Returns">

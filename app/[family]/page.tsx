@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import { FAMILIES, byFamily, type Family } from "@/lib/products";
 import { RowHead } from "@/components/Mag";
+import { itemList, crumbs, ld } from "@/lib/seo";
 
 /* A lifestyle picture for the families that have one; the others open on their first piece. */
 const LIFE: Record<string, { src: string; alt: string }> = {
-  baskets: { src: "/journal/packed-by-a-saturday-in-avignon.jpg", alt: "A French market basket with peonies and a baguette on a Paris café table" },
+  baskets: { src: "/journal/packed-by-a-saturday-in-avignon.jpg", alt: "A French market basket home from the Saturday market in Avignon" },
   towels: { src: "/journal/notes-first-swim.jpg", alt: "A sky blue fouta drying on a warm rock by clear turquoise water" },
 };
 
@@ -16,7 +17,7 @@ export const dynamicParams = false;
 
 export function generateMetadata({ params }: { params: { family: string } }) {
   const f = FAMILIES.find((x) => x.key === params.family);
-  return f ? { title: `${f.name} · Indigo & Lavender`, description: f.line } : {};
+  return f ? { title: `${f.name} · Indigo & Lavender`, description: `${f.name} for Mediterranean living. ${f.line} Free shipping.`, alternates: { canonical: `/${f.key}` }, openGraph: { title: `${f.name} · Indigo & Lavender`, url: `/${f.key}` } } : {};
 }
 
 export default function FamilyPage({ params }: { params: { family: string } }) {
@@ -26,12 +27,13 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
     <div className="shop">
       <ShopHeader />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld([itemList(f.name, byFamily(f.key as Family)), crumbs([["Home", "/"], [f.name, `/${f.key}`]])])} />
         <section className="px-4 md:px-8 lg:px-12 pt-8 md:pt-10 grid md:grid-cols-12 gap-8 md:gap-12 items-end">
           <div className="md:col-span-5 pb-2">
             <p className="text-[11px] tracking-[0.2em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / {f.short}</p>
             <h1 className="il-serif mt-8 text-[clamp(2.6rem,6vw,5.2rem)] lg:text-[clamp(1.95rem,4.5vw,3.9rem)] leading-[0.98]">{f.name}</h1>
             <p className="mt-6 max-w-sm text-[16px] leading-[1.7]">{f.line}</p>
-            <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · {f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"}</p>
+            <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · {f.key === "towels" ? "Handmade in Türkiye" : "Made by hand"}</p>
           </div>
           <div className="md:col-span-7">
             <div className={`relative bg-[#f6f6f6] overflow-hidden ${LIFE[f.key] ? "aspect-[4/5] md:max-w-[520px] md:ml-auto" : "aspect-[16/10]"}`}>
