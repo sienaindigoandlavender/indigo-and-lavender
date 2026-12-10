@@ -5,8 +5,8 @@ export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
 export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; active?: boolean; sizes?: string[] };
 
 /** Made-to-order sizes for the Beni Ourain rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
-// Pom pom blankets come in two sizes (Jacqueline, 10 Dec 2026).
-export const BLANKET_SIZES = ["200 × 300 cm · 78 × 118 in", "240 × 300 cm · 94 × 118 in"];
+// Pom pom blankets come in the three usual sizes, nothing smaller (Jacqueline, 10 Dec 2026: "Smaller than that does not bring me any profits").
+export const BLANKET_SIZES = ["200 × 250 cm · 78 × 98 in", "200 × 300 cm · 78 × 118 in", "240 × 300 cm · 94 × 118 in"];
 export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"]; /* feet */
 
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [

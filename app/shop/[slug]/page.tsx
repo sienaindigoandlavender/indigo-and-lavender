@@ -45,7 +45,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             
             {p.sizes && (
               <div className="mt-6">
-                <p className="text-[11px] tracking-[0.18em] uppercase">Two sizes</p>
+                <p className="text-[11px] tracking-[0.18em] uppercase">{p.sizes.length === 3 ? "Three sizes" : "Sizes"}</p>
                 <ul className="mt-2 text-[14px] leading-relaxed">{p.sizes.map((s) => <li key={s}>{s}</li>)}</ul>
               </div>
             )}
