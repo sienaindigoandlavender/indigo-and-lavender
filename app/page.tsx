@@ -15,7 +15,10 @@ const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
 export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], byFamily("baskets")[4], byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
+  // A real photo of the pouf here, never a colour rendering (Jacqueline, 10 Dec 2026): the natural leather shot shown on Red Earth, its nearest shade.
+  const re = byFamily("poufs").find((x) => x.slug === "pouf-terracotta-4");
+  const realPouf = re ? { ...re, image: "/shop/pouf-tan.webp", gallery: [] } : undefined;
+  const arrivals = [byFamily("rugs")[0], byFamily("baskets")[1], realPouf, byFamily("rugs")[1], byFamily("blankets")[2], byFamily("towels")[2]].filter(Boolean)
     // Blankets show their folded shot here, the bed shot on hover (Jacqueline, 10 Dec 2026: "use the blanket folded, not the one on the bed").
     .map((p) => (p.family === "blankets" && p.gallery?.[0] ? { ...p, image: p.gallery[0], gallery: [p.image] } : p));
   const rugs = byFamily("rugs");
