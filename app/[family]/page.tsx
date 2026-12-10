@@ -31,7 +31,7 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
             <p className="text-[11px] tracking-[0.2em] uppercase"><Link href="/" className="hover:underline underline-offset-4">Home</Link> / {f.short}</p>
             <h1 className="il-serif mt-8 text-[clamp(2.6rem,6vw,5.2rem)] lg:text-[clamp(1.95rem,4.5vw,3.9rem)] leading-[0.98]">{f.name}</h1>
             <p className="mt-6 max-w-sm text-[16px] leading-[1.7]">{f.line}</p>
-            <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · Made in Morocco</p>
+            <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · {f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"}</p>
           </div>
           <div className="md:col-span-7">
             <div className="relative aspect-[16/10] bg-[#f6f6f6] overflow-hidden">

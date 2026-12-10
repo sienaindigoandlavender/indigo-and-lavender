@@ -12,7 +12,7 @@ export const RUG_SIZES = ["5 × 8", "6 × 9", "8 × 10", "9 × 12", "10 × 14"];
 export const FAMILIES: { key: Family; name: string; short: string; one: string; line: string }[] = [
   { key: "baskets", name: "French market baskets", short: "Baskets", one: "French market basket", line: "Palm leaf, woven by hand, leather handles." },
   { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
-  { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton for the beach, the hammam and the bath." },
+  { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton, terry on the reverse. Handmade in Türkiye." },
   { key: "poufs", name: "Ottoman leather poufs", short: "Poufs", one: "Ottoman leather pouf", line: "Goat leather, stitched and embroidered by hand." },
   { key: "rugs", name: "Beni Ourain rugs", short: "Rugs", one: "Beni Ourain rug", line: "White wool from the Middle Atlas, knotted by hand to your size." },
 ];
@@ -21,7 +21,7 @@ const b = (slug: string, name: string, line: string, detail: string): Product =>
 const p = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pompom-${slug}`, family: "blankets", name, line, detail, image: `/shop/pompom-${slug}.webp` });
 const o = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pouf-${slug}`, family: "poufs", name, line, detail, image: `/shop/pouf-${slug}.webp` });
 const r = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/shop/rug-${slug}.webp`, gallery: [`/shop/rug-${slug}-2.webp`], madeToOrder: true });
-const f = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp` });
+const f = (slug: string, name: string, line: string, detail: string, reverse = false): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp`, ...(reverse ? { gallery: [`/shop/fouta-${slug}-reverse.webp`] } : {}) });
 
 export const ALL_PRODUCTS: Product[] = [
   b("sainte-marie", "Sainte-Marie", "Long leather straps, worn on the shoulder.", "Woven doum palm with long and short tan leather handles and stitched leather tabs. Big enough for the market, the beach and everything in between."),
@@ -52,10 +52,16 @@ export const ALL_PRODUCTS: Product[] = [
   { ...p("turquoise", "Turquoise", "All turquoise, pom poms to match.", "Woven cotton in one bright turquoise, finished with full pom poms."), active: false },
   { ...p("berry-field", "Berry Field", "Stripes of berry, teal and violet.", "Woven cotton striped in raspberry, red, teal and violet, with violet pom poms."), active: false },
   { ...p("miss-grey", "Miss Grey", "Soft dove grey cotton.", "Woven cotton in pale grey with grey pom poms. Goes with everything."), active: false },
-  f("sky", "Sky", "Pale blue with ivory stripes.", "Flat-woven cotton fouta in sky blue with ivory stripes and a twisted fringe. Dries fast, packs small."),
-  f("sky-terry", "Sky Terry", "Flat weave on one side, terry on the other.", "Sky blue fouta backed with soft natural terry, so it dries like a towel and folds like a scarf."),
-  f("ink-dot", "Ink Dot", "Black and ivory honeycomb.", "Thick cotton honeycomb in black and ivory with a checked, knotted fringe. For the bath."),
-  f("earth-dot", "Earth Dot", "Honeycomb in earth stripes.", "Cotton honeycomb striped in clay, plum, sand and ivory with a knotted fringe."),
+  f("sky", "Sky", "Pale blue, terry on the reverse.", "Sky blue with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("lavender", "Lavender", "Our namesake, terry on the reverse.", "Lavender with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("coral", "Coral", "Watermelon pink, terry on the reverse.", "Coral with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("poppy", "Poppy", "Tomato red, terry on the reverse.", "Poppy red with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("mauve", "Mauve", "Dusty rose, terry on the reverse.", "Mauve with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("plum", "Plum", "Smoky violet, terry on the reverse.", "Plum with ivory stripes. Flat weave on the face, soft natural terry on the reverse: it dries like a towel and folds like a scarf. Twisted fringe. Handmade in Türkiye.", true),
+  f("ink-dot", "Ink Dot", "Black and ivory honeycomb.", "Thick cotton honeycomb terry in black and ivory with a checked, knotted fringe. For the bath. Handmade in Türkiye."),
+  f("earth-dot", "Earth Dot", "Honeycomb in earth stripes.", "Cotton honeycomb terry striped in clay, plum, sand and ivory with a knotted fringe. Handmade in Türkiye."),
+  f("smoke-dot", "Smoke Dot", "Honeycomb in greys and ivory.", "Cotton honeycomb terry striped in smoke, charcoal and ivory with a knotted fringe. Handmade in Türkiye."),
+  f("carnival-dot", "Carnival Dot", "Every colour at once.", "Cotton honeycomb terry striped in every colour of the souk, with a knotted rainbow fringe. Handmade in Türkiye."),
   o("poppy", "Poppy", "Poppy red.", "Moroccan goat leather pouf in poppy red, red stitching and an embroidered star on top. Shipped empty, ready to fill."),
   o("saffron", "Saffron", "Warm saffron.", "Moroccan goat leather pouf in saffron, gold stitching and an embroidered star on top. Shipped empty, ready to fill."),
   o("fuchsia", "Fuchsia", "Bright fuchsia.", "Moroccan goat leather pouf in fuchsia with violet embroidery. Shipped empty, ready to fill."),

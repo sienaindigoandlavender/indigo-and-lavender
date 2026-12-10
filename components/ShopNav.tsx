@@ -71,6 +71,7 @@ export default function ShopNav() {
                 <Link href="/contact" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Contact</Link>
                 <Link href="/shipping" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Shipping</Link>
                 <Link href="/returns" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Returns</Link>
+                <Link href="/trade" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Trade</Link>
               </nav>
             </div>
           </div>

@@ -76,7 +76,7 @@ export const STORIES: Story[] = [
     date: "2026-12-07",
     fallback: "/life/entry.webp",
     alt: "An entrance with a French market basket, a straw hat and a fouta on a hook",
-    pieces: ["basket-camargue", "fouta-sky-terry", "pompom-claire"],
+    pieces: ["basket-camargue", "fouta-lavender", "pompom-claire"],
     body: [
       { p: "A weekend by the sea needs less than you think. Two dresses, one swimsuit, the sandals you are wearing, and a basket big enough to swallow the lot." },
       { p: "Roll everything. The fouta goes in last, on top, because the first thing you will want when you arrive is the water. The blanket rides along for the evening terrace, and for the drive home when someone falls asleep in the back." },
@@ -183,7 +183,7 @@ export const STORIES: Story[] = [
     date: "2026-11-30",
     fallback: "/life/lavender-fouta.webp",
     alt: "A lavender fouta with ivory stripes and a knotted fringe",
-    pieces: ["fouta-sky", "fouta-sky-terry", "basket-saint-gilles"],
+    pieces: ["fouta-sky", "fouta-lavender", "basket-saint-gilles"],
     body: [
       { p: "Every year there is a day when someone says the water is fine. It is not fine. It is freezing. Everyone goes in anyway, screaming a little, and comes out laughing." },
       { p: "Then comes the best ten minutes of the whole summer: wrapped in a fouta, salt drying on your skin, sun on your back, a peach in one hand." },

@@ -8,7 +8,7 @@ import PhotoGuard from "@/components/PhotoGuard";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://indigoandlavender.love"),
-  title: { default: "Indigo & Lavender · Baskets, blankets, towels, poufs and Beni Ourain rugs made in Morocco", template: "%s" },
+  title: { default: "Indigo & Lavender · Baskets, blankets, towels, poufs and Beni Ourain rugs, handmade", template: "%s" },
   description: "French market baskets, pom pom blankets, fouta towels, Ottoman leather poufs and white Beni Ourain rugs made to order, all made by hand in Morocco.",
 };
 

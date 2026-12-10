@@ -60,7 +60,7 @@ export function Card({ p }: { p: Product }) {
     <Link href={`/shop/${p.slug}`} className="group block">
       <div className="relative aspect-[4/5] bg-[#f6f6f6] overflow-hidden">
         <Image src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className={`${p.madeToOrder ? "object-contain p-4" : "object-cover"} mix-blend-multiply transition-opacity duration-500 group-hover:opacity-90`} />
-        {p.family === "blankets" && p.gallery?.[0] && (
+        {(p.family === "blankets" || p.family === "towels") && p.gallery?.[0] && (
           <Image src={p.gallery[0]} alt={`${p.name}, folded`} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         )}
         {out && <span className="absolute top-3 right-3 z-10 bg-[#C8102E] text-white px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase">Sold out</span>}

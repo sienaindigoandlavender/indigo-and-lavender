@@ -19,7 +19,7 @@ References: fouta-sky, fouta-earth-dot, fouta-ink-dot
 > Three foutas in one sunny whitewashed room: a sky-blue striped fouta thrown over a small outdoor table as a tablecloth with a bowl of figs, an earth-striped honeycomb fouta knotted over the back of a wooden chair, a black and ivory honeycomb fouta hanging from a hook by an open blue shutter. Sea light, white walls, terracotta floor. Bright, airy, cheerful. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## one-basket-weekend
-References: basket-camargue, fouta-sky-terry, pompom-claire
+References: basket-camargue, fouta-lavender, pompom-claire
 > A deep woven palm basket with short tan leather handles on a white linen bed in a sunny seaside bedroom, packed for a weekend: two rolled summer dresses, a sky-blue fouta on top, an ivory pom pom blanket with a black line folded beside it, flat leather sandals on the floor. Window open to a glimpse of sea, white curtain lifting in the breeze. Bright morning light. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## a-long-lunch
@@ -47,5 +47,5 @@ References: basket-paris, basket-barcelona, fouta-sky
 > A woven palm market basket with flat natural leather handles on a small round café table on a Paris pavement, Haussmann façades softly behind. Inside: peonies with their heads out, radishes with leaves, a baguette standing up, a wedge of cheese in paper. A café crème on the table, a sky-blue striped fouta folded on the chair. Bright spring morning, true colours. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## notes-first-swim
-References: fouta-sky, fouta-sky-terry, basket-saint-gilles
+References: fouta-sky, fouta-lavender, basket-saint-gilles
 > A sky-blue fouta with ivory stripes and a knotted fringe drying over a warm sun-bleached rock by clear turquoise water, a second fouta with a terry side folded beside it, a woven palm basket with long stitched leather straps leaning against the rock, a peach with a bite taken out of it on top. Sparkling morning sea, bright sun, joyful. Editorial lifestyle photograph, 4:5. No people, no hands, no arms, no text, no logos.
