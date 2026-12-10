@@ -3,7 +3,7 @@ import { Page } from "@/components/Shop";
 
 export const metadata = {
   title: "About · Indigo & Lavender",
-  description: "Mediterranean living, the slow kind. Indigo & Lavender was founded in 2012 by Jacqueline Ng.",
+  description: "Mediterranean living, the slow kind. Indigo & Lavender was founded in 2012 by Jacqueline P. Ng.",
   alternates: { canonical: "https://indigoandlavender.love/about" },
 };
 
@@ -29,7 +29,7 @@ export default function About() {
 
       <h2>The founder</h2>
       <p>
-        Indigo &amp; Lavender was founded in 2012 by Jacqueline Ng. Its baskets, blankets and rugs
+        Indigo &amp; Lavender was founded in 2012 by Jacqueline P. Ng. Its baskets, blankets and rugs
         went into homes across North America and Europe, through Chairish, One Kings Lane, Domino and Wayfair.
       </p>
       <p>

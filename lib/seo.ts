@@ -17,7 +17,7 @@ export const org = {
   logo: `${SITE}/logo.png`,
   email: "happy@indigoandlavender.love",
   foundingDate: "2012",
-  founder: { "@type": "Person", name: "Jacqueline Ng" },
+  founder: { "@type": "Person", name: "Jacqueline P. Ng", "alternateName": ["Jacqueline Ng"] },
   slogan: "Mediterranean living, the slow kind.",
   description: "Mediterranean living: French market baskets, pom pom blankets, fouta towels, leather poufs and Berber rugs for long lunches, beach days and lazy Sundays.",
 };
