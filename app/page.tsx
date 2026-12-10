@@ -147,6 +147,19 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Giving (Jacqueline, 10 Dec 2026): a share of every sale goes to the Jarjeer refuge, the same plain band as Riad di Siena's. A fact, never a campaign. */}
+        <section className="mt-20 md:mt-36 lg:mt-28 mx-4 md:mx-8 lg:mx-12 border-t border-ink pt-12 md:pt-16 grid md:grid-cols-12 gap-8 items-center">
+          <figure className="md:col-span-4 max-w-[360px]">
+            <Image src="/giving/donkey.jpg" alt="A grinning donkey, ears up, under pink bougainvillea" width={605} height={756} sizes="(min-width:768px) 360px, 100vw" className="w-full aspect-[4/5] object-cover" />
+            <figcaption className="mt-3 il-serif text-[15px]">Cheeky, and very proud of it.</figcaption>
+          </figure>
+          <div className="md:col-span-6 md:col-start-6">
+            <h2 className="il-serif text-[clamp(1.6rem,2.6vw,2.2rem)] lg:text-[clamp(1.2rem,1.95vw,1.65rem)] leading-[1.2]">A share of every sale goes to the Jarjeer Mule and Donkey Refuge.</h2>
+            <p className="mt-5 max-w-lg text-[16px] leading-[1.75]">In the foothills of the Atlas, old and abandoned donkeys and mules retire there, get the care they need and roam free, never tethered. If you would like to add something of your own, they welcome it directly.</p>
+            <a href="https://donorbox.org/please-support-the-jarjeer-project" target="_blank" rel="noopener" className="mt-6 inline-block text-[12px] tracking-[0.18em] uppercase border-b border-ink pb-1 hover:opacity-60">Give to Jarjeer</a>
+          </div>
+        </section>
+
         <div className="h-16 md:h-32 lg:h-24" />
       </main>
       <ShopFooter />
