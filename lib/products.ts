@@ -95,7 +95,7 @@ export const ALL_PRODUCTS: Product[] = [
   { ...o("midnight", "Midnight", "Black, with a white star.", "Midnight black with white stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
   // Only white and simple, Mediterranean (Jacqueline, 10 Dec 2026): Atlas (black lattice) and Timahdite (grey diamonds) switched off.
   { ...r("atlas", "Atlas", "Ivory wool, a black diamond lattice.", "The classic Beni Ourain: thick ivory wool from the Middle Atlas, hand-knotted, with a loose black diamond lattice and a dark band at each end. Made to order in your size."), active: false },
-  { ...r("ifrane", "Ifrane", "White on white, diamonds in the pile.", "All white wool, the diamonds drawn in the pile itself, so the pattern appears and disappears with the light. Hand-knotted to order in your size."), active: false },
+  r("ifrane", "Ifrane", "White on white, diamonds in the pile.", "All white wool, the diamonds drawn in the pile itself, so the pattern appears and disappears with the light. Hand-knotted to order in your size."),
   { ...r("azrou", "Azrou", "White wool, carved lines.", "A white Beni Ourain with raised lines running its length, knotted by hand in thick, soft wool. Made to order in your size."), active: false },
   { ...r("timahdite", "Timahdite", "Ivory with soft grey diamonds.", "Ivory wool with two rows of fine grey and pale blue diamonds, hand-knotted in the Middle Atlas. Made to order in your size."), active: false },
   rr("imouzzer", "Imouzzer", "White wool, one long ink cross.", "A white Beni Ourain with a single ink cross and soft grey bands at each end, hand-knotted in thick, soft wool. Shown at 276 × 210 cm. Made to order in your size.", true),
