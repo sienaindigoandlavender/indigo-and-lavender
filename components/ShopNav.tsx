@@ -20,8 +20,7 @@ export default function ShopNav() {
     return () => window.removeEventListener("keydown", k);
   }, []);
   const close = () => setOpen(false);
-  const line = "bg-[#1C1917]";
-  const [group, setGroup] = useState(0);
+  const line = open ? "bg-white" : "bg-[#1C1917]";
 
   return (
     <>
@@ -42,39 +41,40 @@ export default function ShopNav() {
             <span className={`block h-[1.5px] transition-all duration-500 origin-left ${line} ${open ? "w-6 rotate-[-40deg] -translate-y-[0.5px]" : "w-5 group-hover:w-6"}`} />
           </button>
           <Link href="/" onClick={close} aria-label="Indigo & Lavender" className="relative z-[70]">
-            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className={`h-9 w-auto md:h-16 lg:h-[4.5rem] transition-[filter] duration-300 `} priority />
+            <Image src="/logo.png" alt="indigo + lavender" width={437} height={117} className={`h-9 w-auto md:h-16 lg:h-[4.5rem] transition-[filter] duration-300 ${open ? "brightness-0 invert" : ""}`} priority />
           </Link>
-          <Link href="/basket" onClick={close} aria-label="Basket" className={`absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 hover:opacity-60 `}>
+          <Link href="/basket" onClick={close} aria-label="Basket" className={`absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 hover:opacity-60 ${open ? "text-white" : ""}`}>
             <BasketIcon className="h-6 w-6 -mt-1" /><span className="text-[13px]">0</span>
           </Link>
         </div>
       </header>
 
-      {/* full-screen menu, as on slowmorocco.com: sage, unrolling from the top, groups that open with a + */}
+      {/* full-screen menu, unrolling from the top */}
       <div className={`fixed inset-0 z-[60] ${open ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!open}>
-        <div className={`absolute inset-0 bg-[#c8c4b8] origin-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "scale-y-100" : "scale-y-0"}`} />
-        <div className={`relative h-full overflow-y-auto flex flex-col justify-between px-6 md:px-10 lg:px-14 pt-28 md:pt-40 pb-6 text-[#1C1917] transition-opacity duration-500 ${open ? "opacity-100 delay-200" : "opacity-0"}`}>
-          <nav className="flex flex-col">
-            {[
-              { head: "Shop", items: [...FAMILIES.map((f) => ({ href: `/${f.key}`, label: f.name }))] },
-              { head: "Read", items: [{ href: "/journal", label: "The Journal" }, { href: "/about", label: "About" }] },
-              { head: "Good to know", items: [{ href: "/shipping", label: "Shipping" }, { href: "/returns", label: "Returns" }, { href: "/contact", label: "Contact" }] },
-            ].map((g, gi) => (
-              <div key={g.head} className="mb-3 md:mb-4 w-full md:w-64">
-                <button type="button" onClick={() => setGroup(group === gi ? -1 : gi)} aria-expanded={group === gi} tabIndex={open ? 0 : -1}
-                  className="w-full flex items-center justify-between gap-6 text-[13px] tracking-[0.12em] uppercase hover:opacity-60 transition-opacity py-1">
-                  <span>{g.head}</span>
-                  <span aria-hidden className="text-[18px] leading-none font-light">{group === gi ? "\u2212" : "+"}</span>
-                </button>
-                <div className={`${group === gi ? "flex" : "hidden"} flex-col pt-1 pb-2`}>
-                  {g.items.map((it) => (
-                    <Link key={it.href} href={it.href} onClick={close} tabIndex={open ? 0 : -1} className="text-sm hover:opacity-60 transition-opacity py-0.5">{it.label}</Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </nav>
-          <p className="pt-6 text-[12px] tracking-[0.2em] uppercase">Made by hand in Morocco · Since 2012</p>
+        <div className={`absolute inset-0 bg-[#1E2A4A] origin-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "scale-y-100" : "scale-y-0"}`} />
+        <div className={`relative h-full overflow-y-auto flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-32 md:pt-48 pb-8 text-white transition-opacity duration-500 ${open ? "opacity-100 delay-200" : "opacity-0"}`}>
+          <div className="grid md:grid-cols-12 gap-12">
+            <nav className="md:col-span-7 flex flex-col">
+              <p className="text-[11px] tracking-[0.2em] uppercase mb-5">Shop</p>
+              {FAMILIES.map((f) => (
+                <Link key={f.key} href={`/${f.key}`} onClick={close} tabIndex={open ? 0 : -1} className="il-serif text-[clamp(2.2rem,6vw,4rem)] lg:text-[clamp(1.65rem,4.5vw,3rem)] leading-[1.12] hover:opacity-60 transition-opacity">{f.name}</Link>
+              ))}
+            </nav>
+            <div className="md:col-span-4 md:col-start-9 flex flex-col gap-10">
+              <nav className="flex flex-col">
+                <p className="text-[11px] tracking-[0.2em] uppercase mb-4">Read</p>
+                <Link href="/journal" onClick={close} tabIndex={open ? 0 : -1} className="il-serif text-[1.8rem] lg:text-[1.5rem] leading-snug hover:opacity-60">The Journal</Link>
+                <Link href="/about" onClick={close} tabIndex={open ? 0 : -1} className="il-serif text-[1.8rem] lg:text-[1.5rem] leading-snug hover:opacity-60">About</Link>
+              </nav>
+              <nav className="flex flex-col gap-2 text-[12px] tracking-[0.18em] uppercase">
+                <p className="text-[11px] tracking-[0.2em] uppercase mb-2">Help</p>
+                <Link href="/contact" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Contact</Link>
+                <Link href="/shipping" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Shipping</Link>
+                <Link href="/returns" onClick={close} tabIndex={open ? 0 : -1} className="hover:underline underline-offset-4">Returns</Link>
+              </nav>
+            </div>
+          </div>
+          <p className="mt-16 text-[11px] tracking-[0.2em] uppercase">Long lunches, salty hair · Since 2012</p>
         </div>
       </div>
     </>
