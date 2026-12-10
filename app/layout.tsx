@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import IIFooter from "@/components/IIFooter";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4/opsz.css";
@@ -18,7 +16,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="bg-white text-ink">
         {children}
-        {headers().get("x-via") === "ii" ? <IIFooter /> : null}
       </body>
     </html>
   );

@@ -1,13 +1,8 @@
 # indigoandlavender.love — notes for Claude
 
-The neutral guest site (Jacqueline, 6 Nov 2026). Airbnb guests must never see "Riad di Siena": their arrival links live here.
+The Indigo & Lavender shop. No guest pages live here any more.
 
-- `/` is only a password box (`SITE_PASSWORD` in Vercel; unset = nothing opens). A curious visitor sees nothing else.
-- `/welcome?b=…&k=…` (the guest's signed link; data from the house's `/api/welcome-data`). `/arrival` (arrival time, proxied `/api/arrival`) and `/keys` (data from `/api/keys-data`; passport upload via `/api/passport`, tax link via `/api/tax`).
-- `/the-riad/directions` (No. 37), `/the-riad/transfer`, `/the-riad/dinners`; `/the-douaria/directions` (No. 35), `/the-douaria/transfer`.
-- Data comes from the main site's API server-side (`lib/upstream.ts`, `UPSTREAM_URL`); `neutral()` strips the old name and links from every response. The browser never calls riaddisiena.com.
-- Never "Riad di Siena", never riaddisiena.com, never a link to another brand (Slow Morocco, Zfriti, Dance with Lions…). Signed Jacqueline, Zahra and Mouad. Exception (Jacqueline, 14 Nov 2026): the ii footer (`IIFooter`, Booking guests only) links Morocco → slowmorocco.com and a LEARN column (derb.so, darija.io, amazigh.online, tsawer.org); the bare Airbnb pages still link nowhere.
-- noindex everywhere (robots, X-Robots-Tag).
+- Guest layer deleted (Jacqueline, 10 Dec 2026: "delete the guests look-up"): /welcome, /arrival, /keys, /the-riad/*, /the-douaria/* and every guest API (/api/arrival, /api/passport, /api/transfer, /api/tax, /api/img, /api/sheets, /api/enter), lib/upstream.ts, the guest components and middleware are gone. This closes the HIGH arrival look-up hole from the 3 Dec 2026 security check on this site. Old guest links still 308 to riaddisiena.com (`next.config.js`). Never rebuild guest pages or proxies here.
 
 ## House rules (every site)
 - Text is never light grey: ink at full strength; smaller, never paler.
@@ -15,7 +10,7 @@ The neutral guest site (Jacqueline, 6 Nov 2026). Airbnb guests must never see "R
 - Forms: single underline fields, transparent.
 - Dates with the house calendar (`components/DatePicker.tsx`), never a browser date input.
 - No visible scrollbars.
-- Also served through ii.riaddisiena.com for Booking.com guests (14 Nov 2026): the-douaria rewrites the guest pages and APIs here; `assetPrefix: "/il-static"` in next.config.js must stay. /api/tax accepts redirects back to ii.riaddisiena.com.
+- `assetPrefix: "/il-static"` in next.config.js stays (left from the retired ii.riaddisiena.com proxy; harmless).
 
 - Voice (Jacqueline, 23 Nov 2026): light, never pompous. No educating, no lecturing, no sermons. House rule for every site.
 
