@@ -2,7 +2,7 @@
 // Photos from her Drive (Bonnalie Brodeur shoots), in public/shop/. Prices: add `price` (EUR) when confirmed;
 // without one the page reads "Price on request".
 export type Family = "baskets" | "blankets" | "towels" | "poufs" | "rugs";
-export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; active?: boolean; sizes?: string[] };
+export type Product = { slug: string; family: Family; name: string; line: string; detail: string; image: string; price?: number; gallery?: string[]; madeToOrder?: boolean; lead?: string; active?: boolean; sizes?: string[] };
 
 /** Made-to-order sizes for the Beni Ourain rugs, in feet (cm shown under each), plus a custom size in feet or cm. */
 // Pom pom blankets come in the three usual sizes, nothing smaller (Jacqueline, 10 Dec 2026: "Smaller than that does not bring me any profits").
@@ -22,6 +22,10 @@ const p = (slug: string, name: string, line: string, detail: string): Product =>
 const o = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `pouf-${slug}`, family: "poufs", name, line, detail, image: `/shop/pouf-${slug}.webp` });
 const r = (slug: string, name: string, line: string, detail: string): Product => ({ slug: `rug-${slug}`, family: "rugs", name, line, detail, image: `/shop/rug-${slug}.webp`, gallery: [`/shop/rug-${slug}-2.webp`], madeToOrder: true });
 const f = (slug: string, name: string, line: string, detail: string, reverse = false): Product => ({ slug: `fouta-${slug}`, family: "towels", name, line, detail, image: `/shop/fouta-${slug}.webp`, ...(reverse ? { gallery: [`/shop/fouta-${slug}-reverse.webp`] } : {}) });
+
+// Lead times (Jacqueline, 10 Dec 2026): classic pouf colours go out quickly; rarer pouf colours and every blanket are made to order, about 10 days.
+export const QUICK = "Ready to ship in a few days";
+export const MTO = "Made to order, about 10 days";
 
 export const ALL_PRODUCTS: Product[] = [
   b("sainte-marie", "Sainte-Marie", "Long leather straps, worn on the shoulder.", "Woven doum palm with long and short tan leather handles and stitched leather tabs. Big enough for the market, the beach and everything in between."),
@@ -62,13 +66,31 @@ export const ALL_PRODUCTS: Product[] = [
   f("earth-dot", "Earth Dot", "Honeycomb in earth stripes.", "Cotton honeycomb terry striped in clay, plum, sand and ivory with a knotted fringe. Handmade in Türkiye."),
   f("smoke-dot", "Smoke Dot", "Honeycomb in greys and ivory.", "Cotton honeycomb terry striped in smoke, charcoal and ivory with a knotted fringe. Handmade in Türkiye."),
   f("carnival-dot", "Carnival Dot", "Every colour at once.", "Cotton honeycomb terry striped in every colour of the souk, with a knotted rainbow fringe. Handmade in Türkiye."),
-  o("poppy", "Poppy", "Poppy red.", "Moroccan goat leather pouf in poppy red, red stitching and an embroidered star on top. Shipped empty, ready to fill."),
-  o("saffron", "Saffron", "Warm saffron.", "Moroccan goat leather pouf in saffron, gold stitching and an embroidered star on top. Shipped empty, ready to fill."),
-  o("fuchsia", "Fuchsia", "Bright fuchsia.", "Moroccan goat leather pouf in fuchsia with violet embroidery. Shipped empty, ready to fill."),
-  o("indigo", "Indigo", "Deep indigo, white stitching.", "Moroccan goat leather pouf in indigo blue with white stitching and a white embroidered star. Shipped empty, ready to fill."),
-  o("mint", "Mint", "Fresh green.", "Moroccan goat leather pouf in mint green with tone-on-tone embroidery. Shipped empty, ready to fill."),
-  o("white", "White", "Soft white, natural stitching.", "Moroccan goat leather pouf in white with natural stitching and embroidery. Shipped empty, ready to fill."),
-  o("chocolate", "Chocolate", "Dark chocolate brown.", "Moroccan goat leather pouf in chocolate brown with tone-on-tone embroidery. Shipped empty, ready to fill."),
+  { ...o("white", "White", "Soft white, natural stitching.", "White with natural stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("vanilla", "Vanilla", "Butter cream, a little sunshine.", "Vanilla with pale gold stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("nude", "Nude", "The colour of sand at noon.", "Nude with ivory stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("coffee-cream", "Coffee Cream", "Café au lait, extra milk.", "Coffee cream with ivory stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("mist", "Mist", "Pale grey, morning by the sea.", "Mist grey with white stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("silver", "Silver", "Disco ball, but make it a footstool.", "Silver with grey stitching. Moroccan leather with a metallic finish, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("gold", "Gold", "For the Sundays that sparkle.", "Gold with champagne stitching. Moroccan leather with a metallic finish, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("copper", "Copper", "Warm metal, ivory star.", "Copper with ivory stitching. Moroccan leather with a metallic finish, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("limoncello", "Limoncello", "Fresh from the Amalfi coast.", "Limoncello yellow, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("citrus", "Citrus", "Lemon yellow, white stitching.", "Citrus yellow with white stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("saffron", "Saffron", "Warm saffron.", "Saffron with gold stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("blood-orange", "Blood Orange", "Spritz o'clock.", "Blood orange with bright orange stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("poppy", "Poppy", "Poppy red.", "Poppy red, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("blush", "Blush", "Pink like the first rosé.", "Pastel pink with deeper pink stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("fuchsia", "Fuchsia", "Bright fuchsia.", "Fuchsia with violet embroidery. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("violet", "Violet", "Deep violet, lavender stitching.", "Violet with lavender stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("indigo", "Indigo", "Deep indigo, white stitching.", "Indigo blue with white stitching and a white star. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("ink", "Ink", "Midnight blue, cobalt star.", "Ink blue with cobalt stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("teal", "Teal", "The deep end of the pool.", "Teal, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("turquoise", "Turquoise", "Lagoon blue.", "Turquoise with blue stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("mint", "Mint", "Fresh green.", "Mint green, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("forest", "Forest", "Deep green, cool shade.", "Forest green, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: MTO },
+  { ...o("tan", "Tan", "Saddle brown, ivory stitching.", "Natural tan with ivory stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("chocolate", "Chocolate", "Dark chocolate brown.", "Chocolate brown, tone-on-tone stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
+  { ...o("midnight", "Midnight", "Black, with a white star.", "Midnight black with white stitching. Moroccan leather, stitched and embroidered by hand. Shipped empty, ready to fill."), price: 150, lead: QUICK },
   r("atlas", "Atlas", "Ivory wool, a black diamond lattice.", "The classic Beni Ourain: thick ivory wool from the Middle Atlas, hand-knotted, with a loose black diamond lattice and a dark band at each end. Made to order in your size."),
   r("ifrane", "Ifrane", "White on white, diamonds in the pile.", "All white wool, the diamonds drawn in the pile itself, so the pattern appears and disappears with the light. Hand-knotted to order in your size."),
   r("azrou", "Azrou", "White wool, carved lines.", "A white Beni Ourain with raised lines running its length, knotted by hand in thick, soft wool. Made to order in your size."),
@@ -78,11 +100,11 @@ export const ALL_PRODUCTS: Product[] = [
 // Stock (Jacqueline, 9 Dec 2026: "All inventory at 0 for now"). 0 = sold out everywhere.
 // To sell, give a slug a number in STOCK or raise DEFAULT_STOCK.
 /** What the shop shows: switched-off pieces stay in ALL_PRODUCTS, out of sight. Blankets carry their two sizes. */
-export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((x) => x.active !== false).map((x) => (x.family === "blankets" ? { ...x, sizes: BLANKET_SIZES } : x));
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((x) => x.active !== false).map((x) => (x.family === "blankets" ? { ...x, sizes: BLANKET_SIZES, lead: MTO } : x));
 
 export const DEFAULT_STOCK = 0;
 export const STOCK: Record<string, number> = {};
-export const stockOf = (slug: string) => (slug.startsWith("rug-") ? 1 : STOCK[slug] ?? DEFAULT_STOCK); // rugs are made to order, never sold out
+export const stockOf = (slug: string) => (/^(rug|pouf|pompom)-/.test(slug) ? 1 : STOCK[slug] ?? DEFAULT_STOCK); // rugs, poufs and blankets are made to order, never sold out (Jacqueline, 10 Dec 2026)
 
 export const byFamily = (f: Family) => PRODUCTS.filter((x) => x.family === f);
 export const bySlug = (s: string) => PRODUCTS.find((x) => x.slug === s);

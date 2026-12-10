@@ -25,8 +25,8 @@ export default function ShopNav() {
   return (
     <>
       <div className="bg-ink text-white text-center text-[11px] md:text-[12px] tracking-[0.14em] uppercase py-2.5 px-4">
-        <span className="md:hidden">Made by hand in Morocco</span>
-        <span className="hidden md:inline">Made by hand in Morocco · Shipped from Marrakech</span>
+        <span className="md:hidden">Free shipping, worldwide</span>
+        <span className="hidden md:inline">Free shipping, worldwide · Shipped from Marrakech</span>
       </div>
       <header className={`top-0 z-[70] transition-colors duration-300 ${open ? "fixed inset-x-0 bg-transparent border-b border-transparent" : "sticky bg-white border-b border-ink/10"}`}>
         <div className="relative px-4 md:px-8 h-16 md:h-24 lg:h-[6.5rem] flex items-center justify-center">

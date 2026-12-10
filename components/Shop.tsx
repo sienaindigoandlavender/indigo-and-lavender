@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Newsletter from "./Newsletter";
 import ShopNav from "./ShopNav";
-import { FAMILIES, stockOf, type Product } from "@/lib/products";
+import { FAMILIES, stockOf, MTO, type Product } from "@/lib/products";
 
 export function ShopHeader() {
   return <ShopNav />;
@@ -46,7 +46,7 @@ export function ShopFooter() {
           </Link>
         </div>
         <div className="bg-[#111830] px-6 md:px-12 lg:px-16 py-5 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
-          <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Made by hand in Morocco · Shipped from Marrakech</p>
+          <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Free shipping · Shipped from Marrakech</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2"><Link href="/terms#intellectual-property" className="hover:underline underline-offset-4">All photographs © Indigo &amp; Lavender. Not to be reproduced without our permission.</Link><Link href="/terms" className="hover:underline underline-offset-4">Terms</Link><Link href="/privacy" className="hover:underline underline-offset-4">Privacy</Link></div>
         </div>
       </footer>
@@ -69,7 +69,7 @@ export function Card({ p }: { p: Product }) {
         <span className="group-hover:underline underline-offset-4">{p.name}</span>
         <span>{p.price ? `€${p.price}` : ""}</span>
       </div>
-      <p className="px-1 text-[12px] mt-0.5">{FAMILIES.find((f) => f.key === p.family)?.one}{p.madeToOrder ? " · Made to order" : ""}</p>
+      <p className="px-1 text-[12px] mt-0.5">{FAMILIES.find((f) => f.key === p.family)?.one}{p.madeToOrder || p.lead === MTO ? " · Made to order" : ""}</p>
     </Link>
   );
 }

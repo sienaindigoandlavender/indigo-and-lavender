@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShopHeader, ShopFooter, Card } from "@/components/Shop";
 import { RowHead } from "@/components/Mag";
-import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES } from "@/lib/products";
+import { PRODUCTS, FAMILIES, bySlug, byFamily, EMAIL, stockOf, RUG_SIZES, MTO } from "@/lib/products";
 import RugOrder from "@/components/RugOrder";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -51,6 +51,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </div>
             )}
             <p className="mt-6 text-[15px] tracking-[0.04em]">{p.madeToOrder ? "Made to order · Price on request" : out ? "Sold out" : p.price ? `€${p.price}` : "Price on request"}</p>
+            {p.lead && !out && <p className="mt-1 text-[13px]">{p.lead}</p>}
             {p.madeToOrder ? (
               <RugOrder name={p.name} sizes={RUG_SIZES} email={EMAIL} />
             ) : out ? (
@@ -69,9 +70,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <p className="pb-5 text-[14px] leading-relaxed max-w-md">{p.detail}</p>
             </details>
             <ul className="border-t border-ink/15 text-[13px]">
-              <li className="py-4 border-b border-ink/15 flex justify-between"><span>Made by hand in Morocco</span><span>{p.madeToOrder ? "Knotted to your size" : "Each piece varies a little"}</span></li>
-              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/shipping" className="hover:opacity-60">Shipping</Link><span>Tracked, from Marrakech</span></li>
-              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>{p.madeToOrder ? "Made for you, final sale" : "Final sale"}</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><span>{p.family === "towels" ? "Handmade in Türkiye" : "Made by hand in Morocco"}</span><span>{p.madeToOrder ? "Knotted to your size" : p.lead === MTO ? "Made for you" : "Each piece varies a little"}</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/shipping" className="hover:opacity-60">Shipping</Link><span>Free, tracked, from Marrakech</span></li>
+              <li className="py-4 border-b border-ink/15 flex justify-between"><Link href="/returns" className="hover:opacity-60">Returns</Link><span>{p.madeToOrder || p.lead === MTO ? "Made for you, final sale" : "Final sale"}</span></li>
             </ul>
             
           </div>
