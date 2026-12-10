@@ -161,18 +161,18 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    slug: "packed-by-a-saturday-in-paris",
+    slug: "packed-by-a-saturday-in-avignon",
     kind: "Packed by",
-    title: "Packed by: a Saturday in Paris",
+    title: "Packed by: a Saturday in Avignon",
     dek: "A French market basket goes to the market, which is exactly what it was hoping for.",
     date: "2026-12-01",
     fallback: "/life/basket-table.webp",
     alt: "A French market basket with flowers and baguettes on a wooden table",
     pieces: ["basket-paris", "basket-barcelona", "fouta-sky"],
     body: [
-      { p: "Saturday starts at the market on the corner. Radishes with their leaves still on, a chicken for later, a cheese the man insists on, peonies because it is May and it would be rude not to." },
+      { p: "Saturday starts at the market under the plane trees. Radishes with their leaves still on, a chicken for later, a cheese the man insists on, peonies because it is May and it would be rude not to." },
       { p: "The basket fills in this order: the heavy things at the bottom, the bread standing up at the side, the flowers on top with their heads out, like passengers looking at the view." },
-      { p: "Then coffee at the café, the basket at your feet, everyone glancing at it on the way past. A basket like that does a lot of talking." },
+      { p: "Then coffee on the square, the basket at your feet, everyone glancing at it on the way past. A basket like that does a lot of talking." },
     ],
   },
   {

@@ -47,9 +47,9 @@ export default function Home() {
         {/* first spread */}
         <div className="mt-20 md:mt-36 lg:mt-28">
           <Spread
-            src="/journal/packed-by-a-saturday-in-paris.jpg"
+            src="/journal/packed-by-a-saturday-in-avignon.jpg"
             alt="A French market basket with peonies and a baguette on a Paris café table"
-            caption="Paris, home from the Saturday market."
+            caption="Avignon, home from the Saturday market."
             kicker="French market baskets"
             title="Home from the market"
             href="/baskets"

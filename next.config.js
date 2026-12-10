@@ -10,11 +10,14 @@ module.exports = {
   // in Airbnb messages and emails land there, query (b, k, lang) kept. This domain becomes the Indigo & Lavender shop.
   async redirects() {
     const R = "https://www.riaddisiena.com";
-    return ["/welcome", "/arrival", "/keys", "/the-riad/:path*", "/the-douaria/:path*", "/api/tax"].map((source) => ({
-      source,
-      destination: `${R}${source}`,
-      permanent: true,
-    }));
+    return [
+      ...["/welcome", "/arrival", "/keys", "/the-riad/:path*", "/the-douaria/:path*", "/api/tax"].map((source) => ({
+        source,
+        destination: `${R}${source}`,
+        permanent: true,
+      })),
+      { source: "/journal/packed-by-a-saturday-in-paris", destination: "/journal/packed-by-a-saturday-in-avignon", permanent: true },
+    ];
   },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {

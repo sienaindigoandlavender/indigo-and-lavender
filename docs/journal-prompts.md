@@ -42,9 +42,10 @@ References: rug-ifrane, pompom-claire, pouf-white
 References: basket-barcelona, pouf-indigo, rug-asilah
 > A bright white hallway by an open front door: a row of wooden hooks with a straw hat and a woven palm basket with rolled brown leather handles, an indigo leather pouf below, and a flat-woven white wool rug with one ink stripe down its length, long white fringes, on terracotta tiles. A pair of sandals kicked off by the pouf, a few grains of sand. Sunlight from outside. Cheerful, clean. Photorealistic editorial interiors photograph, shot on a full-frame camera, natural light, real textures and fibres, subtle film grain, no CGI or 3D-render look, luminous and magical, glowing light, sparkle and fresh colour, never flat, grey or documentary, minimalist with generous empty space and only a few chosen objects, 4:5. No people, no hands, no arms, no text, no logos.
 
-## packed-by-a-saturday-in-paris
-References: basket-paris, basket-barcelona, fouta-sky
-> A woven palm market basket with flat natural leather handles on a small round café table on a Paris pavement, Haussmann façades softly behind. Inside: peonies with their heads out and a baguette standing up. A café crème on the table, a sky-blue striped fouta folded on the chair. Bright spring morning, true colours. Photorealistic editorial lifestyle photograph, shot on a full-frame camera, natural light, real textures and fibres, subtle film grain, no CGI or 3D-render look, luminous and magical, glowing light, sparkle and fresh colour, never flat, grey or documentary, minimalist with generous empty space and only a few chosen objects, 4:5. No people, no hands, no arms, no text, no logos.
+## packed-by-a-saturday-in-avignon
+(Jacqueline, 10 Dec 2026: "Mediterranean… Not Paris but Marseille or Avignon". The story moved from Paris to Avignon; until this render lands it shows the old Paris picture.)
+References: basket-paris, fouta-sky
+> A woven palm market basket with flat natural leather handles on a small round bistro table on a sunny square in Avignon: honey-coloured stone façades with pale blue shutters, the dappled shade of plane trees, a fountain softly out of focus. Inside the basket, pink peonies with their heads out and a baguette standing up. A coffee on the table, a sky-blue striped fouta folded on the chair. Bright Provençal morning, true saturated colour, crisp shadows. Photorealistic editorial lifestyle photograph, full-frame camera, natural light, luminous and a little magical, minimalist with generous empty space, 4:5. No people, no hands, no arms, no text, no logos.
 
 ## notes-first-swim
 References: fouta-sky, fouta-lavender, basket-saint-gilles

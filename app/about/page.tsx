@@ -25,7 +25,7 @@ export default function About() {
       <p>
         The Mediterranean has always known how to live well with very little: good bread, clean linen, a few things made
         by hand that last for years and get better with use. That is the house we make things for, wherever it happens to
-        be, from a flat in Paris to a farmhouse in Puglia or a summer place on the coast.
+        be, from a flat in Marseille to a farmhouse in Puglia or a summer place on the coast.
       </p>
 
       <h2>The founder</h2>
