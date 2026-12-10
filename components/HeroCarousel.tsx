@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 /* The opening carousel (Jacqueline, 10 Dec 2026: "a bleed horizontal image, minimalist not busy", "fashion shoots with
    more colors", "a minimalist image so that the text can show up big and clear"): one wide picture per slide, full bleed,
-   the words large on the empty side of the picture, no box. `ink` is the colour that reads on that side. */
+   the words large on the empty side of the picture, no box. The banner keeps the picture's own 16:9 shape so nothing is ever cropped (Jacqueline, 10 Dec 2026: "the product cut off is not cool"); on desktop that still runs a little past the fold. `ink` is the colour that reads on that side. */
 type Slide = { src: string; alt: string; kicker: string; title: string; href: string; ink: "white" | "black"; pos: string };
 
 const SLIDES: Slide[] = [
@@ -31,7 +31,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="relative h-[92vh] min-h-[520px] max-h-[1200px] overflow-hidden bg-[#f6f6f6]"
+      className="relative w-full aspect-[16/9] overflow-hidden bg-[#f6f6f6]"
       aria-roledescription="carousel"
       aria-label="Indigo & Lavender"
       onMouseEnter={() => setPaused(true)}
@@ -44,10 +44,10 @@ export default function HeroCarousel() {
           aria-hidden={k !== i}
         >
           <Image src={s.src} alt={s.alt} fill priority={k === 0} sizes="100vw" className="object-cover" style={{ objectPosition: s.pos }} />
-          <Link href={s.href} className={`absolute left-6 right-6 md:right-auto top-[14%] md:top-[18%] md:left-12 lg:left-16 max-w-[640px] group ${s.ink === "white" ? "text-white" : "text-[#111]"}`} tabIndex={k === i ? 0 : -1}>
-            <span className="block text-[12px] md:text-[13px] tracking-[0.22em] uppercase">{s.kicker}</span>
-            <span className="il-serif mt-3 block text-[clamp(2.8rem,9vw,4rem)] md:text-[clamp(3.6rem,7vw,6.5rem)] lg:text-[calc(clamp(3.6rem,7vw,6.5rem)*0.8)] leading-[0.95]">{s.title}</span>
-            <span className={`mt-6 inline-block text-[12px] md:text-[13px] tracking-[0.2em] uppercase border-b pb-1 ${s.ink === "white" ? "border-white" : "border-[#111]"} group-hover:opacity-70`}>Shop now</span>
+          <Link href={s.href} className={`absolute left-6 right-6 md:right-auto top-[12%] md:top-[18%] md:left-12 lg:left-16 max-w-[640px] group ${s.ink === "white" ? "text-white" : "text-[#111]"}`} tabIndex={k === i ? 0 : -1}>
+            <span className="block text-[10px] md:text-[13px] tracking-[0.22em] uppercase">{s.kicker}</span>
+            <span className="il-serif mt-1 md:mt-3 block text-[clamp(1.6rem,7vw,2.4rem)] md:text-[clamp(3.6rem,7vw,6.5rem)] lg:text-[calc(clamp(3.6rem,7vw,6.5rem)*0.8)] leading-[0.95]">{s.title}</span>
+            <span className={`mt-2 md:mt-6 inline-block text-[10px] md:text-[13px] tracking-[0.2em] uppercase border-b pb-1 ${s.ink === "white" ? "border-white" : "border-[#111]"} group-hover:opacity-70`}>Shop now</span>
           </Link>
         </div>
       ))}
