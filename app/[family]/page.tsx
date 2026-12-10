@@ -34,7 +34,7 @@ export default function FamilyPage({ params }: { params: { family: string } }) {
             <p className="mt-6 text-[11px] tracking-[0.2em] uppercase">{byFamily(f.key as Family).length} pieces · {f.key === "towels" ? "Handmade in Türkiye" : "Made in Morocco"}</p>
           </div>
           <div className="md:col-span-7">
-            <div className="relative aspect-[16/10] bg-[#f6f6f6] overflow-hidden">
+            <div className={`relative bg-[#f6f6f6] overflow-hidden ${LIFE[f.key] ? "aspect-[4/5] md:max-w-[520px] md:ml-auto" : "aspect-[16/10]"}`}>
               {LIFE[f.key]
                 ? <Image src={LIFE[f.key].src} alt={LIFE[f.key].alt} fill priority sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
                 : <Image src={byFamily(f.key as Family)[0].image} alt={f.name} fill priority sizes="(min-width:768px) 58vw, 100vw" className={f.key === "blankets" ? "object-cover object-[50%_65%]" : "object-contain p-8 mix-blend-multiply"} />}

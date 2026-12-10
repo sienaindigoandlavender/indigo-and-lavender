@@ -64,9 +64,9 @@ export default function Home() {
 
         {/* full bleed */}
         <section className="mt-20 md:mt-36 lg:mt-28">
-          <Link href="/towels" className="group grid grid-cols-2 gap-2 h-[80vh] min-h-[460px] max-h-[860px] overflow-hidden">
-            <span className="relative block overflow-hidden"><Image src="/journal/ten-things-a-fouta-can-be.jpg" alt="Foutas on a table, a chair and a hook in a sunny whitewashed room" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
-            <span className="relative block overflow-hidden"><Image src="/journal/essaouira-weekend.jpg" alt="A honeycomb fouta over a blue railing above the sea" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
+          <Link href="/towels" className="group grid grid-cols-2 gap-2 overflow-hidden">
+            <span className="relative block aspect-[4/5] overflow-hidden"><Image src="/journal/ten-things-a-fouta-can-be.jpg" alt="Foutas on a table, a chair and a hook in a sunny whitewashed room" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
+            <span className="relative block aspect-[4/5] overflow-hidden"><Image src="/journal/essaouira-weekend.jpg" alt="A honeycomb fouta over a blue railing above the sea" fill sizes="50vw" className="object-cover transition-transform duration-[1800ms] group-hover:scale-[1.015]" /></span>
           </Link>
           <div className="px-4 md:px-8 lg:px-12 mt-6 grid md:grid-cols-12 gap-6">
             <div className="md:col-span-5">
