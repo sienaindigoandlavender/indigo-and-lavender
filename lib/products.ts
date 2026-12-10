@@ -36,16 +36,18 @@ export const ALL_PRODUCTS: Product[] = [
   b("kyoto", "Kyoto", "Long and low, a single handle.", "Rectangular woven reed basket with one arched handle wrapped in brown leather. For bread, flowers or the bottles."),
   b("puglia", "Puglia", "The round one.", "A round palm basket with plaited palm handles. Light, small, made to carry in the hand."),
   // One shoot only (Jacqueline, 10 Dec 2026: "we only use these 10-12 blankets, so that the visual images are harmonized"):
-  // every live blanket is photographed on the same floor, from Drive "Original Files / 2015-08 - Pompom web 01". The
-  // others are switched off (active: false), never deleted.
-  p("rose", "Rose", "Ivory wool with hot pink stripes.", "Handwoven Moroccan wool blanket, ivory striped in fuchsia, pom poms on the ends. For the bed or the sofa."),
-  p("claire", "Claire", "Ivory wool, a black border.", "Handwoven ivory wool with a single black line and ivory pom poms. Quiet and graphic."),
-  p("amelie", "Amélie", "Ivory wool with bright orange stripes.", "Handwoven Moroccan wool blanket, ivory striped in orange, with orange pom poms."),
-  p("marie", "Marie", "Ivory wool, one wide black band.", "Handwoven ivory wool with a single broad charcoal band and black pom poms."),
-  p("alize", "Alizé", "Ivory wool with fine black stripes.", "Handwoven ivory wool with fine black stripes and black pom poms."),
-  { ...p("blanche", "Blanche", "All ivory, pom poms to match.", "Handwoven ivory wool, flecked here and there, with full ivory pom poms. The one that goes with everything."), gallery: ["/shop/pompom-blanche-2.webp"] },
-  p("capucine", "Capucine", "Stripes of orange, saffron and turquoise.", "Handwoven ivory wool striped in orange, saffron and turquoise, with pom poms in pink, green and ivory."),
-  p("margaux", "Margaux", "Ivory and black, stripe for stripe.", "Handwoven wool in even ivory and black stripes, finished with black and ivory pom poms."),
+  // every live blanket is photographed on the same floor (Drive "Original Files / 2015-08 - Pompom web 01" and the
+  // catalogue folder "Pom Pom Blankets", ABD-02-xx-1), with its folded studio shot second (ABD-02-xx-2; Jacqueline,
+  // 10 Dec 2026: "use the one that is folded"). Names are the catalogue's. The others are switched off, never deleted.
+  { ...p("rose", "Rose", "Ivory wool with hot pink stripes.", "Handwoven Moroccan wool blanket, ivory striped in fuchsia, pom poms on the ends. For the bed or the sofa."), gallery: ["/shop/pompom-rose-folded.webp"] },
+  { ...p("claire", "Claire", "Ivory wool, a black border.", "Handwoven ivory wool with a single black line and ivory pom poms. Quiet and graphic."), gallery: ["/shop/pompom-claire-folded.webp"] },
+  { ...p("amelie", "Amélie", "Ivory wool with bright orange stripes.", "Handwoven Moroccan wool blanket, ivory striped in orange, with orange pom poms."), gallery: ["/shop/pompom-amelie-folded.webp"] },
+  { ...p("marie", "Marie", "Ivory wool, one wide black band.", "Handwoven ivory wool with a single broad charcoal band and black pom poms."), gallery: ["/shop/pompom-marie-folded.webp"] },
+  { ...p("alize", "Alizé", "Ivory wool with fine black stripes.", "Handwoven ivory wool with fine black stripes and black pom poms."), gallery: ["/shop/pompom-alize-folded.webp"] },
+  { ...p("jessika", "Jessika", "All ivory, pom poms to match.", "Handwoven ivory wool, flecked here and there, with full ivory pom poms. The one that goes with everything."), gallery: ["/shop/pompom-jessika-folded.webp"] },
+  { ...p("carmen", "Carmen", "Stripes of orange, saffron and turquoise.", "Handwoven ivory wool striped in orange, saffron, turquoise and a little pink, with pom poms in every colour of the stripes."), gallery: ["/shop/pompom-carmen-folded.webp"] },
+  { ...p("julia", "Julia", "Ivory and black, stripe for stripe.", "Handwoven wool in even ivory and black stripes, finished with black and ivory pom poms."), gallery: ["/shop/pompom-julia-folded.webp"] },
+  { ...p("lily", "Lily", "Black wool, one ivory stripe.", "Handwoven black wool crossed by a single ivory stripe, with black and ivory pom poms."), gallery: ["/shop/pompom-lily-folded.webp"] },
   { ...p("chloe", "Chloé", "Black wool with ivory lines.", "Handwoven black wool crossed with ivory lines, finished with black pom poms."), active: false },
   { ...p("turquoise", "Turquoise", "All turquoise, pom poms to match.", "Woven cotton in one bright turquoise, finished with full pom poms."), active: false },
   { ...p("berry-field", "Berry Field", "Stripes of berry, teal and violet.", "Woven cotton striped in raspberry, red, teal and violet, with violet pom poms."), active: false },

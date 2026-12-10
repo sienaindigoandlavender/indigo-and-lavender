@@ -28,7 +28,7 @@ export const STORIES: Story[] = [
     date: "2026-12-09",
     fallback: "/life/basket-floor.webp",
     alt: "A palm basket full of folded foutas on a sunny floor",
-    pieces: ["basket-sainte-marie", "fouta-sky", "pompom-blanche"],
+    pieces: ["basket-sainte-marie", "fouta-sky", "pompom-jessika"],
     body: [
       { p: "There is a rule in this house: if it does not fit in the basket, it is not coming to the beach. It has saved us from many folding chairs." },
       { list: [
@@ -122,7 +122,7 @@ export const STORIES: Story[] = [
     date: "2026-12-04",
     fallback: "/life/sofa-fouta.webp",
     alt: "A blue and ivory fouta over the arm of a white sofa",
-    pieces: ["basket-paris", "fouta-ink-dot", "pompom-margaux"],
+    pieces: ["basket-paris", "fouta-ink-dot", "pompom-julia"],
     body: [
       { p: "Essaouira is where Marrakech goes to breathe. White walls, blue shutters, gulls with very strong opinions, and a wind that keeps the whole town cool when the rest of Morocco is baking." },
       { p: "Walk the ramparts in the morning, eat grilled sardines at the port for lunch, and spend the afternoon doing very little on a roof terrace. The wind means you will want a layer at dusk, even in July: that is what the blanket is for." },

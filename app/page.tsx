@@ -88,7 +88,7 @@ export default function Home() {
             title="Packed by ten, on the sand by eleven"
             href="/baskets"
             cta="Shop the edit"
-            pieces={[bySlug("basket-sainte-marie"), bySlug("fouta-sky"), bySlug("pompom-blanche")]}
+            pieces={[bySlug("basket-sainte-marie"), bySlug("fouta-sky"), bySlug("pompom-jessika")]}
           >
             <p>Sun cream, a paperback you will not finish, a fouta, and a blanket for later. Sand very welcome.</p>
           </Spread>
