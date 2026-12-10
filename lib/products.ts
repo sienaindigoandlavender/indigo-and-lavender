@@ -11,7 +11,7 @@ export const FAMILIES: { key: Family; name: string; short: string; one: string; 
   { key: "baskets", name: "French market baskets", short: "Baskets", one: "French market basket", line: "Palm leaf, woven by hand, leather handles." },
   { key: "blankets", name: "Pom pom blankets", short: "Blankets", one: "Pom pom blanket", line: "Wool and cotton, with pom poms on every corner." },
   { key: "towels", name: "Fouta towels", short: "Towels", one: "Fouta towel", line: "Light cotton for the beach, the hammam and the bath." },
-  { key: "poufs", name: "Leather poufs", short: "Poufs", one: "Leather pouf", line: "Goat leather, stitched and embroidered by hand." },
+  { key: "poufs", name: "Ottoman leather poufs", short: "Poufs", one: "Ottoman leather pouf", line: "Goat leather, stitched and embroidered by hand." },
   { key: "rugs", name: "Beni Ourain rugs", short: "Rugs", one: "Beni Ourain rug", line: "White wool from the Middle Atlas, knotted by hand to your size." },
 ];
 
