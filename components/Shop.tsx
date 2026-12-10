@@ -25,7 +25,9 @@ export function ShopFooter() {
             <Link href="/shipping" className="hover:opacity-60">Shipping</Link>
             <Link href="/returns" className="hover:opacity-60">Returns</Link>
             <Link href="/contact" className="hover:opacity-60">Contact</Link>
+            <Link href="/trade" className="hover:opacity-60">Trade</Link>
           </nav>
+          <p className="mt-10 text-[13px]">Designers, boutiques and hotels: <Link href="/trade" className="border-b border-white pb-0.5 hover:opacity-70">trade prices on request</Link></p>
           <div className="mt-12 md:mt-14">
             <p className="text-[11px] tracking-[0.2em] uppercase">Our other houses</p>
             <ul className="mt-4 space-y-1.5">
@@ -45,7 +47,7 @@ export function ShopFooter() {
         </div>
         <div className="bg-[#111830] px-6 md:px-12 lg:px-16 py-5 flex flex-col md:flex-row gap-3 justify-between text-[12px]">
           <p>© {new Date().getFullYear()} Indigo &amp; Lavender · Made by hand in Morocco · Shipped from Marrakech</p>
-          <div className="flex gap-6"><Link href="/terms" className="hover:underline underline-offset-4">Terms</Link><Link href="/privacy" className="hover:underline underline-offset-4">Privacy</Link></div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2"><Link href="/terms#intellectual-property" className="hover:underline underline-offset-4">All photographs © Indigo &amp; Lavender. Not to be reproduced without our permission.</Link><Link href="/terms" className="hover:underline underline-offset-4">Terms</Link><Link href="/privacy" className="hover:underline underline-offset-4">Privacy</Link></div>
         </div>
       </footer>
     </>

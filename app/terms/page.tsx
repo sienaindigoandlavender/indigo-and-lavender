@@ -13,8 +13,10 @@ export default function Terms() {
       <p>Most pieces are made in small numbers. If a piece sells out before your order is confirmed, we tell you straight away and you pay nothing.</p>
       <h2>Returns</h2>
       <p>See the <a href="/returns">Returns</a> page. Nothing in these terms limits your rights as a consumer under the law of your country.</p>
-      <h2>Photographs and text</h2>
-      <p>The photographs and words on this site belong to Indigo &amp; Lavender and may not be used without our permission.</p>
+      <h2 id="intellectual-property">Intellectual property</h2>
+      <p>Every photograph on this site belongs to Indigo &amp; Lavender, and so do our words, product names, logo and design.</p>
+      <p>None of it may be copied, downloaded, reproduced, published or shared, in print, online, on social media or on a marketplace, or used to train any software, without our written permission.</p>
+      <p>For press, trade or any other use, write to us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We are happy to hear from you.</p>
       <h2>Contact</h2>
       <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </Page>

@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "./globals.css";
+import PhotoGuard from "@/components/PhotoGuard";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://indigoandlavender.love"),
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="bg-white text-ink">
         {children}
+        <PhotoGuard />
       </body>
     </html>
   );

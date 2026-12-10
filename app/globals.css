@@ -338,3 +338,6 @@ html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
    tiny captions, buttons, nav and form fields stay in Inter. */
 .shop p:not(.uppercase):not([class*="text-[11px]"]):not([class*="text-[12px]"]):not([class*="text-[13px]"]) { font-family: "Source Serif 4 Variable", Georgia, serif; font-weight: 400; letter-spacing: 0; }
 .shop footer p, .shop nav p, .shop form p { font-family: inherit; font-size-adjust: none; }
+
+/* Photos can't be saved: no long-press callout or drag (house rule; Jacqueline, 10 Dec 2026). */
+img, picture, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
