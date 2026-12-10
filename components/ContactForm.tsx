@@ -27,7 +27,7 @@ export default function ContactForm({ about = "" }: { about?: string }) {
       <label className={label} htmlFor="c-email">Email</label>
       <input id="c-email" name="email" type="email" required autoComplete="email" className={field} />
       <label className={label} htmlFor="c-about">Subject</label>
-      <input id="c-about" name="about" defaultValue={about} placeholder="An order, a piece, a trade enquiry" className={field} />
+      <input id="c-about" name="about" defaultValue={about} placeholder="An order, a piece" className={field} />
       <label className={label} htmlFor="c-msg">Message</label>
       <textarea id="c-msg" name="message" required rows={5} className={`${field} resize-none`} />
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
