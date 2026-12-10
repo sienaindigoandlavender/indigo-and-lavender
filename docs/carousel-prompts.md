@@ -31,7 +31,7 @@ goat and the donkey. The 2 others are still drab." The studio cat and pug are ou
 that the text can show up big and clear": the whole left half of every slide is one calm surface (sky, wall, sea, sand),
 the animal and pieces on the right. The two new slides follow the goat and the donkey: outdoors, hard Mediterranean sun.
 
-## cat-poufs-terrace
+## cat-poufs-terrace (LIVE, `public/hero/cat-poufs.jpg`; Jacqueline: "Love it. A cat with attitude!!!")
 (Jacqueline, 10 Dec 2026: "don't use a grey tabby, use a Maine Coon")
 References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
 > Fashion editorial on a sunlit whitewashed terrace above the sea. On the right, a stack of four round Moroccan leather poufs, from the bottom gold, saffron yellow, mint, blush pink, and a big fluffy Maine Coon cat, brown tabby with a white chest, lynx-tufted ears and a plumed tail, stretched out on top in the sun, one paw dangling. Behind, a low white parapet and a flat, intense blue sea meeting a cloudless deep blue sky. The whole left half of the frame is empty sky and sea, one calm blue. Hard midday sun, crisp short shadows, saturated colour. Photorealistic, medium-format camera, joyful and graphic, minimal, 16:9. No people, no hands, no arms, no text, no logos.
@@ -39,3 +39,8 @@ References: pouf-saffron, pouf-blush, pouf-mint, pouf-gold
 ## pug-beach
 References: pompom-rose, fouta-sky, basket-puglia
 > Fashion editorial on an empty pale sand beach with a turquoise sea. On the right, an ivory pom pom blanket with hot pink stripes spread on the sand, a round palm basket and a folded sky-blue fouta on it, and a fawn pug sitting proudly in the middle, ears up, looking at the camera. The whole left half of the frame is calm sand, sea and clear blue sky with nothing in it. Hard bright sun, crisp shadows, saturated true colour. Photorealistic, medium-format camera, sunny, funny, minimal, 16:9. No people, no hands, no arms, no text, no logos.
+
+## donkey-laughing
+(Jacqueline, 10 Dec 2026: "Next is the donkey. He is laughing, braying. Bring in the joy, the personality. No drab and depression here!")
+References: basket-sainte-marie, basket-camargue, pompom-carmen
+> Fashion editorial, pure joy. A grey Moroccan donkey with a white muzzle throws its head back mid-bray, mouth wide open, teeth showing, ears up and eyes squeezed in delight, as if laughing at the best joke in the world. Two woven palm French market baskets with tan leather handles hang from a leather strap across its back and an orange, saffron and turquoise pom pom blanket is folded over it as a saddle cloth, pom poms swinging. It stands on the right against a sunlit wall painted half white, half bright sky blue, a cascade of magenta bougainvillea above, under a deep blue sky. The whole left half is calm wall and sky, nothing in it. Hard midday sun, crisp shadows, saturated colour, a happy, high-energy animal. Photorealistic, medium-format camera, cheeky and alive, minimal, 16:9. No people, no hands, no arms, no text, no logos.
